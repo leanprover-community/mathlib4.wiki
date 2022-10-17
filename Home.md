@@ -1,0 +1,70 @@
+# Porting status
+
+The current state of play:
+1. `mathport` more or less works.
+    * Lots of warts, but it gives an output that is much easier to clean up than to translate from scratch.
+    * `mathport` is getting minor fixes and improvements from Mario and Gabriel, but likely there's no full-time attention on it in the near future
+2. mathlib4 tactics are still pretty primitive
+    * There is a lot of work-in-progress and resources allocated to porting more tactics to mathlib4.
+    * Many advanced parts of the library are not portable with the current state of tactics.
+    * However a lot of basic material is portable now, with only minor changes
+    * Even that material is going to regularly discover issues with the existing ports of tactics, or issues in lean4 (but this is highly desirable).
+3. The theory development in `mathlib4` is at a cusp, transitioning from "a mix of directly ported stuff and adhoc by-hand porting or experimentation", to "most files in it are good approximations of a direct port from `mathlib3`"
+4. Porting theory development is helpful for tactic porting (judicious use of `sorry` gets you a long way, but there's no particular need for theory development to lag behind).
+5. There is (hopefully!!!) lots of latent enthusiasm for putting in the work to port the theory development in mathlib3.
+6. But it is not immediately obvious what to do.
+
+## Porting procedure
+
+Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the whole process on a very simple file.
+
+1. Identify a file `X.lean` in mathlib4 which
+    * either doesn't exist, or exists in a partially-ported or adhoc state
+    * but for which all imports are "approximately directly ported"
+  See https://github.com/leanprover-community/mathlib/pull/17009 for a tool helping performing this first step.
+2. Open that file in the [`mathlib3port`](https://github.com/leanprover-community/mathlib3port) repository.
+3. Copy and paste it into a new branch in the `mathlib4` repository.
+4. Perform a bunch of mechanical updates on the file (i.e. things that in principle `mathport` could do, but doesn't yet), see below.
+5. Try to get everything compiling again. It's usually useful to have the original mathlib file open in a separate window, so you can typecheck, discover where instances are coming from, etc. Potential obstacles include
+    * Discovering that an import `Y.lean` which you thought was sufficiently well ported already in fact isn't. (Either patch it up, or go back to step 1 with `X = Y`.)
+    * Finding that a tactic `T` used in a proof is still missing. (Either, hesitantly, replace it with simpler tactics, or decide to pause on this file, perhaps noting somewhere that `X.lean` is now waiting on `T`.)
+    * Encountering a surprising change in behavior in either a ported tactic or Lean core. (Ask on Zulip, create an issue, hesitantly work around or preferably note the `X.lean` is waiting on that issue.)
+    * Some small changes are just going to have to happen. Leave `TODO` or `FIXME` liberally, and note any name changes you make using `#align` so mathport can follow your changes in its next run.
+    * Realizing that it is not a trivial port, e.g. because it depends fundamentally on the significant changes to coercions or typeclass resolution in Lean4. (e.g. `data.nat.cast.basic` and `data.int.cast.basic` are on the nearby horizon in this category). Time to assemble the relevant experts.
+6. At this point you've either noted the file as blocked on other changes, or successfully ported the entire file!
+7. If it's a successful port, make the PR to `mathlib4`.
+8. Once it is accepted, make a PR to `mathlib` effectively adding a banner saying ``WARNING: This file has been completely ported to `mathlib4`. No further changes can be made here without a corresponding PR in the `mathlib4` repository.``
+
+Implicit in this proposed scenario there is no "flag day" for all of `mathlib`: we just work our way up from the bottom.
+
+In the optimistic scenario, the problems in step 5 become less and less frequent, and `mathport` gets some tweaks that reduce the effort required in step 4, and it becomes possible to do multiple files, or whole directories or areas in one go!
+
+For any file that isn't already a "complete port" but has been manually partly ported, we take "starting over" as the default route.
+
+This might involve:
+* move the existing `X.lean` to `X2.lean`
+* take `X.lean` from mathlib3port, and get it working as `X.lean`
+* `import X.lean` in `X2.lean`
+* delete everything in `X2.lean` that by now has already been defined in `X.lean`
+* find homes for or discard anything that remains (judgement required here!)
+* get everything downstream working again
+
+## Some common fixes
+
+* change `import Mathbin` to `import Mathlib`
+* remove `ₓ` in names
+* `init.algebra.classes` hasn't been ported so far. It isn't used a whole lot in mathlib, and maybe it would be nice to be rid of it. On the other hand, it may be easiest to just port it for now. Things like `is_trans R` can be replaced by `Trans R R R`, and it seemed to work fine. 
+* Missing attributes: 
+  * For `refl`:
+    ```
+    import Mathlib.Tactic.Relation.Rfl
+
+    @[refl]
+    theorem foo : 1 = 1 := rfl
+    ```
+  * `trans`:  for now use import Mathlib.Mathport.Attributes.
+  * If you run into other attributes, hopefully you will find them noted as needing porting in `Mathlib/Mathport/Syntax.lean` (which you can freely import if needed, I guess), or they should already be implemented somewhere, and searching for `register.*attr` should help you locate it.
+
+## Known tactic issues
+
+* `change e` defined in `Mathlib.Tactic.Basic` as an alias for `show e`, but the `at` form and `change .. with ..` are both defined without implementation in lean 4 core. These are just missing an implementation (and they should either be PR'd to lean 4 or moved to mathlib4).
