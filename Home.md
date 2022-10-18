@@ -70,6 +70,8 @@ This might involve:
   * `trans`:  for now use import Mathlib.Mathport.Attributes.
   * If you run into other attributes, hopefully you will find them noted as needing porting in `Mathlib/Mathport/Syntax.lean` (which you can freely import if needed, I guess), or they should already be implemented somewhere, and searching for `register.*attr` should help you locate it.
 
+* See also the Lean 4 documentation about [differences with Lean 3](https://leanprover.github.io/lean4/doc/lean3changes.html).
+
 ## Linting
 
 If the file you are importing don't give you access to the `#lint` command then you need to add
