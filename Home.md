@@ -53,7 +53,6 @@ This might involve:
 
 * change `import Mathbin` to `import Mathlib`
 * remove `ₓ` in names
-* `init.algebra.classes` hasn't been ported so far. It isn't used a whole lot in mathlib, and maybe it would be nice to be rid of it. On the other hand, it may be easiest to just port it for now. Things like `is_trans R` can be replaced by `Trans R R R`, and it seemed to work fine. 
 * Missing attributes: 
   * For `refl`:
     ```
