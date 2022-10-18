@@ -52,7 +52,9 @@ This might involve:
 ## Some common fixes
 
 * change `import Mathbin` to `import Mathlib`
-* If a file imports another file from the `tactic` or `meta` folder: look at the status of which tactics have already been ported in [this list](https://github.com/leanprover-community/mathlib4/issues/430). 
+* If a file imports another file from the `tactic` or `meta` folder: look at the status of which tactics that still need to be ported in 
+  [this list](https://github.com/leanprover-community/mathlib4/issues/430). Tactics, attributes and commands that are not on this list 
+  should be working in Lean 4.
   If the tactics mentioned in the imports are already ported, you can import the corresponding mathlib4 files (the file name might have 
   changed a bit). If not, you can replace the `'No'` on https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status by 
   `'Waiting on tactic X'` or something.
