@@ -21,7 +21,7 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
 1. Identify a file `X.lean` in mathlib4 which
     * either doesn't exist, or exists in a partially-ported or adhoc state
     * but for which all imports are "approximately directly ported"
-  See https://github.com/leanprover-community/mathlib/pull/17009 for a tool helping performing this first step.
+  You can run `scripts/port_status.py` in the main `mathlib` directory (on a recent commit) to identify these files.
 2. Open that file in the [`mathlib3port`](https://github.com/leanprover-community/mathlib3port) repository.
 3. Copy and paste it into a new branch in the `mathlib4` repository.
 4. Perform a bunch of mechanical updates on the file (i.e. things that in principle `mathport` could do, but doesn't yet), see below.
