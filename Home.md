@@ -70,11 +70,35 @@ This might involve:
   * `trans`:  for now use import Mathlib.Mathport.Attributes.
   * If you run into other attributes, hopefully you will find them noted as needing porting in `Mathlib/Mathport/Syntax.lean` (which you can freely import if needed, I guess), or they should already be implemented somewhere, and searching for `register.*attr` should help you locate it.
 
+## Linting
+
+If the file you are importing don't give you access to the `#lint` command then you need to add
+```lean
+import Std.Tactic.Lint.Frontend
+import Std.Tactic.Lint.Misc
+```
+
+Note that we now expect docstrings for each field of each inductive type.  For instance
+```lean
+/-- The natural numbers. -/
+inductive Nat where
+  /-- `Nat.zero`, normally written `0 : Nat`, is the smallest natural number.
+  This is one of the two constructors of `Nat`. -/
+  | zero : Nat
+  /-- The successor function on natural numbers, `succ n = n + 1`.
+  This is one of the two constructors of `Nat`. -/
+  | succ (n : Nat) : Nat
+```
+
+We also expect documentation of notations. One way to generate them is through the attribute `@[inheritDoc]`. This attribute takes a declaration name as an optional parameter in case Lean doesn't figure out which declaration should give its documentation to the notation.
+
 ## Aligning names
 
 In `Mathlib.Mathport.SpecialNames` there are a bunch of commands of the form `#align lean3_name lean4Name`, but you can place them anywhere. These instruct mathport to adjust its naming on a case-by-case basis, and we need to be using it a lot more than we are. Note that  mathport#187 removes the `\_x`'s in exchange for now quite often running into severe type errors and having to stub stuff out. Basically, it will now assume that any name clashes are intentional and will use the clashed name even if it's not type correct (instead of making up `\_x` names), but that means that some definitions that actually do need to be different, like `CoeT` or `Stream`, need to be manually marked for realignment.
 
 But even beyond this, whenever mathport gets a name wrong you want to use an `#align` directive to change the name to the desired thing, even if you have already fixed the definition, because that influences all future references of that definition.
+
+If Lean complains it does not know about the `#align` command then you need to import `Mathlib.Mathport.Rename`.
 
 ## Known tactic issues
 
