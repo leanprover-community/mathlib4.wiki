@@ -22,6 +22,7 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
     * either doesn't exist, or exists in a partially-ported or adhoc state
     * but for which all imports are "approximately directly ported"
   You can run `scripts/port_status.py` in the main `mathlib` directory (on a recent commit) to identify these files.
+  If you would like to "claim" that you are working on the file, you can visit the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page and change `No` to `No: WIP by [your name]`.
 2. Open that file in the [`mathlib3port`](https://github.com/leanprover-community/mathlib3port) repository.
 3. Copy and paste it into a new branch in the `mathlib4` repository.
 4. Perform a bunch of mechanical updates on the file (i.e. things that in principle `mathport` could do, but doesn't yet), see below.
@@ -33,7 +34,15 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
     * Realizing that it is not a trivial port, e.g. because it depends fundamentally on the significant changes to coercions or typeclass resolution in Lean4. (e.g. `data.nat.cast.basic` and `data.int.cast.basic` are on the nearby horizon in this category). Time to assemble the relevant experts.
 6. At this point you've either noted the file as blocked on other changes, or successfully ported the entire file!
 7. If it's a successful port, make the PR to `mathlib4`.
-8. Once it is accepted, make a PR to `mathlib` effectively adding a banner saying ``WARNING: This file has been completely ported to `mathlib4`. No further changes can be made here without a corresponding PR in the `mathlib4` repository.``
+8. Once it is accepted
+  * Go to the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page and change `No` to `Yes mathlib4#XXX`, to indicate that has been ported. This will update the results that `scripts/port_status.py` produces.
+  * Make a PR to `mathlib` adding to the top of the module doc the text 
+```text
+> THIS FILE IS SYNCHRONIZED WITH MATHLIB4.
+> https://github.com/leanprover-community/mathlib4/pull/XXX
+> Any changes to this file require a corresponding PR to mathlib4.
+```
+  * Open up a current copy of mathlib, and do a once over to check that the new content in mathlib4 faithfully reflects the current content in mathlib. Then edit the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page to say `Yes mathlib4#XXX YYYYYY`, where `YYYYYY` is the git commit sha for the version of `mathlib` you checked against (e.g. from `git log`).
 
 Implicit in this proposed scenario there is no "flag day" for all of `mathlib`: we just work our way up from the bottom.
 
