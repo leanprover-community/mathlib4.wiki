@@ -58,6 +58,8 @@ This might involve:
 * find homes for or discard anything that remains (judgement required here!)
 * get everything downstream working again
 
+You can also port from Lean 3 core, as well as from mathlib3. If you find something is missing that was in Lean 3 core, please put it in the `Mathlib/Init/` directory. There is a repository `lean3port` which contains the output of `mathport` running on Lean 3 core, analogous to `mathlib3port`.
+
 ## Some common fixes
 
 * change `import Mathbin` to `import Mathlib`
