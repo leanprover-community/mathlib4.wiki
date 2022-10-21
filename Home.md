@@ -78,7 +78,7 @@ This might involve:
     ```
   * `trans`:  for now use import Mathlib.Mathport.Attributes.
   * If you run into other attributes, hopefully you will find them noted as needing porting in `Mathlib/Mathport/Syntax.lean` (which you can freely import if needed, I guess), or they should already be implemented somewhere, and searching for `register.*attr` should help you locate it.
-
+* `#synth` is useful for discovering if and where instances are available (e.g. as `#synth Semiring Nat`)
 * See also the Lean 4 documentation about [differences with Lean 3](https://leanprover.github.io/lean4/doc/lean3changes.html).
 
 ## Linting
