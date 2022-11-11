@@ -116,6 +116,7 @@ If Lean complains it does not know about the `#align` command then you need to i
 ## Naming convention
 
 We use the convention that definitions of terms are lowerCamelCase, definitions of types (including structures, classes, and Prop-valued definitions) are UpperCamelCase. Theorems are generally snake_case, but if the the name includes a definition, then that definition is written as lowerCamelCase (for both terms and types).
+Note if a theorem name includes a definition, then it has to be aligned by hand.
 
 ### Examples
 
@@ -123,10 +124,12 @@ We use the convention that definitions of terms are lowerCamelCase, definitions 
 def Set.univ {α : Type_} : Set α := sorry
 
 class NeZero : Prop := sorry
+#align ne_zero NeZero
 
 theorem : NeZero.ne : sorry := sorry
 
 theorem : neZero_iff : sorry := sorry
+#align ne_zero_iff neZero_iff
 ```
 
 ## Known tactic issues
