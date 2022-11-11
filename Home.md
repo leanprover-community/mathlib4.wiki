@@ -118,6 +118,8 @@ If Lean complains it does not know about the `#align` command then you need to i
 We use the convention that definitions of terms are lowerCamelCase, definitions of types (including structures, classes, and Prop-valued definitions) are UpperCamelCase. Theorems are generally snake_case, but if the the name includes a definition, then that definition is written as lowerCamelCase (for both terms and types).
 Note if a theorem name includes a definition, then it has to be aligned by hand.
 
+Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
+
 ### Examples
 
 ```lean
