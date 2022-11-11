@@ -113,6 +113,22 @@ But even beyond this, whenever mathport gets a name wrong you want to use an `#a
 
 If Lean complains it does not know about the `#align` command then you need to import `Mathlib.Mathport.Rename`.
 
+## Naming convention
+
+We use the convention that definitions of terms are lowerCamelCase, definitions of types (including structures, classes, and Prop-valued definitions) are UpperCamelCase. Theorems are generally snake_case, but if the the name includes a definition, then that definition is written as lowerCamelCase (for both terms and types).
+
+### Examples
+
+```lean
+def Set.univ {α : Type_} : Set α := sorry
+
+class NeZero : Prop := sorry
+
+theorem : NeZero.ne : sorry := sorry
+
+theorem : neZero_iff : sorry := sorry
+```
+
 ## Known tactic issues
 
 * `change e` defined in `Mathlib.Tactic.Basic` as an alias for `show e`, but the `at` form and `change .. with ..` are both defined without implementation in lean 4 core. These are just missing an implementation (and they should either be PR'd to lean 4 or moved to mathlib4).
