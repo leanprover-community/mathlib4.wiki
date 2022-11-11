@@ -114,6 +114,7 @@ But even beyond this, whenever mathport gets a name wrong you want to use an `#a
 If Lean complains it does not know about the `#align` command then you need to import `Mathlib.Mathport.Rename`.
 
 ## Naming convention
+(note: These are work in progress)
 
 We use the convention that definitions of terms are lowerCamelCase, definitions of types (including structures, classes, and Prop-valued definitions) are UpperCamelCase. Theorems are generally snake_case, but if the the name includes a definition, then that definition is written as lowerCamelCase (for both terms and types).
 Note if a theorem name includes a definition, then it has to be aligned by hand.
@@ -133,6 +134,9 @@ theorem : NeZero.ne : sorry := sorry
 theorem : neZero_iff : sorry := sorry
 #align ne_zero_iff neZero_iff
 ```
+### Further conventions
+
+- Categories are suffixed with `Cat`, e.g. `LatticeCat`.
 
 ## Known tactic issues
 
