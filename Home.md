@@ -103,7 +103,7 @@ inductive Nat where
   | succ (n : Nat) : Nat
 ```
 
-We also expect documentation of notations. One way to generate them is through the attribute `@[inheritDoc]`. This attribute takes a declaration name as an optional parameter in case Lean doesn't figure out which declaration should give its documentation to the notation.
+We also expect documentation of notations. You should usually use the `@[inherit_doc]` attribute, which will copy the documentation from another declaration. This attribute takes a declaration name as an optional parameter in case Lean doesn't figure out which declaration should give its documentation to the notation.
 
 ## Aligning names
 
