@@ -32,7 +32,7 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
     * Encountering a surprising change in behavior in either a ported tactic or Lean core. (Ask on Zulip, create an issue, hesitantly work around or preferably note the `X.lean` is waiting on that issue.)
     * Some small changes are just going to have to happen. Leave `TODO` or `FIXME` liberally, and note any name changes you make using `#align` so mathport can follow your changes in its next run.
     * Realizing that it is not a trivial port, e.g. because it depends fundamentally on the significant changes to coercions or typeclass resolution in Lean4. (e.g. `data.nat.cast.basic` and `data.int.cast.basic` are on the nearby horizon in this category). Time to assemble the relevant experts.
-6. At this point you've either noted the file as blocked on other changes, or successfully ported the entire file!
+6. At this point you've either noted the file as blocked on other changes, or successfully ported the entire file! In this case, add it to the `Mathlib.lean` file, that is supposed to import all files of Mathlib.
 7. If it's a successful port, make the PR to `mathlib4`.
 8. Once it is accepted
   * Go to the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page and change `No` to `Yes mathlib4#XXX`, to indicate that has been ported. This will update the results that `scripts/port_status.py` produces.
