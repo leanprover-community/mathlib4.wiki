@@ -63,6 +63,8 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
 ## Some common fixes
 
 * change `import Mathbin` to `import Mathlib`
+* Add explicit imports to resolve missing dependencies where transitive imports have changed (often by identifying what the `mathlib`
+  equivalent resolves to & what the `mathlib4` equivalent is)
 * If a file imports another file from the `tactic` or `meta` folder: look at the status of which tactics that still need to be ported in 
   [this list](https://github.com/leanprover-community/mathlib4/issues/430). Tactics, attributes and commands that are not on this list 
   should be working in Lean 4.
