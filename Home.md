@@ -113,6 +113,8 @@ But even beyond this, whenever mathport gets a name wrong you want to use an `#a
 
 If Lean complains it does not know about the `#align` command then you need to import `Mathlib.Mathport.Rename`.
 
+Note that `#align` does not automatically include namespaces.
+
 ## Naming convention
 (note: These are work in progress)
 
