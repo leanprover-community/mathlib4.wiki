@@ -22,20 +22,21 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
     * either doesn't exist, or exists in a partially-ported or adhoc state
     * but for which all imports are "approximately directly ported"
   You can run `scripts/port_status.py` in the main `mathlib` directory (on a recent commit) to identify these files.
-  If you would like to "claim" that you are working on the file, you can visit the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page and change `No` to `No: WIP by [your name]`.
-2. Open that file in the [`mathlib3port`](https://github.com/leanprover-community/mathlib3port) repository.
-3. Copy and paste it into a new branch in the `mathlib4` repository.
-4. Perform a bunch of mechanical updates on the file (i.e. things that in principle `mathport` could do, but doesn't yet), see below.
-5. Try to get everything compiling again. It's usually useful to have the original mathlib file open in a separate window, so you can typecheck, discover where instances are coming from, etc. Potential obstacles include
+2. Open the [`mathlib3port`](https://github.com/leanprover-community/mathlib3port) repository and copy down the mathlib3 SHA on which your current mathlib3port is based; this is found in the README file. You will need this for the PR to mathlib4.
+3. If you would like to "claim" that you are working on the file, you can visit the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page and change `No` to `No: WIP by [your name] [mathlib3 SHA you just found]`
+4. Open that file `X.lean` in the [`mathlib3port`](https://github.com/leanprover-community/mathlib3port) repository.
+5. Copy and paste it into a new branch in the `mathlib4` repository.
+6. Perform a bunch of mechanical updates on the file (i.e. things that in principle `mathport` could do, but doesn't yet), see below.
+7. Try to get everything compiling again. It's usually useful to have the original mathlib file open in a separate window, so you can typecheck, discover where instances are coming from, etc. Potential obstacles include
     * Discovering that an import `Y.lean` which you thought was sufficiently well ported already in fact isn't. (Either patch it up, or go back to step 1 with `X = Y`.)
     * Finding that a tactic `T` used in a proof is still missing. (Either, hesitantly, replace it with simpler tactics, or decide to pause on this file, perhaps noting somewhere that `X.lean` is now waiting on `T`.)
     * Encountering a surprising change in behavior in either a ported tactic or Lean core. (Ask on Zulip, create an issue, hesitantly work around or preferably note the `X.lean` is waiting on that issue.)
     * Some small changes are just going to have to happen. Leave `TODO` or `FIXME` liberally, and note any name changes you make using `#align` so mathport can follow your changes in its next run.
     * Realizing that it is not a trivial port, e.g. because it depends fundamentally on the significant changes to coercions or typeclass resolution in Lean4. (e.g. `data.nat.cast.basic` and `data.int.cast.basic` are on the nearby horizon in this category). Time to assemble the relevant experts.
-6. At this point you've either noted the file as blocked on other changes, or successfully ported the entire file! In this case, add it to the `Mathlib.lean` file, that is supposed to import all files of Mathlib.
-7. If it's a successful port, make the PR to `mathlib4`.
-8. Once it is accepted
-  * Go to the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page and change `No` to `Yes mathlib4#XXX`, to indicate that has been ported. This will update the results that `scripts/port_status.py` produces.
+8. At this point you've either noted the file as blocked on other changes, or successfully ported the entire file! In this case, add it to the `Mathlib.lean` file, that is supposed to import all files of Mathlib.
+9. If it's a successful port, make the PR to `mathlib4` and be sure to include the mathlib3 SHA you found in Step 2 to the PR description.
+10. Once it is accepted
+  * Go to the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page and change `No` to `Yes mathlib4#XXX [mathlib3 SHA]`, to indicate that has been ported and specify the mathlib3 SHA on which it was based. This will update the results that `scripts/port_status.py` produces.
   * Make a PR to `mathlib` adding to the top of the module doc the text 
 ```text
 > THIS FILE IS SYNCHRONIZED WITH MATHLIB4.
