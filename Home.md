@@ -121,14 +121,14 @@ Note that `#align` does not automatically include namespaces.
 (note: These are work in progress)
 
 We use the convention that definitions of terms are lowerCamelCase, definitions of types (including structures, classes, and Prop-valued definitions) are UpperCamelCase. Theorems are generally snake_case, but if the the name includes a definition, then that definition is written as lowerCamelCase (for both terms and types).
-Note if a theorem name includes a definition, then it has to be aligned by hand.
+Note that if a theorem contains such a lowerCamelCase component corresponding to a definition with multiple words, mathport will usually get the name wrong and it has to be aligned by hand.
 
 Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
 
 ### Examples
 
 ```lean
-def Set.univ {α : Type_} : Set α := sorry
+def Set.univ {α : Type _} : Set α := sorry
 
 class NeZero : Prop := sorry
 #align ne_zero NeZero
