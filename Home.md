@@ -43,7 +43,7 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
 > https://github.com/leanprover-community/mathlib4/pull/XXX
 > Any changes to this file require a corresponding PR to mathlib4.
 ```
-  * Open up a current copy of mathlib, and do a once over to check that the new content in mathlib4 faithfully reflects the current content in mathlib. Then edit the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page to say `Yes mathlib4#XXX YYYYYY`, where `YYYYYY` is the git commit sha for the version of `mathlib` you checked against (e.g. from `git log`).
+  * Once this mathlib PR is merged, the `port_status` will flag your file as changed after the SHA you wrote in the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) (because of your PR!). You need to update the SHA to this newer mathlib3 version, but please *be sure* no other modification have been done to the file.
 
 Implicit in this proposed scenario there is no "flag day" for all of `mathlib`: we just work our way up from the bottom.
 
