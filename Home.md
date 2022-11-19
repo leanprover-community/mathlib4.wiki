@@ -37,12 +37,7 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
 9. If it's a successful port, make the PR to `mathlib4` and be sure to include the mathlib3 SHA you found in Step 2 to the PR description.
 10. Once it is accepted
   * Go to the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page and change `No` to `Yes mathlib4#XXX [mathlib3 SHA]`, to indicate that has been ported and specify the mathlib3 SHA on which it was based. This will update the results that `scripts/port_status.py` produces.
-  * Make a PR to `mathlib` adding to the top of the module doc the text 
-```text
-> THIS FILE IS SYNCHRONIZED WITH MATHLIB4.
-> https://github.com/leanprover-community/mathlib4/pull/XXX
-> Any changes to this file require a corresponding PR to mathlib4.
-```
+  * Run `scripts/add_port_comments.py` and create a PR with the results
   * Once this mathlib PR is merged, the `port_status` will flag your file as changed after the SHA you wrote in the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) (because of your PR!). You need to update the SHA to this newer mathlib3 version, but please *be sure* no other modification have been done to the file.
 
 Implicit in this proposed scenario there is no "flag day" for all of `mathlib`: we just work our way up from the bottom.
