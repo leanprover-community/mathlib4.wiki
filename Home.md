@@ -159,7 +159,7 @@ variable (g : α → Prop) (x : Subtype g)
 ```
 the coercion `(x : α)` is elaborated as `x.val`.
 
-Example:
+### Consequences for porting
 
 This lemma for `Subtype` is not needed in mathlib4:
 ```lean
