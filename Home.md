@@ -183,3 +183,15 @@ To define coercions, there exists now the `coe` attribute:
 ## Known tactic issues
 
 * `change e` defined in `Mathlib.Tactic.Basic` as an alias for `show e`, but the `at` form and `change .. with ..` are both defined without implementation in lean 4 core. These are just missing an implementation (and they should either be PR'd to lean 4 or moved to mathlib4).
+
+## Tips and tricks
+
+### Auto-implicits
+Lean 4 has automatic generation for implicit types, so that the following code is valid without explicitly mentioning `α` or `β`:
+```lean
+variable (f : α ≃ β)
+```
+When porting this may cause errors due to mathlib3port not aligning names correctly, so it can help to turn auto-implicits off with
+```lean
+set_option autoImplicit false
+```
