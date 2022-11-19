@@ -153,16 +153,16 @@ variable (f : α ≃ β) (a : α)
 ```
 the application `f a` is syntactically equal to `f.toFun a`.
 
-### Consequences for porting
-
-This means that we can get rid of lemmas that used to do the simplification `f.to_fun x` to `⇑f x` as these lemmas are now syntactic tautologies.
 Similarly
 ```lean
 variable (g : α → Prop) (x : Subtype g)
 ```
 the coercion `(x : α)` is elaborated as `x.val`.
 
-This lemma for `Subtype` is not needed in mathlib4:
+### Consequences for porting
+
+This means that we can get rid of lemmas that used to do the simplification `f.to_fun x` to `⇑f x` as these lemmas are now syntactic tautologies.
+This lemma for `Subtype` is not needed anymore in mathlib4:
 ```lean
 theorem val_eq_coe {x : Subtype p} : x.1 = ↑x :=
   rfl
