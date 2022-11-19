@@ -25,7 +25,7 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
 2. Open the [`mathlib3port`](https://github.com/leanprover-community/mathlib3port) repository and copy down the mathlib3 SHA on which your current mathlib3port is based; this is found in the README file. You will need this for the PR to mathlib4.
 3. If you would like to "claim" that you are working on the file, you can visit the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page and change `No` to `No: WIP by [your name] [mathlib3 SHA you just found]`
 4. Open that file `X.lean` in the [`mathlib3port`](https://github.com/leanprover-community/mathlib3port) repository.
-5. Copy and paste it into a new branch in the `mathlib4` repository.
+5. Copy and paste it into a new branch in the `mathlib4` repository, and **commit it as-is**. This allows reviewers to see the diff between mathport and the manually ported version, making it easy to check aligns and similar statements.
 6. Perform a bunch of mechanical updates on the file (i.e. things that in principle `mathport` could do, but doesn't yet), see below.
 7. Try to get everything compiling again. It's usually useful to have the original mathlib file open in a separate window, so you can typecheck, discover where instances are coming from, etc. Potential obstacles include
     * Discovering that an import `Y.lean` which you thought was sufficiently well ported already in fact isn't. (Either patch it up, or go back to step 1 with `X = Y`.)
