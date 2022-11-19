@@ -158,6 +158,9 @@ variable (g : α → Prop) (x : Subtype g)
 ```
 the coercion `(x : α)` is elaborated as `x.val`.
 
+There are several different typeclasses for coercions, the most common ones being `Coe`, `CoeFun` and `CoeTail`.
+Usually, mathlib3's `coe` corresponds to `Coe`, `coe_fn` to `CoeFun` and `coeTC` to `CoeTail`.
+
 ### Consequences for porting
 
 This means that we can get rid of lemmas that used to do the simplification `f.to_fun x` to `⇑f x` as these lemmas are now syntactic tautologies.
