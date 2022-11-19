@@ -174,10 +174,14 @@ instance coe_trans [Zero M] [Coe R S] [CoeTail S M] [h : NeZero (r : M)] : NeZer
 ```
 
 ### Coercion tag
-To define coercions, there exists now the `coe` attribute:
+To define coercions, there exists now the `coe` attribute to automatically create the `↑` delaborator and the `norm_cast` attribute.
+A complete definition of a coercion might look like this:
 ```lean
 @[coe] def cast [AddGroupWithOne R] : ℤ → R := AddGroupWithOne.intCast
+
+instance [AddGroupWithOne R] : CoeTail ℤ R where coe := cast
 ```
+For
 
 ## Known tactic issues
 
