@@ -152,14 +152,15 @@ In Lean 4 coercions are elaborated directly, so given
 variable (f : α ≃ β) (a : α)
 ```
 the application `f a` is syntactically equal to `f.toFun a`.
+
+### Consequences for porting
+
 This means that we can get rid of lemmas that used to do the simplification `f.to_fun x` to `⇑f x` as these lemmas are now syntactic tautologies.
 Similarly
 ```lean
 variable (g : α → Prop) (x : Subtype g)
 ```
 the coercion `(x : α)` is elaborated as `x.val`.
-
-### Consequences for porting
 
 This lemma for `Subtype` is not needed in mathlib4:
 ```lean
