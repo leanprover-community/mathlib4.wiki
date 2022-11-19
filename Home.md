@@ -145,6 +145,40 @@ theorem : neZero_iff : sorry := sorry
 
 - Categories are suffixed with `Cat`, e.g. `LatticeCat`.
 
+## Coercions
+
+In Lean 4 coercions are elaborated directly, so given
+````
+variable (f : α ≃ β) (a : α)
+````
+the application `f a` is syntactically equal to `f.toFun a`.
+This means that we can get rid of lemmas that used to do the simplification `f.to_fun x` to `⇑f x` as these lemmas are now syntactic tautologies.
+Similarly
+````
+variable (g : α → Prop) (x : Subtype g)
+````
+the coercion `(x : α)` is elaborated as `x.val`.
+
+Example:
+
+This lemma for `Subtype` is not needed in mathlib4:
+````
+theorem val_eq_coe {x : Subtype p} : x.1 = ↑x :=
+  rfl
+````
+
+Another consequence is that certain instances become unnecessary:
+````
+instance coe_trans [Zero M] [Coe R S] [CoeTail S M] [h : NeZero (r : M)] : NeZero ((r : S) : M) :=
+  ⟨h.out⟩
+````
+
+### Coercion tag
+To define coercions, there exists now the `coe` attribute:
+````
+@[coe] def cast [AddGroupWithOne R] : ℤ → R := AddGroupWithOne.intCast
+````
+
 ## Known tactic issues
 
 * `change e` defined in `Mathlib.Tactic.Basic` as an alias for `show e`, but the `at` form and `change .. with ..` are both defined without implementation in lean 4 core. These are just missing an implementation (and they should either be PR'd to lean 4 or moved to mathlib4).
