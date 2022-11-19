@@ -83,7 +83,6 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
     ```
   * `trans`:  for now use import Mathlib.Mathport.Attributes.
   * If you run into other attributes, hopefully you will find them noted as needing porting in `Mathlib/Mathport/Syntax.lean` (which you can freely import if needed, I guess), or they should already be implemented somewhere, and searching for `register.*attr` should help you locate it.
-* `#synth` is useful for discovering if and where instances are available (e.g. as `#synth Semiring Nat`)
 * See also the Lean 4 documentation about [differences with Lean 3](https://leanprover.github.io/lean4/doc/lean3changes.html).
 * When declaring a structure, if a field needs to be put on a new line, then each fields need to be on a new line, or at least the first after the `with` keyword must be on a new line.
 * The command `include` and `omit` are gone in Lean4, you can safely delete the corresponding lines. Lean should be able to do the right thing by default. 
@@ -195,3 +194,6 @@ When porting this may cause errors due to mathlib3port not aligning names correc
 ```lean
 set_option autoImplicit false
 ```
+
+### Finding instances
+`#synth` is useful for discovering if and where instances are available (e.g. as `#synth Semiring Nat`)
