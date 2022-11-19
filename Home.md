@@ -148,36 +148,36 @@ theorem : neZero_iff : sorry := sorry
 ## Coercions
 
 In Lean 4 coercions are elaborated directly, so given
-````
+```lean
 variable (f : α ≃ β) (a : α)
-````
+```
 the application `f a` is syntactically equal to `f.toFun a`.
 This means that we can get rid of lemmas that used to do the simplification `f.to_fun x` to `⇑f x` as these lemmas are now syntactic tautologies.
 Similarly
-````
+```lean
 variable (g : α → Prop) (x : Subtype g)
-````
+```
 the coercion `(x : α)` is elaborated as `x.val`.
 
 Example:
 
 This lemma for `Subtype` is not needed in mathlib4:
-````
+```lean
 theorem val_eq_coe {x : Subtype p} : x.1 = ↑x :=
   rfl
-````
+```
 
 Another consequence is that certain instances become unnecessary:
-````
+```lean
 instance coe_trans [Zero M] [Coe R S] [CoeTail S M] [h : NeZero (r : M)] : NeZero ((r : S) : M) :=
   ⟨h.out⟩
-````
+```
 
 ### Coercion tag
 To define coercions, there exists now the `coe` attribute:
-````
+```lean
 @[coe] def cast [AddGroupWithOne R] : ℤ → R := AddGroupWithOne.intCast
-````
+```
 
 ## Known tactic issues
 
