@@ -84,6 +84,8 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
 
 ## Linting
 
+Run lints by adding `#lint` at the **bottom** of the file.
+
 If the file you are importing don't give you access to the `#lint` command then you need to add
 ```lean
 import Std.Tactic.Lint.Frontend
