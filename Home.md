@@ -181,7 +181,6 @@ A complete definition of a coercion might look like this:
 
 instance [AddGroupWithOne R] : CoeTail ℤ R where coe := cast
 ```
-For
 
 ## Known tactic issues
 
