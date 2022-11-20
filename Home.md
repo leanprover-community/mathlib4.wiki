@@ -108,7 +108,7 @@ We also expect documentation of notations. You should usually use the `@[inherit
 
 ## Aligning names
 
-In `Mathlib.Mathport.SpecialNames` there are a bunch of commands of the form `#align lean3_name lean4Name`, but you can place them anywhere. These instruct mathport to adjust its naming on a case-by-case basis, and we need to be using it a lot more than we are. Note that  mathport#187 removes the `\_x`'s in exchange for now quite often running into severe type errors and having to stub stuff out. Basically, it will now assume that any name clashes are intentional and will use the clashed name even if it's not type correct (instead of making up `\_x` names), but that means that some definitions that actually do need to be different, like `CoeT` or `Stream`, need to be manually marked for realignment.
+In `Mathlib.Mathport.Rename` there are a bunch of commands of the form `#align lean3_name lean4Name`, but you can place them anywhere. These instruct mathport to adjust its naming on a case-by-case basis, and we need to be using it a lot more than we are. Note that  mathport#187 removes the `\_x`'s in exchange for now quite often running into severe type errors and having to stub stuff out. Basically, it will now assume that any name clashes are intentional and will use the clashed name even if it's not type correct (instead of making up `\_x` names), but that means that some definitions that actually do need to be different, like `CoeT` or `Stream`, need to be manually marked for realignment.
 
 But even beyond this, whenever mathport gets a name wrong you want to use an `#align` directive to change the name to the desired thing, even if you have already fixed the definition, because that influences all future references of that definition.
 
