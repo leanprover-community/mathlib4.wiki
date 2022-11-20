@@ -127,6 +127,8 @@ We use the following conventions
 4. In a snake_case name, _references_ to types and terms are always lowerCamelCase
 5. Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
 
+There are some rare counter-exceptions to preserve local naming symmetry: e.g., we use `Ne` rather than `NE` to follow the example of `Eq`; any such counter-exceptions should be discussed on the Zulip.
+
 Note that if a theorem contains such a lowerCamelCase component corresponding to a definition with multiple words, mathport will usually get the name wrong and it has to be aligned by hand.
 
 ### Examples
@@ -137,6 +139,7 @@ def Set.univ {α : Type _} : Set α := sorry
 
 class NeZero : Prop := sorry
 #align ne_zero NeZero
+-- rule 1 with rare counter-exception for `Ne`
 
 theorem : NeZero.ne : sorry := sorry
 
@@ -156,6 +159,14 @@ theorem le_iff_lt_or_eq {a b : α} : a ≤ b ↔ a < b ∨ a = b := sorry
 -- lower_snake case following rule 3, references to acronyms use rule 5
 ```
 ### Further conventions
+
+## Type Classes
+
+Where Lean 3 often named type classes by the predicate implementing them implied, Lean 4 prefers to name the noun of the attribute implied by implementing them.
+
+Examples
+- Lean 3: `has_mul`, Lean 4: `Mul`
+- Lean 3: `is_lawful_monad`, Lean 4: `LawfulMonad`
 
 - Categories are suffixed with `Cat`, e.g. `LatticeCat`.
 
