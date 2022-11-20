@@ -168,6 +168,8 @@ Examples
 - Lean 3: `has_mul`, Lean 4: `Mul`
 - Lean 3: `is_lawful_monad`, Lean 4: `LawfulMonad`
 
+## Categories
+
 - Categories are suffixed with `Cat`, e.g. `LatticeCat`.
 
 ## Coercions
