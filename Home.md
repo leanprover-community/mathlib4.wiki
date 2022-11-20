@@ -119,15 +119,21 @@ Note that `#align` does not automatically include namespaces.
 ## Naming convention
 (note: These are work in progress)
 
-We use the convention that definitions of terms are lowerCamelCase, definitions of types (including structures, classes, and Prop-valued definitions) are UpperCamelCase. Theorems are mostly snake_case, but if the the name includes a definition, then that definition is written as lowerCamelCase (for both terms and types).
-Note that if a theorem contains such a lowerCamelCase component corresponding to a definition with multiple words, mathport will usually get the name wrong and it has to be aligned by hand.
+We use the following conventions
 
-Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
+1. Types (including structures, inductive types, type classes, and Prop-valued definitions) are named with UpperCamelCase
+2. Terms (e.g. inductive constructors, structure fields, type class members) are lowerCamelCase
+3. Other names, including those of theorems default to snake_case
+4. In a snake_case name, _references_ to types and terms are always lowerCamelCase
+5. Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
+
+Note that if a theorem contains such a lowerCamelCase component corresponding to a definition with multiple words, mathport will usually get the name wrong and it has to be aligned by hand.
 
 ### Examples
 
 ```lean
 def Set.univ {α : Type _} : Set α := sorry
+-- `Set` is UpperCamelCase as a type (rule 1), `univ` follows rule 3
 
 class NeZero : Prop := sorry
 #align ne_zero NeZero
@@ -136,6 +142,18 @@ theorem : NeZero.ne : sorry := sorry
 
 theorem : neZero_iff : sorry := sorry
 #align ne_zero_iff neZero_iff
+-- reference to `NeZero` follows rule 4
+
+class OrElse (α : Type u) where
+  orElse  : α → (Unit → α) → α 
+-- `OrElse` UpperCamelCase as a type, `orElse` lowerCamelCase following rule 2
+
+class LT (α : Type u) where
+  lt : α → α → Prop
+-- names follow rule 5
+
+theorem le_iff_lt_or_eq {a b : α} : a ≤ b ↔ a < b ∨ a = b := sorry
+-- lower_snake case following rule 3, references to acronyms use rule 5
 ```
 ### Further conventions
 
