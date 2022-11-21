@@ -204,7 +204,7 @@ instance coe_trans [Zero M] [Coe R S] [CoeTail S M] [h : NeZero (r : M)] : NeZer
   ⟨h.out⟩
 ```
 
-If the coercion function appears explicitly in a theorem, then it to be replaced by the function that is used in the coercion.
+If the coercion function appears explicitly in a theorem, then it needs to be replaced by the function that is used in the coercion.
 So for example
 ```lean
 theorem cast_injective : injective (coe : ℕ → R) := sorry
