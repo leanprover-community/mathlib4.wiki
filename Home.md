@@ -226,7 +226,7 @@ instance [AddGroupWithOne R] : CoeTail ℤ R where coe := cast
 ## Known tactic issues
 
 * `change e` defined in `Mathlib.Tactic.Basic` as an alias for `show e`, but the `at` form and `change .. with ..` are both defined without implementation in lean 4 core. These are just missing an implementation (and they should either be PR'd to lean 4 or moved to mathlib4).
-* `to_additive` attribute doesn't correctly translate some names, e.g. `MonoidHomClass.toOneHomClass -> AddMonoidHomClass.toZeroHomClass`. It has issues with flipping variable order in `pow -> nsmul` and `zpow -> zsmul`. The contents of some instance declarations are not properly translated by `to_additive`, e.g. `MonoidHom.monoidHomClass -> AddMonoidHom.addMonoidHomClass`. In such cases, the equivalent additive theorems and definitions need to be manually stated. One may also need to append `attribute [to_additive my_additive_theorem] my_multiplicative theorem` to help the tactic with name translations.
+* `to_additive` attribute doesn't correctly translate some names, e.g. `MonoidHomClass.toOneHomClass -> AddMonoidHomClass.toZeroHomClass`. It has issues with flipping variable order in `pow -> nsmul` and `zpow -> zsmul`. The contents of some instance declarations are not properly translated by `to_additive`, e.g. `MonoidHom.monoidHomClass -> AddMonoidHom.addMonoidHomClass`. In such cases, the equivalent additive theorems and definitions need to be manually stated. One may also need to append `attribute [to_additive my_additive_theorem] my_multiplicative_theorem` to help the tactic with name translations.
 
 ## Tips and tricks
 
