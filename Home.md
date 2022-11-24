@@ -171,6 +171,7 @@ class NeZero : Prop := sorry
 -- follows rules 1 and 4
 theorem : neZero_iff : sorry := sorry
 #align ne_zero_iff neZero_iff -- manual align is necessary due to exception
+```
 
 ### Further conventions
 
