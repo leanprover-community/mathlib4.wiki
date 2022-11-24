@@ -123,7 +123,7 @@ We use the following conventions
 
 1. Proofs (theorem names) are in `snake_case`.
 2. `Prop`s and `Type`s (inductive types, structures, classes) are in `UpperCamelCase`.
-3. Terms of `Type`s (basically anything else) are in `lowerCamelCase`.
+3. All other terms of `Props`s and `Type`s (basically anything else) are in `lowerCamelCase`.
 4. When something named with `UpperCamelCase` is part of something named with `snake_case`, it is referenced in `lowerCamelCase`.
 5. Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
 6. Rules 1-5 apply to fields of a structure or constructors of an inductive type in the same way.
@@ -135,34 +135,43 @@ Note that if a theorem contains a `lowerCamelCase` component with multiple words
 ### Examples
 
 ```lean
-def Set.univ {α : Type _} : Set α := sorry
--- `Set` is UpperCamelCase as a type (rule 1), `univ` follows rule 4
+-- follows rule 2
+structure OneHom (M : Type _) (N : Type _) [One M] [One N] where
+  toFun : M → N -- follows rule 3 via rule 6
+  map_one' : toFun 1 = 1 -- follows rule 1 via rule 6
 
-class NeZero : Prop := sorry
-#align ne_zero NeZero
--- rule 1 with rare counter-exception for `Ne`
+-- follows rule 2
+class CoeIsOneHom [One M] [One N] : Prop where
+  coe_one : (↑(1 : M) : N) = 1 -- follows rule 1 via rule 6
 
-theorem : NeZero.ne : sorry := sorry
+-- follows rule 1
+theorem map_one [OneHomClass F M N] (f : F) : f 1 = 1 := sorry
 
-theorem : neZero_iff : sorry := sorry
-#align ne_zero_iff neZero_iff
--- reference to `NeZero` follows rule 5
+-- follows rules 1 and 4
+theorem MonoidHom.to_oneHom_injective [MulOneClass M] [MulOneClass N] : sorry := sorry
 
-class OrElse (α : Type u) where
-  orElse  : α → (Unit → α) → α 
--- `OrElse` UpperCamelCase as a type, `orElse` lowerCamelCase following rule 2
+-- follows rule 3
+def outParam (α : Sort u) : Sort u := α
 
+-- follows rule 2
+class HPow (α : Type u) (β : Type v) (γ : outParam (Type w)) where
+  hPow : α → β → γ -- follows rule 3 via rule 6; note that rule 5 does not apply
+
+-- follows rules 2 and 5
 class LT (α : Type u) where
-  lt : α → α → Prop
--- names follow rule 6
+  lt : α → α → Prop -- follows rule 3 and 5
 
-class Infinite (α : Sort _) : Prop where
-  not_finite : ¬Finite α
--- would be `notFinite` by rule 2, but rule 3 overrides.
+-- follows rules 1 and 5
+theorem gt_iff_lt [LT α] {a b : α} : a > b ↔ b < a := sorry
 
-theorem le_iff_lt_or_eq {a b : α} : a ≤ b ↔ a < b ∨ a = b := sorry
--- lower_snake case following rule 4, references to acronyms use rule 6
-```
+-- follows rule 2; `Ne` is an exception to rule 5
+class NeZero : Prop := sorry
+#align ne_zero NeZero -- manual align is necessary due to exception
+
+-- follows rules 1 and 4
+theorem : neZero_iff : sorry := sorry
+#align ne_zero_iff neZero_iff -- manual align is necessary due to exception
+
 ### Further conventions
 
 ## Type Classes
