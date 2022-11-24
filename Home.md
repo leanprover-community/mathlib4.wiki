@@ -150,6 +150,8 @@ theorem map_one [OneHomClass F M N] (f : F) : f 1 = 1 := sorry
 -- follows rules 1 and 4
 theorem MonoidHom.to_oneHom_injective [MulOneClass M] [MulOneClass N] :
   Function.Injective (MonoidHom.toOneHom : (M →* N) → OneHom M N) := sorry
+-- manual align is needed due to `lowerCamelCase` with several words inside `snake_case`
+#align monoid_hom.to_one_hom_injective MonoidHom.to_oneHom_injective
 
 -- follows rule 3
 def outParam (α : Sort u) : Sort u := α
