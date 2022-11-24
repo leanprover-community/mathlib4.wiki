@@ -121,11 +121,12 @@ Note that `#align` does not automatically include namespaces.
 
 We use the following conventions
 
-1. Types (including structures, inductive types, type classes, and Prop-valued definitions) are named with UpperCamelCase
-2. Terms (e.g. inductive constructors, structure fields, type class members) are lowerCamelCase
-3. Other names, including those of theorems default to snake_case
-4. In a snake_case name, _references_ to types and terms are always lowerCamelCase
-5. Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
+1. Types (including structures, inductive types, and type classes) are named with UpperCamelCase
+2. Most terms (e.g. inductive constructors, structure fields, type class members) are lowerCamelCase
+3. Prop-valued terms are snake_case
+4. Other names, including those of theorems are snake_case
+5. In a snake_case name, _references_ to types and terms are lowerCamelCase
+6. Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
 
 There are some rare counter-exceptions to preserve local naming symmetry: e.g., we use `Ne` rather than `NE` to follow the example of `Eq`; any such counter-exceptions should be discussed on the Zulip.
 
@@ -135,7 +136,7 @@ Note that if a theorem contains such a lowerCamelCase component corresponding to
 
 ```lean
 def Set.univ {α : Type _} : Set α := sorry
--- `Set` is UpperCamelCase as a type (rule 1), `univ` follows rule 3
+-- `Set` is UpperCamelCase as a type (rule 1), `univ` follows rule 4
 
 class NeZero : Prop := sorry
 #align ne_zero NeZero
@@ -145,7 +146,7 @@ theorem : NeZero.ne : sorry := sorry
 
 theorem : neZero_iff : sorry := sorry
 #align ne_zero_iff neZero_iff
--- reference to `NeZero` follows rule 4
+-- reference to `NeZero` follows rule 5
 
 class OrElse (α : Type u) where
   orElse  : α → (Unit → α) → α 
@@ -153,10 +154,14 @@ class OrElse (α : Type u) where
 
 class LT (α : Type u) where
   lt : α → α → Prop
--- names follow rule 5
+-- names follow rule 6
+
+class Infinite (α : Sort _) : Prop where
+  not_finite : ¬Finite α
+-- would be `notFinite` by rule 2, but rule 3 overrides.
 
 theorem le_iff_lt_or_eq {a b : α} : a ≤ b ↔ a < b ∨ a = b := sorry
--- lower_snake case following rule 3, references to acronyms use rule 5
+-- lower_snake case following rule 4, references to acronyms use rule 6
 ```
 ### Further conventions
 
