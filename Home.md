@@ -148,7 +148,8 @@ class CoeIsOneHom [One M] [One N] : Prop where
 theorem map_one [OneHomClass F M N] (f : F) : f 1 = 1 := sorry
 
 -- follows rules 1 and 4
-theorem MonoidHom.to_oneHom_injective [MulOneClass M] [MulOneClass N] : sorry := sorry
+theorem MonoidHom.to_oneHom_injective [MulOneClass M] [MulOneClass N] :
+  Function.Injective (MonoidHom.toOneHom : (M →* N) → OneHom M N) := sorry
 
 -- follows rule 3
 def outParam (α : Sort u) : Sort u := α
@@ -166,11 +167,9 @@ theorem gt_iff_lt [LT α] {a b : α} : a > b ↔ b < a := sorry
 
 -- follows rule 2; `Ne` is an exception to rule 5
 class NeZero : Prop := sorry
-#align ne_zero NeZero -- manual align is necessary due to exception
 
 -- follows rules 1 and 4
-theorem : neZero_iff : sorry := sorry
-#align ne_zero_iff neZero_iff -- manual align is necessary due to exception
+theorem neZero_iff {R : Type _} [Zero R] {n : R} : NeZero n ↔ n ≠ 0 := sorry
 ```
 
 ### Further conventions
