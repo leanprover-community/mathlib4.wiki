@@ -247,7 +247,7 @@ instance [AddGroupWithOne R] : CoeTail ℤ R where coe := cast
 * `to_additive` attribute doesn't correctly translate some names. Just like in Lean 3, it has issues with flipping variable order in `pow -> smul` and `zpow -> zsmul`. In such cases, use @[to_additive my_additive_theorem]` before the multiplicative theorem.
 * `to_additive` doesn't mark additive versions as `instance`. Do this manually with e.g. `attribute [instance] AddCommGroup.toAddCommMonoid`
 * When applied to a structure: `to_additive`: doesn't automatically translate projections to extended structures other than the first, in case that the extended structures have a field in common. In this case, manually add these tags for all projections other than the first. Example: `attribute [to_additive AddCommGroup.toAddCommMonoid] CommGroup.toCommMonoid`
-
+* `to_additive` might not reliable deal with numerals or other operations on fixed types, like `Nat`. In this case, make a Zulip thread tagging @fpvandoorn. As a workaround, you can first manually state the additive version, and then the multiplicative version tagged with `@[to_additive]`.
 
 
 ## Tips and tricks
