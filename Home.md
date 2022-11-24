@@ -121,8 +121,8 @@ Note that `#align` does not automatically include namespaces.
 
 We use the following conventions
 
-1. `Prop`-valued terms (theorems) are in `snake_case`.
-2. `Type`s (non-`Prop` inductive types, structures, classes) are in `UpperCamelCase`.
+1. Proofs (theorem names) are in `snake_case`.
+2. `Prop`s and `Type`s (inductive types, structures, classes) are in `UpperCamelCase`.
 3. Terms of `Type`s (basically anything else) are in `lowerCamelCase`.
 4. When something named with `UpperCamelCase` is part of something named with `snake_case`, it is referenced in `lowerCamelCase`.
 5. Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
