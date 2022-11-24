@@ -172,6 +172,8 @@ class NeZero : Prop := sorry
 
 -- follows rules 1 and 4
 theorem neZero_iff {R : Type _} [Zero R] {n : R} : NeZero n ↔ n ≠ 0 := sorry
+-- manual align is needed due to `lowerCamelCase` with several words inside `snake_case`
+#align ne_zero_iff neZero_iff
 ```
 
 ### Further conventions
