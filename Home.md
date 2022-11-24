@@ -121,16 +121,16 @@ Note that `#align` does not automatically include namespaces.
 
 We use the following conventions
 
-1. Types (including structures, inductive types, and type classes) are named with UpperCamelCase
-2. Most terms (e.g. inductive constructors, structure fields, type class members) are lowerCamelCase
-3. Prop-valued terms are snake_case
-4. Other names, including those of theorems are snake_case
-5. In a snake_case name, _references_ to types and terms are lowerCamelCase
-6. Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
+1. `Prop`-valued terms (theorems) are in `snake_case`.
+2. `Type`s (non-`Prop` inductive types, structures, classes) are in `UpperCamelCase`.
+3. Terms of `Type`s (basically anything else) are in `lowerCamelCase`.
+4. When something named with `UpperCamelCase` is part of something named with `snake_case`, it is referenced in `lowerCamelCase`.
+5. Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
+6. Rules 1-5 apply to fields of a structure or constructors of an inductive type in the same way.
 
-There are some rare counter-exceptions to preserve local naming symmetry: e.g., we use `Ne` rather than `NE` to follow the example of `Eq`; any such counter-exceptions should be discussed on the Zulip.
+There are some rare counter-exceptions to preserve local naming symmetry: e.g., we use `Ne` rather than `NE` to follow the example of `Eq`; any such counter-exceptions should be discussed on Zulip.
 
-Note that if a theorem contains such a lowerCamelCase component corresponding to a definition with multiple words, mathport will usually get the name wrong and it has to be aligned by hand.
+Note that if a theorem contains a `lowerCamelCase` component with multiple words as in rule 4, mathport will usually get the name wrong and it has to be `#align`ed by hand.
 
 ### Examples
 
