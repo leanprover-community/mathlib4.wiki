@@ -198,6 +198,8 @@ variable (f : α ≃ β) (a : α)
 ```
 the application `f a` is syntactically equal to `f.toFun a`.
 
+**UPD**: It seems that we have some magic that prevents Lean from unfolding past `FunLike.coe`, so for types with `FunLike` instance we have a Lean3-style behavior (thus we can have generic lemmas like `map_mul`). If you define a `CoeFun` instance instead, then it unfolds to `toFun`.
+
 Similarly
 ```lean
 variable (g : α → Prop) (x : Subtype g)
