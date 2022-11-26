@@ -77,6 +77,7 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
     theorem foo : 1 = 1 := rfl
     ```
   * `trans`:  for now use import Mathlib.Mathport.Attributes.
+  * `protect_proj`: add `protected` before each field
   * If you run into other attributes, hopefully you will find them noted as needing porting in `Mathlib/Mathport/Syntax.lean` (which you can freely import if needed, I guess), or they should already be implemented somewhere, and searching for `register.*attr` should help you locate it.
 * See also the Lean 4 documentation about [differences with Lean 3](https://leanprover.github.io/lean4/doc/lean3changes.html).
 * When declaring a structure, if a field needs to be put on a new line, then each fields need to be on a new line, or at least the first after the `with` keyword must be on a new line.
@@ -148,10 +149,10 @@ class CoeIsOneHom [One M] [One N] : Prop where
 theorem map_one [OneHomClass F M N] (f : F) : f 1 = 1 := sorry
 
 -- follows rules 1 and 4
-theorem MonoidHom.to_oneHom_injective [MulOneClass M] [MulOneClass N] :
+theorem MonoidHom.toOneHom_injective [MulOneClass M] [MulOneClass N] :
   Function.Injective (MonoidHom.toOneHom : (M →* N) → OneHom M N) := sorry
 -- manual align is needed due to `lowerCamelCase` with several words inside `snake_case`
-#align monoid_hom.to_one_hom_injective MonoidHom.to_oneHom_injective
+#align monoid_hom.to_one_hom_injective MonoidHom.toOneHom_injective
 
 -- follows rule 3
 def outParam (α : Sort u) : Sort u := α
