@@ -122,7 +122,7 @@ Note that `#align` does not automatically include namespaces.
 
 We use the following conventions
 
-1. Proofs (theorem names) are in `snake_case`.
+1. Terms of `Prop`s (proofs, theorem names) are in `snake_case`.
 2. `Prop`s and `Type`s (inductive types, structures, classes) are in `UpperCamelCase`.
 3. All other terms of `Type`s (basically anything else) are in `lowerCamelCase`.
 4. When something named with `UpperCamelCase` is part of something named with `snake_case`, it is referenced in `lowerCamelCase`.
