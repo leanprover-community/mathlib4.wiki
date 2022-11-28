@@ -123,7 +123,7 @@ Note that `#align` does not automatically include namespaces.
 We use the following conventions
 
 1. Terms of `Prop`s (proofs, theorem names) are in `snake_case`.
-2. `Prop`s and `Type`s (inductive types, structures, classes) are in `UpperCamelCase`.
+2. `Prop`s and `Type`s (or `Sort`) (inductive types, structures, classes) are in `UpperCamelCase`. `def`s that are Type or Prop valued follow this rules. (please note the distinction between `def Foo : Type` and `def foo: (α: Type)`
 3. All other terms of `Type`s (basically anything else) are in `lowerCamelCase`.
 4. When something named with `UpperCamelCase` is part of something named with `snake_case`, it is referenced in `lowerCamelCase`.
 5. Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
@@ -186,6 +186,8 @@ Where Lean 3 often named type classes by the predicate implementing them implied
 Examples
 - Lean 3: `has_mul`, Lean 4: `Mul`
 - Lean 3: `is_lawful_monad`, Lean 4: `LawfulMonad`
+
+For the `mathlib` port, we wish to follow this for `has_foo` typeclasses, which should be named `Foo`; for `is_foo` typeclasses, we <?>
 
 ## Categories
 
