@@ -36,10 +36,10 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
 8. At this point you've either noted the file as blocked on other changes, or successfully ported the entire file! In this case, add it to the `Mathlib.lean` file, that is supposed to import all files of Mathlib.
 9. If it's a successful port, make the PR to `mathlib4` and be sure to include the mathlib3 SHA you found in Step 2 to the PR description.
 10. Once it is accepted
-  * Go to the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page and change `No` to `Yes mathlib4#XXX [mathlib3 SHA]`, to indicate that has been ported and specify the mathlib3 SHA on which it was based. This will update the results that `scripts/port_status.py` produces.
-  * Wait for CI to update port comments in mathlib
-  * Once this mathlib PR is merged, the `port_status` should flag your file as correctly frozen.
-    If it claims that the file has changed since you ported it, then it means it really has changed; the freeze comment is ignored in this computation.
+    * Go to the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page and change `No` to `Yes mathlib4#XXX [mathlib3 SHA]`, to indicate that has been ported and specify the mathlib3 SHA on which it was based. This will update the results that `scripts/port_status.py` produces.
+    * Wait for CI to update port comments in mathlib
+    * Once this mathlib PR is merged, the `port_status` should flag your file as correctly frozen.
+      If it claims that the file has changed since you ported it, then it means it really has changed; the freeze comment is ignored in this computation.
 
 Implicit in this proposed scenario there is no "flag day" for all of `mathlib`: we just work our way up from the bottom.
 
