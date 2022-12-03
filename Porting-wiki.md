@@ -12,7 +12,8 @@ The current state of play:
 3. The theory development in `mathlib4` is at a cusp, transitioning from "a mix of directly ported stuff and adhoc by-hand porting or experimentation", to "most files in it are good approximations of a direct port from `mathlib3`"
 4. Porting theory development is helpful for tactic porting (judicious use of `sorry` gets you a long way, but there's no particular need for theory development to lag behind).
 5. There is (hopefully!!!) lots of latent enthusiasm for putting in the work to port the theory development in mathlib3.
-6. But it is not immediately obvious what to do.
+
+This document explains how to get involved with the porting process.
 
 ## Porting procedure
 
