@@ -17,7 +17,7 @@ This document explains how to get involved with the porting process.
 
 ## Porting procedure
 
-Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the whole process on a very simple file.
+Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the whole process on a very simple file. It is slightly out of date; the instructions below should be regarded as canonical.
 
 1. Identify a file `X.lean` in mathlib4 which
     * either doesn't exist, or exists in a partially-ported or adhoc state
