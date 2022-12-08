@@ -252,10 +252,13 @@ instance [AddGroupWithOne R] : CoeTail ℤ R where coe := cast
 ## Known tactic issues
 
 * `change e` defined in `Mathlib.Tactic.Basic` as an alias for `show e`, but the `at` form and `change .. with ..` are both defined without implementation in lean 4 core. These are just missing an implementation (and they should either be PR'd to lean 4 or moved to mathlib4).
+
+### `to_additive` issues
+
 * `to_additive` attribute doesn't correctly translate some names. Just like in Lean 3, it has issues with flipping variable order in `pow -> smul` and `zpow -> zsmul`. In such cases, use @[to_additive my_additive_theorem]` before the multiplicative theorem.
 * When applied to a structure: `to_additive`: doesn't automatically translate projections to extended structures other than the first, in case that the extended structures have a field in common. In this case, manually add these tags for all projections other than the first. Example: `attribute [to_additive AddCommGroup.toAddCommMonoid] CommGroup.toCommMonoid`. You can easily see which projections are translated with `attribute [to_additive? ...] ...`.
 * `to_additive` might not reliable deal with numerals or other operations on fixed types, like `Nat`. In this case, make a Zulip thread tagging @fpvandoorn. As a workaround, you can first manually state the additive version, and then the multiplicative version tagged with `@[to_additive]`.
-
+* `to_additive` variants do not currently get automatically `#align`d following the rules for the `def`, `theorem`, `instance` -- until this is fixed, one must manually `#align` the names that are created via `to_additive` (see https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/.23align.20and.20to_additive/near/314364635 for an example). 
 
 ## Tips and tricks
 
