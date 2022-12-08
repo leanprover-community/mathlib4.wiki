@@ -83,7 +83,7 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
   * `protect_proj`: add `protected` before each field
   * If you run into other attributes, hopefully you will find them noted as needing porting in `Mathlib/Mathport/Syntax.lean` (which you can freely import if needed, I guess), or they should already be implemented somewhere, and searching for `register.*attr` should help you locate it.
 * See also the Lean 4 documentation about [differences with Lean 3](https://leanprover.github.io/lean4/doc/lean3changes.html).
-* When declaring a structure, if a field needs to be put on a new line, then each fields need to be on a new line, or at least the first after the `with` keyword must be on a new line.
+* When declaring a structure, if a field needs to be put on a new line, then each fields need to be on a new line, or at least the first after the `with` keyword must be on a new line.  If you hit the error "expected '}'", it's probably this.
 * The command `include` and `omit` are gone in Lean4, you can safely delete the corresponding lines. Lean should be able to do the right thing by default. 
 
 ## Linting
