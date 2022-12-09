@@ -85,6 +85,9 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
 * See also the Lean 4 documentation about [differences with Lean 3](https://leanprover.github.io/lean4/doc/lean3changes.html).
 * When declaring a structure, if a field needs to be put on a new line, then each fields need to be on a new line, or at least the first after the `with` keyword must be on a new line.  If you hit the error "expected '}'", it's probably this.
 * The command `include` and `omit` are gone in Lean4, you can safely delete the corresponding lines. Lean should be able to do the right thing by default. 
+* The simplifier behaves differently, in ways that are not still fully documented.  Some changes that might be needed:
+  * add the lemma `iff_self` to a failing `simp only [...]`, especially if the goal state looks like this might be relevant (`P ↔ P`): the Lean 3 simplifier did simp onlys a bit differently and that simplification was included by default.  [Zulip discussion](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/.60simp.60.20.28or.20.60refl.60.3F.29.20difference.20Lean.203.2F4), [Lean 4 PR which would change this](https://github.com/leanprover/lean4/pull/1936)
+  * a "non-confluent" simp is not guaranteed to behave the same way between Lean 3 and Lean 4.  You can squeeze the Lean 3 `simp` to a `simp only` and copy it over, or you can identify the different path taken in Lean 4 by squeezing both simps and then omit the bad lemma which starts this path with `simp [..., -bad_lemma]`.  [Zulip discussion](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Difference.20in.20simp.20lemma.20priorities.3F)
 
 ## Linting
 
