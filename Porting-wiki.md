@@ -131,13 +131,14 @@ Note that `#align` does not automatically include namespaces.
 We use the following conventions
 
 1. Terms of `Prop`s (proofs, theorem names) are in `snake_case`.
-2. `Prop`s and `Type`s (or `Sort`) (inductive types, structures, classes) are in `UpperCamelCase`. `def`s that are Type or Prop valued follow this rules. (please note the distinction between `def Foo : Type` and `def foo: (α: Type)`
-3. All other terms of `Type`s (basically anything else) are in `lowerCamelCase`.
-4. When something named with `UpperCamelCase` is part of something named with `snake_case`, it is referenced in `lowerCamelCase`.
-5. Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
-6. Rules 1-5 apply to fields of a structure or constructors of an inductive type in the same way.
+2. `Prop`s and `Type`s (or `Sort`) (inductive types, structures, classes) are in `UpperCamelCase`.
+3. Functions are named the same way as their return values (e.g. a function of type `A → B → C` is named as though it is a term of type `C`).
+4. All other terms of `Type`s (basically anything else) are in `lowerCamelCase`.
+5. When something named with `UpperCamelCase` is part of something named with `snake_case`, it is referenced in `lowerCamelCase`.
+6. Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
+7. Rules 1-6 apply to fields of a structure or constructors of an inductive type in the same way.
 
-There are some rare counter-exceptions to preserve local naming symmetry: e.g., we use `Ne` rather than `NE` to follow the example of `Eq`; any such counter-exceptions should be discussed on Zulip.
+There are some rare counter-exceptions to preserve local naming symmetry: e.g., we use `Ne` rather than `NE` to follow the example of `Eq`; `outParam` has a `Sort` output but is not `UpperCamelCase`; etc. Any such counter-exceptions should be discussed on Zulip.
 
 Note that if a theorem contains a `lowerCamelCase` component with multiple words as in rule 4, mathport will usually get the name wrong and it has to be `#align`ed by hand.
 
@@ -146,40 +147,37 @@ Note that if a theorem contains a `lowerCamelCase` component with multiple words
 ```lean
 -- follows rule 2
 structure OneHom (M : Type _) (N : Type _) [One M] [One N] where
-  toFun : M → N -- follows rule 3 via rule 6
-  map_one' : toFun 1 = 1 -- follows rule 1 via rule 6
+  toFun : M → N -- follows rule 4 via rule 3 and rule 7
+  map_one' : toFun 1 = 1 -- follows rule 1 via rule 7
 
--- follows rule 2
+-- follows rule 2 via rule 3
 class CoeIsOneHom [One M] [One N] : Prop where
   coe_one : (↑(1 : M) : N) = 1 -- follows rule 1 via rule 6
 
--- follows rule 1
+-- follows rule 1 via rule 3
 theorem map_one [OneHomClass F M N] (f : F) : f 1 = 1 := sorry
 
--- follows rules 1 and 4
+-- follows rules 1 and 5
 theorem MonoidHom.toOneHom_injective [MulOneClass M] [MulOneClass N] :
   Function.Injective (MonoidHom.toOneHom : (M →* N) → OneHom M N) := sorry
 -- manual align is needed due to `lowerCamelCase` with several words inside `snake_case`
 #align monoid_hom.to_one_hom_injective MonoidHom.toOneHom_injective
 
--- follows rule 3
-def outParam (α : Sort u) : Sort u := α
-
 -- follows rule 2
-class HPow (α : Type u) (β : Type v) (γ : outParam (Type w)) where
+class HPow (α : Type u) (β : Type v) (γ : Type w) where
   hPow : α → β → γ -- follows rule 3 via rule 6; note that rule 5 does not apply
 
--- follows rules 2 and 5
+-- follows rules 2 and 6
 class LT (α : Type u) where
-  lt : α → α → Prop -- follows rule 3 and 5
+  lt : α → α → Prop -- follows rule 4 and 6
 
--- follows rules 1 and 5
+-- follows rules 1 and 6
 theorem gt_iff_lt [LT α] {a b : α} : a > b ↔ b < a := sorry
 
--- follows rule 2; `Ne` is an exception to rule 5
+-- follows rule 2; `Ne` is an exception to rule 6
 class NeZero : Prop := sorry
 
--- follows rules 1 and 4
+-- follows rules 1 and 5
 theorem neZero_iff {R : Type _} [Zero R] {n : R} : NeZero n ↔ n ≠ 0 := sorry
 -- manual align is needed due to `lowerCamelCase` with several words inside `snake_case`
 #align ne_zero_iff neZero_iff
