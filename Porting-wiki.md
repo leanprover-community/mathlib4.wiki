@@ -130,7 +130,7 @@ Note that `#align` does not automatically include namespaces.
 
 We use the following conventions
 
-1. Terms of `Prop`s (proofs, theorem names) are in `snake_case`.
+1. Terms of `Prop`s (e.g. proofs, theorem names) are in `snake_case`.
 2. `Prop`s and `Type`s (or `Sort`) (inductive types, structures, classes) are in `UpperCamelCase`.
 3. Functions are named the same way as their return values (e.g. a function of type `A → B → C` is named as though it is a term of type `C`).
 4. All other terms of `Type`s (basically anything else) are in `lowerCamelCase`.
