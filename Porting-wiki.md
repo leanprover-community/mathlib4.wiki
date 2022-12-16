@@ -33,7 +33,11 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
 2. Once you've selected a file `X.lean` to work on, you can get started.
 3. Open that file `X.lean` in the [`mathlib3port`](https://github.com/leanprover-community/mathlib3port) repository.
 4. Copy and paste it into a new branch in the `mathlib4` repository, and **commit it as-is**. This allows reviewers to see the diff between mathport and the manually ported version, making it easy to check aligns and similar statements.
-5. You can add this file to the imports of `Mathlib.lean`, which is supposed to import all files.
+5. You can add this file to the imports of `Mathlib.lean`, which is supposed to import all files. You can do this automatically with 
+    ```
+    find Mathlib -name "*.lean" | env LC_ALL=C sort | sed 's/\.lean//;s,/,.,g;s/^/import /' > Mathlib.lean
+    ```
+    from the mathlib4 repository root but please carefully check the resulting change.
 6. Already at this point you should open a PR on the mathlib4 repository. The title should be `feat: port X`, and you can label it as `mathlib-port`, and also `WIP`. We open the PR early so others know you are working on the file.
 7. For now (but hopefully not for long), you should update the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page, changing the status of the file to `No: mathlib4#nnn abcdef1234`, where `nnn` is the number of your new pull request, and `abcdef1234` is the git sha of the mathlib commit your port is derived from: you can find this in the copyright header of your file.
 8. Perform a bunch of mechanical updates on the file (i.e. things that in principle `mathport` could do, but doesn't yet), see below.
