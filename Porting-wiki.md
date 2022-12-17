@@ -99,6 +99,7 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
   * a "non-confluent" simp is not guaranteed to behave the same way between Lean 3 and Lean 4.  You can squeeze the Lean 3 `simp` to a `simp only` and copy it over, or you can identify the different path taken in Lean 4 by squeezing both simps and then omit the bad lemma which starts this path with `simp [..., -bad_lemma]`.  [Zulip discussion](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Difference.20in.20simp.20lemma.20priorities.3F)
   * If you get an error message containing "the following variables have been introduced by the implicit lambda feature", it may be that the Lean 3 code contained a proof term with a lambda introducing an implicit argument and this confused mathport. For instance you could have in Lean 3 `example := ∀ {n : ℕ}, ... := λ n, bar` which becomes in Lean 4 `example := ∀ {n : Nat}, ... := bar`. See the [section about implicit lambdas](https://leanprover.github.io/lean4/doc/lean3changes.html#implicit-lambdas) in the Lean 4 manual.
 * The notation `fun x y => z` should be replaced by `fun x y ↦ z`.
+* `bit0` and `bit1` yield deprecation warnings. You should still port lemmas that involve them, but use `set_option linter.deprecated false` within a section or `set_option linter.deprecated false in` before a single result.
 
 ## Linting
 
