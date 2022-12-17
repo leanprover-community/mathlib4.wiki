@@ -100,6 +100,8 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
   * If you get an error message containing "the following variables have been introduced by the implicit lambda feature", it may be that the Lean 3 code contained a proof term with a lambda introducing an implicit argument and this confused mathport. For instance you could have in Lean 3 `example := ∀ {n : ℕ}, ... := λ n, bar` which becomes in Lean 4 `example := ∀ {n : Nat}, ... := bar`. See the [section about implicit lambdas](https://leanprover.github.io/lean4/doc/lean3changes.html#implicit-lambdas) in the Lean 4 manual.
 * The notation `fun x y => z` should be replaced by `fun x y ↦ z`.
 * `bit0` and `bit1` yield deprecation warnings. You should still port lemmas that involve them, but use `set_option linter.deprecated false` within a section or `set_option linter.deprecated false in` before a single result.
+* Long strings that include an explicit `\n` can have the explicit `\n` removed, and instead be broken up by actual newlines as necessary to satisfy the linter. (Single newlines in strings are ignored.)
+  * `\n\n` should likewise be replaced with two actual newlines, as this signals a real line break in the generated documentation.
 
 ## Linting
 
@@ -272,6 +274,7 @@ instance [AddGroupWithOne R] : CoeTail ℤ R where coe := cast
 * When applied to a structure: `to_additive`: doesn't automatically translate projections to extended structures other than the first, in case that the extended structures have a field in common. In this case, manually add these tags for all projections other than the first. Example: `attribute [to_additive AddCommGroup.toAddCommMonoid] CommGroup.toCommMonoid`. You can easily see which projections are translated with `attribute [to_additive? ...] ...`.
 * `to_additive` might not reliable deal with numerals or other operations on fixed types, like `Nat`. In this case, make a Zulip thread tagging @fpvandoorn. As a workaround, you can first manually state the additive version, and then the multiplicative version tagged with `@[to_additive]`.
 * `to_additive` variants do not currently get automatically `#align`d following the rules for the `def`, `theorem`, `instance` -- until this is fixed, one must manually `#align` the names that are created via `to_additive` (see https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/.23align.20and.20to_additive/near/314364635 for an example). Hover over the `to_additive` attribute in Lean 4 to see the translation that the attribute adds (`nameDict` in `Mathlib.Tactic.ToAdditive` has the replacements that are used.
+* Docstrings can be shortened to satisfy the linter by removing any explicit `\n`'s that appear and inserting actual newlines as necessary. `\n\n` should be replaced with two newlines.
 
 ## Tips and tricks
 
