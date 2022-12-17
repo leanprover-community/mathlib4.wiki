@@ -275,7 +275,7 @@ instance [AddGroupWithOne R] : CoeTail ℤ R where coe := cast
 * `to_additive` might not reliably deal with numerals or other operations on fixed types, like `Nat`. In this case, make a Zulip thread tagging @fpvandoorn. As a workaround, you can first manually state the additive version, and then the multiplicative version tagged with `@[to_additive]`.
 * `to_additive` variants do not currently get automatically `#align`d following the rules for the `def`, `theorem`, `instance` -- until this is fixed, one must manually `#align` the names that are created via `to_additive` (see https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/.23align.20and.20to_additive/near/314364635 for an example).
   * Hover over the `to_additive` attribute in Lean 4 to see the translation that the attribute adds (`nameDict` in `Mathlib.Tactic.ToAdditive` has the replacements that are used.
-  * You can use the following regex in VS code to help find cases where some `to_additive` definition is followed directly by an `#align`: `@\[[^\]]*to_additive.*(\n.+)*\n?\n#align`
+  * You can use the following regex in VS code to help find cases where some `to_additive` definition is followed directly by an `#align`: `@\[[^\]]*to_additive.*(\n.+)*\n?\n#align`. However, some definitions can contain newlines which break the match, so be sure to do a once-over.
 * Docstrings appearing as strings after `to_additive` can be shortened to satisfy the linter by removing any explicit `\n`'s that appear and inserting actual newlines as necessary, as single newlines are ignored in strings. `\n\n` should be replaced with two newlines.
 
 ## Tips and tricks
