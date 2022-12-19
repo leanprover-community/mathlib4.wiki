@@ -39,8 +39,7 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
     ```
     from the mathlib4 repository root but please carefully check the resulting change.
 6. Already at this point you should open a PR on the mathlib4 repository. The title should be `feat: port X`, and you can label it as `mathlib-port`, and also `WIP`. We open the PR early so others know you are working on the file.
-7. For now (but hopefully not for long), you should update the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page, changing the status of the file to `No: mathlib4#nnn abcdef1234`, where `nnn` is the number of your new pull request, and `abcdef1234` is the git sha of the mathlib commit your port is derived from: you can find this in the copyright header of your file.
-If you want to record free-form comments about a file, please add them to the [port comments](https://github.com/leanprover-community/mathlib4/wiki/port-comments).
+7. If you want to record free-form comments about a file, please add them to the [port comments](https://github.com/leanprover-community/mathlib4/wiki/port-comments).
 8. Perform a bunch of mechanical updates on the file (i.e. things that in principle `mathport` could do, but doesn't yet), see below.
 9. Try to get everything compiling again.
     * Leave `-- Porting note: ...` liberally: anytime you leave something out that was in mathlib3, there should be a porting note.
