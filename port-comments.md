@@ -26,5 +26,4 @@ data.rbtree.main: WIP @digama
 data.rbtree.min_max: WIP @digama
 data.sigma.default: do not port default files
 order.circular: 'waiting on tauto; WIP @thorimur'
-order.complete_boolean_algebra: WIP @ADedecker
 ```
