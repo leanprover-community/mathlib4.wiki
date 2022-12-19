@@ -10,6 +10,7 @@ algebra.ring.default: do not port default files
 algebra.ring.equiv: WIP @ADedecker 
 category_theory.bicategory.basic: 'depends on slice tactic'
 data.int.gcd: not really ready before Algebra.GroupPower.Lemmas lands
+data.list.basic: 'mathlib4#966'
 data.mllist: 'probably not needed'
 data.nat.choose.central: depends on the decide! tactic
 data.nat.with_bot: depends on tauto
