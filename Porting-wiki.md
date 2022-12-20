@@ -102,6 +102,7 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
 * `bit0` and `bit1` yield deprecation warnings. You should still port lemmas that involve them, but use `set_option linter.deprecated false` within a section or `set_option linter.deprecated false in` before a single result.
 * Long strings that include an explicit `\n` can have the explicit `\n` removed, and instead be broken up by actual newlines as necessary to satisfy the linter. (Single newlines in strings are ignored.)
   * `\n\n` should likewise be replaced with two actual newlines, as this signals a real line break in the generated documentation.
+* Sometimes a "failed to show termination" error in a recursive definition can be resolved just by specifying the type on the right hand side of a match (`=>`).
 
 ## Linting
 
