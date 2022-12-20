@@ -4,6 +4,7 @@
 ```
 
 ```
+algebra.group_power.default: do not port default files
 algebra.group_with_zero.default: do not port default files
 algebra.order.ring.with_top: depends on porting the lift tactic.
 algebra.ring.default: do not port default files
@@ -29,4 +30,5 @@ data.rbtree.min_max: WIP @digama
 data.sigma.default: do not port default files
 logic.equiv.local_equiv: 'mathlib4#1052'
 order.circular: 'waiting on tauto; WIP @thorimur'
+order.default: do not port default files
 ```
