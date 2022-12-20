@@ -15,8 +15,6 @@ data.list.basic: 'mathlib4#966'
 data.mllist: 'probably not needed'
 data.nat.choose.central: depends on the decide! tactic
 data.nat.with_bot: depends on tauto
-data.rat.basic: 'mathlib4#998'
-data.rat.defs: 'mathlib4#998'
 data.rbmap.basic: WIP @digama
 data.rbmap.default: WIP @digama
 data.rbtree.basic: WIP @digama
