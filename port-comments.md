@@ -10,6 +10,7 @@ algebra.order.ring.with_top: depends on porting the lift tactic.
 algebra.ring.default: do not port default files
 algebra.ring.equiv: WIP @ADedecker 
 category_theory.bicategory.basic: 'depends on slice tactic'
+control.bifunctor: ' blocked on @[higher_order] attr'
 data.fin.basic: 'mathlib4#1084'
 data.list.basic: 'mathlib4#966'
 data.mllist: 'probably not needed'
