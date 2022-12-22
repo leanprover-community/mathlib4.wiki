@@ -30,26 +30,30 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
     * You can also visit the [port status page](https://math.commelin.net/files/port_status.html) to find files that need porting
       (whether or not they are needed for any of the near-term targets).
       This page shows the same results as you'd get from running `scripts/port_status.py` in the math `mathlib` directory.
-2. Once you've selected a file `X.lean` to work on, you can get started.
-3. Open that file `X.lean` in the [`mathlib3port`](https://github.com/leanprover-community/mathlib3port) repository.
-4. Copy and paste it into a new branch in the `mathlib4` repository, and **commit it as-is**. This allows reviewers to see the diff between mathport and the manually ported version, making it easy to check aligns and similar statements.
-5. You can add this file to the imports of `Mathlib.lean`, which is supposed to import all files. You can do this automatically with 
+2. Once you've selected a file `X/Y/Z.lean` to work on, you can get started.
+3. Make sure you are in the root directory of the mathlib4 reposity, and run `./scripts/start_port.sh Mathlib/X/Y/Z.lean`.
+   This will:
+   * Create a new branch `port/X.Y.Z`.
+   * Download the corresponding file from the [`mathlib3port`](https://github.com/leanprover-community/mathlib3port) repository.
+   * **Commit it as-is.** This allows reviewers to see the diff between mathport and the manually ported version, making it easy to check aligns and similar statements.
+   * Add the new file as import to `Mathlib.lean`.
+   * Replace all occurences of `import Mathbin.` with `import Mathlib.`, running effectively
     ```
     find Mathlib -name "*.lean" | env LC_ALL=C sort | sed 's/\.lean//;s,/,.,g;s/^/import /' > Mathlib.lean
     ```
-    from the mathlib4 repository root but please carefully check the resulting change.
-6. Already at this point you should open a PR on the mathlib4 repository. The title should be `feat: port X`, and you can label it as `mathlib-port`, and also `WIP`. We open the PR early so others know you are working on the file.
-7. If you want to record free-form comments about a file, please add them to the [port comments](https://github.com/leanprover-community/mathlib4/wiki/port-comments).
-8. Perform a bunch of mechanical updates on the file (i.e. things that in principle `mathport` could do, but doesn't yet), see below.
-9. Try to get everything compiling again.
+   * It creates a second commit with these changes.
+4. Already at this point you should open a PR on the mathlib4 repository. The title should be `feat: port X`, and you can label it as `mathlib-port`, and also `WIP`. We open the PR early so others know you are working on the file.
+5. If you want to record free-form comments about a file, please add them to the [port comments](https://github.com/leanprover-community/mathlib4/wiki/port-comments).
+6. Perform a bunch of mechanical updates on the file (i.e. things that in principle `mathport` could do, but doesn't yet), see below.
+7. Try to get everything compiling again.
     * Leave `-- Porting note: ...` liberally: anytime you leave something out that was in mathlib3, there should be a porting note.
     * Use `-- Porting note: TODO ...` for things that must be fixed before the PR can be merged.
-10. It's sometimes useful to have the original mathlib file open in a separate window, so you can typecheck, discover where instances are coming from, etc. Some potential obstacles include
+8. It's sometimes useful to have the original mathlib file open in a separate window, so you can typecheck, discover where instances are coming from, etc. Some potential obstacles include
     * Discovering that an import `Y.lean` which you thought was sufficiently well ported already in fact isn't. (Either patch it up, or go back to step 1 with `X = Y`.)
     * Finding that a tactic `T` used in a proof is still missing. (Usually for now you'll just work around it by using simpler tactics, but ambitious porters are invited to give up on porting `X`, and instead port `T`!)
     * Encountering a surprising change in behavior in either a ported tactic or Lean core. (Ask on Zulip, create an issue, or hesitantly work around it.)
-11. If you get stuck on something, please add the label `help-wanted`, but also post on Zulip asking for assistance.
-12. If everything works, please remove any `help-wanted` or `WIP` labels, and add the label `awaiting-review`.
+9. If you get stuck on something, please add the label `help-wanted`, but also post on Zulip asking for assistance.
+10. If everything works, please remove any `help-wanted` or `WIP` labels, and add the label `awaiting-review`.
 
 Implicit in this proposed scenario there is no "flag day" for all of `mathlib`: we just work our way up from the bottom.
 
