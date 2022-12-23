@@ -4,6 +4,7 @@
 ```
 
 ```
+algebra.group.default: do not port default files
 algebra.group_power.default: do not port default files
 algebra.group_with_zero.default: do not port default files
 algebra.order.ring.with_top: depends on porting the lift tactic.
