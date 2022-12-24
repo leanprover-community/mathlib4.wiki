@@ -13,7 +13,7 @@ category_theory.bicategory.basic: 'depends on slice tactic'
 control.bifunctor: ' blocked on @[higher_order] attr'
 control.monad.writer: 'needs control_laws_tac?'
 data.fin.basic: 'mathlib4#1084'
-data.list.basic: 'mathlib4#966'
+data.list.basic: 'mathlib4#966 only needs linter fixes!'
 data.mllist: 'probably not needed'
 data.nat.choose.central: depends on the decide! tactic
 data.nat.modeq: "note 23 Dec don't start this until mathport has run again"
