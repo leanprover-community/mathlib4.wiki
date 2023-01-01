@@ -10,6 +10,7 @@ algebra.group_with_zero.default: do not port default files
 algebra.order.ring.with_top: depends on porting the lift tactic.
 algebra.ring.default: do not port default files
 category_theory.bicategory.basic: 'depends on slice tactic'
+category_theory.equivalence: 'depends on obviously and slice tactic'
 control.bifunctor: ' blocked on @[higher_order] attr'
 control.monad.writer: 'needs control_laws_tac?'
 data.fin.basic: 'mathlib4#1084'
