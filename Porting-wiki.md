@@ -97,6 +97,22 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
   * If you run into other attributes, hopefully you will find them noted as needing porting in `Mathlib/Mathport/Syntax.lean` (which you can freely import if needed, I guess), or they should already be implemented somewhere, and searching for `register.*attr` should help you locate it.
 * See also the Lean 4 documentation about [differences with Lean 3](https://leanprover.github.io/lean4/doc/lean3changes.html).
 * When declaring a structure, if a field needs to be put on a new line, then each fields need to be on a new line, or at least the first after the `with` keyword must be on a new line.  If you hit the error "expected '}'", it's probably this.
+* For `LawfulMonad` `bind_pure_comp_eq_map` is now `bind_pure_comp` and there are more laws that need to be proved. `LawfulMonad.mk'` defaults many of these. As an example translation:
+    ```
+    instance : LawfulMonad (PFun α) where
+      bind_pure_comp_eq_map β γ f x := funext fun a => Part.bind_some_eq_map _ _
+      id_map β f := by funext a <;> dsimp [Functor.map, PFun.map] <;> cases f a <;> rfl
+      pure_bind β γ x f := funext fun a => Part.bind_some.{u_1, u_2} _ (f x)
+      bind_assoc β γ δ f g k := funext fun a => (f a).bind_assoc (fun b => g b a) fun b => k b a
+    ```
+    goes to
+    ```
+    instance : LawfulMonad (PFun α) := LawfulMonad.mk'
+      (bind_pure_comp := fun f x => funext fun a => Part.bind_some_eq_map _ _)
+      (id_map := fun f => by funext a ; dsimp [Functor.map, PFun.map] ; cases f a; rfl)
+      (pure_bind := fun x f => funext fun a => Part.bind_some _ (f x))
+      (bind_assoc := fun f g k => funext fun a => (f a).bind_assoc (fun b => g b a) fun b => k b a)
+    ```
 * The command `include` and `omit` are gone in Lean4, you can safely delete the corresponding lines. Lean should be able to do the right thing by default. 
 * The simplifier behaves differently, in ways that are still not fully documented.  Some changes that might be needed:
   * add the lemma `iff_self` to a failing `simp only [...]`, especially if the goal state looks like this might be relevant (`P ↔ P`): the Lean 3 simplifier did simp onlys a bit differently and that simplification was included by default.  [Zulip discussion](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/.60simp.60.20.28or.20.60refl.60.3F.29.20difference.20Lean.203.2F4), [Lean 4 PR which would change this](https://github.com/leanprover/lean4/pull/1936)
@@ -110,7 +126,7 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
 
 ## Linting
 
-Run lints by adding `#lint` at the **bottom** of the file.
+Run lints by adding `#lint` at the **bottom** of the file. Remove the #lint directive before checking in.
 
 If the file you are importing don't give you access to the `#lint` command then you need to add
 ```lean
