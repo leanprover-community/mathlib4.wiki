@@ -113,6 +113,7 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
       (pure_bind := fun x f => funext fun a => Part.bind_some _ (f x))
       (bind_assoc := fun f g k => funext fun a => (f a).bind_assoc (fun b => g b a) fun b => k b a)
     ```
+    (Note how implicit arguments could be omitted in Lean 4)
 * The command `include` and `omit` are gone in Lean4, you can safely delete the corresponding lines. Lean should be able to do the right thing by default. 
 * The simplifier behaves differently, in ways that are still not fully documented.  Some changes that might be needed:
   * add the lemma `iff_self` to a failing `simp only [...]`, especially if the goal state looks like this might be relevant (`P ↔ P`): the Lean 3 simplifier did simp onlys a bit differently and that simplification was included by default.  [Zulip discussion](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/.60simp.60.20.28or.20.60refl.60.3F.29.20difference.20Lean.203.2F4), [Lean 4 PR which would change this](https://github.com/leanprover/lean4/pull/1936)
