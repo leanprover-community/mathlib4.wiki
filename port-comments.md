@@ -29,7 +29,7 @@ data.rbtree.insert: WIP @digama
 data.rbtree.main: WIP @digama
 data.rbtree.min_max: WIP @digama
 data.sigma.default: do not port default files
-data.set.intervals.iso_Ioo: 'possibly waiting for Mathlib.Tactic.FieldSimp; WIP @maxwell-thum'
+data.set.intervals.iso_Ioo: 'Waiting on tactic field_simp'
 data.set.intervals.default: do not port default files
 data.set.pointwise.basic: 'waiting for scoped instance attributes'
 logic.equiv.local_equiv: 'mathlib4#1052'
