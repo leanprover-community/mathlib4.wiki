@@ -7,6 +7,7 @@
 algebra.group.default: do not port default files
 algebra.group_power.default: do not port default files
 algebra.group_with_zero.default: do not port default files
+algebra.module.pi: wait for 3 Jan lean commit 70a6c06eef060d8e14869e2848749287e5364742
 algebra.order.ring.with_top: depends on porting the lift tactic.
 algebra.ring.default: do not port default files
 category_theory.bicategory.basic: 'depends on slice tactic'
