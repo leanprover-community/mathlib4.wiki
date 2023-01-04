@@ -37,4 +37,5 @@ logic.equiv.local_equiv: 'mathlib4#1052'
 order.circular: 'waiting on tauto; WIP @thorimur'
 order.default: do not port default files
 order.omega_complete_partial_order: blocked by lean4 issue 1937 (re simp)
+order.hom.bounded: Blocked by type class issue. Impossible to satisfy the linter
 ```
