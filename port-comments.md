@@ -9,6 +9,7 @@ algebra.group.default: do not port default files
 algebra.group_power.default: do not port default files
 algebra.group_with_zero.default: do not port default files
 algebra.module.pi: wait for 3 Jan lean commit 70a6c06eef060d8e14869e2848749287e5364742
+algebra.order.nonneg.ring: Blocked by difficult to diagnose timeout
 algebra.order.ring.with_top: depends on porting the lift tactic.
 algebra.ring.default: do not port default files
 category_theory.bicategory.basic: 'depends on slice tactic'
@@ -36,6 +37,6 @@ data.set.pointwise.basic: 'waiting for scoped instance attributes'
 logic.equiv.local_equiv: 'mathlib4#1052'
 order.circular: 'waiting on tauto; WIP @thorimur'
 order.default: do not port default files
-order.omega_complete_partial_order: blocked by lean4 issue 1937 (re simp)
 order.hom.bounded: Blocked by type class issue. Impossible to satisfy the linter
+order.omega_complete_partial_order: blocked by lean4 issue 1937 (re simp)
 ```
