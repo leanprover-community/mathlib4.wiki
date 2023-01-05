@@ -21,6 +21,7 @@ data.fin.basic: 'mathlib4#1084'
 data.list.basic: 'mathlib4#966 only needs linter fixes!'
 data.mllist: 'probably not needed'
 data.nat.choose.central: depends on the decide! tactic
+data.nat.sqrt_norm_num: 'meta code, do not port directly, instead rewrite the tactic'
 data.rbmap.basic: WIP @digama
 data.rbmap.default: WIP @digama
 data.rbtree.basic: WIP @digama
