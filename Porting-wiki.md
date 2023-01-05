@@ -316,6 +316,8 @@ set_option autoImplicit false
 `#synth` is useful for discovering if and where instances are available (e.g. as `#synth Semiring Nat`)
 
 ## Reviewing and merging PRs
-All mathlib maintainers are encouraged to regularly view the [#queue4](https://github.com/leanprover-community/mathlib4/pulls?q=is:open+label:awaiting-review+sort:updated-asc+-label:blocked-by-other-PR+-label:merge-conflict+-status:failure+-label:awaiting-CI), and to * ask for changes (please change `awaiting-review` to `awaiting-author`),
-* `bors merge` (please edit the [port status](https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status/_edit) page to change `No` to `Yes`), or
-* `bors d+` (please remind the author they will need to edit the port status page).
+All mathlib maintainers are encouraged to regularly view the [#queue4](https://github.com/leanprover-community/mathlib4/pulls?q=is:open+label:awaiting-review+sort:updated-asc+-label:blocked-by-other-PR+-label:merge-conflict+-status:failure+-label:awaiting-CI), and to
+
+* ask for changes (please change `awaiting-review` to `awaiting-author`),
+* `bors merge`, or
+* `bors d+`
