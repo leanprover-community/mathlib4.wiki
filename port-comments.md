@@ -11,6 +11,7 @@ algebra.group_with_zero.default: do not port default files
 algebra.order.lattice_group: Blocked by mathlib4#1149 Issue with to_additive
 algebra.order.nonneg.ring: Blocked by difficult to diagnose timeout
 algebra.order.ring.with_top: depends on porting the lift tactic.
+algebra.punit_instances: Blocked by two to_additive PRs
 algebra.ring.default: do not port default files
 category_theory.bicategory.basic: 'depends on slice tactic'
 category_theory.equivalence: 'depends on obviously and slice tactic'
