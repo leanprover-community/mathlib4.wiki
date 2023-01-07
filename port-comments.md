@@ -40,5 +40,5 @@ data.set.pointwise.basic: 'waiting for lean 4 PR 2008'
 order.circular: 'waiting on tauto; WIP @thorimur'
 order.default: do not port default files
 order.hom.bounded: Blocked by type class issue. Impossible to satisfy the linter
-order.omega_complete_partial_order: blocked by lean4 issue 1937 (re simp)
+order.omega_complete_partial_order: hopefully fixed by bump to nightly-2023-01-06
 ```
