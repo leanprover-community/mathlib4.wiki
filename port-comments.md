@@ -18,7 +18,7 @@ category_theory.bicategory.basic: 'depends on slice tactic'
 category_theory.equivalence: 'depends on obviously and slice tactic'
 control.bifunctor: ' blocked on @[higher_order] attr'
 control.monad.writer: 'needs control_laws_tac?'
-data.fin.basic: '4 linter errors left'
+data.fin.basic: 'mathlib4#1084 4 linter errors left'
 data.list.big_operators.basic: 'Blocked by mathlib4#1149 Issue with to_additive'
 data.mllist: 'probably not needed'
 data.nat.choose.central: depends on the decide! tactic
