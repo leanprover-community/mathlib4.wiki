@@ -8,7 +8,6 @@ algebra.group.default: do not port default files
 algebra.group_power.default: do not port default files
 algebra.group_with_zero.default: do not port default files
 algebra.hom.centroid: WIP @maxwell-thum
-algebra.order.floor: only needs linter fixes!
 algebra.order.lattice_group: Blocked by mathlib4#1149 Issue with to_additive
 algebra.order.nonneg.ring: Blocked by difficult to diagnose timeout
 algebra.order.ring.with_top: depends on porting the lift tactic.
@@ -73,5 +72,4 @@ init.data.bool.basic: 'ad hoc port exists'
 order.circular: 'waiting on tauto; WIP @thorimur'
 order.default: do not port default files
 order.hom.bounded: Blocked by type class issue. Impossible to satisfy the linter
-order.omega_complete_partial_order: hopefully fixed by bump to nightly-2023-01-06
 ```
