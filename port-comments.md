@@ -9,6 +9,7 @@ algebra.group.default: do not port default files
 algebra.group_power.default: do not port default files
 algebra.group_with_zero.default: do not port default files
 algebra.order.lattice_group: Blocked by mathlib4#1149 Issue with to_additive
+algebra.order.floor: only needs linter fixes!
 algebra.order.nonneg.ring: Blocked by difficult to diagnose timeout
 algebra.order.ring.with_top: depends on porting the lift tactic.
 algebra.punit_instances: Blocked by two to_additive PRs
