@@ -36,7 +36,7 @@ data.rbtree.min_max: WIP @digama
 data.sigma.default: do not port default files
 data.set.intervals.default: do not port default files
 data.set.intervals.iso_Ioo: 'Waiting on tactic field_simp'
-data.set.pointwise.basic: 'waiting for scoped instance attributes'
+data.set.pointwise.basic: 'waiting for lean 4 PR 2008'
 order.circular: 'waiting on tauto; WIP @thorimur'
 order.default: do not port default files
 order.hom.bounded: Blocked by type class issue. Impossible to satisfy the linter
