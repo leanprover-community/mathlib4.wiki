@@ -9,10 +9,7 @@ algebra.group_power.default: do not port default files
 algebra.group_with_zero.default: do not port default files
 algebra.hom.centroid: WIP @maxwell-thum
 algebra.order.floor: blocked by mathlib4#1394 fix to abel
-algebra.order.lattice_group: Blocked by mathlib4#1149 Issue with to_additive
 algebra.order.nonneg.ring: Blocked by difficult to diagnose timeout
-algebra.order.ring.with_top: depends on porting the lift tactic.
-algebra.punit_instances: Blocked by two to_additive PRs
 algebra.ring.default: do not port default files
 category_theory.bicategory.basic: 'depends on slice tactic'
 category_theory.equivalence: 'depends on obviously and slice tactic'
@@ -26,12 +23,11 @@ data.array.defs: 'ad hoc port exists'
 data.binary_heap: 'ad hoc port exists'
 data.byte_array: 'ad hoc port exists'
 data.equiv.functor: 'ad hoc port exists'
-data.fin.basic: 'mathlib4#1084 4 linter errors left'
+data.fin.basic: 'mathlib4#1084 ; waiting for backport of algebraic instances on `fin n` to mathlib3'
 data.finset.basic: 'ad hoc port exists'
 data.fintype.basic: 'ad hoc port exists'
 data.hashmap: 'ad hoc port exists'
 data.kvmap: 'ad hoc port exists'
-data.list.big_operators.basic: 'Blocked by mathlib4#1149 Issue with to_additive'
 data.list.card: 'ad hoc port exists'
 data.list.chain: 'ad hoc port exists'
 data.list.nodup: 'ad hoc port exists'
@@ -55,7 +51,6 @@ data.rbtree.main: WIP @digama
 data.rbtree.min_max: WIP @digama
 data.set.intervals.default: do not port default files
 data.set.intervals.iso_Ioo: 'Waiting on tactic field_simp'
-data.set.pointwise.basic: 'waiting for lean 4 PR 2008'
 data.sigma.default: do not port default files
 data.string.defs: 'ad hoc port exists'
 data.string.Lemmas: 'ad hoc port exists'
