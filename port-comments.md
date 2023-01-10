@@ -8,7 +8,6 @@ algebra.group.default: do not port default files
 algebra.group_power.default: do not port default files
 algebra.group_with_zero.default: do not port default files
 algebra.hom.centroid: WIP @maxwell-thum
-algebra.order.floor: blocked by mathlib4#1394 fix to abel
 algebra.order.nonneg.ring: Blocked by difficult to diagnose timeout
 algebra.ring.default: do not port default files
 category_theory.bicategory.basic: 'depends on slice tactic'
