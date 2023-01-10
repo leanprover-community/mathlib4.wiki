@@ -29,7 +29,7 @@ data.hashmap: 'ad hoc port exists'
 data.kvmap: 'ad hoc port exists'
 data.list.card: 'ad hoc port exists'
 data.list.chain: 'ad hoc port exists'
-data.list.nodup: 'ad hoc port exists'
+data.list.nodup: 'mathlib4#1456, replacing existing ad hoc port'
 data.list.pairwise: 'ad hoc port exists'
 data.list.perm: WIP @JamesGallicchio
 data.list.range: 'ad hoc port exists'
