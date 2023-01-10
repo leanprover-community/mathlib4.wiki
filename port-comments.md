@@ -32,7 +32,7 @@ data.list.card: 'ad hoc port exists'
 data.list.chain: 'ad hoc port exists'
 data.list.nodup: 'ad hoc port exists'
 data.list.pairwise: 'ad hoc port exists'
-data.list.perm: 'ad hoc port exists'
+data.list.perm: WIP @JamesGallicchio
 data.list.range: 'ad hoc port exists'
 data.mllist: 'probably not needed'
 data.multiset.basic: 'ad hoc port exists'
