@@ -1,6 +1,7 @@
 ```
 # This file is for free-form comments related to porting mathlib3 files to mathlib4.
 # For each file, there is a helpful explanation such as 'WIP @digama' or 'Blocked by ring tactic'.
+# There is no need to mention the mathlib4 porting PR, as this is tracked in the other data file.
 ```
 
 ```
@@ -22,6 +23,7 @@ data.binary_heap: 'ad hoc port exists'
 data.byte_array: 'ad hoc port exists'
 data.equiv.functor: 'ad hoc port exists'
 data.fin.basic: 'mathlib4#1084 ; waiting for backport of algebraic instances on `fin n` to mathlib3 (https://github.com/leanprover-community/mathlib/pull/18107)'
+data.fin.tuple: 'if possible please wait for mathlib#10346'
 data.finset.basic: 'ad hoc port exists'
 data.fintype.basic: 'ad hoc port exists'
 data.hashmap: 'ad hoc port exists'
