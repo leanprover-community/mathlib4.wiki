@@ -28,7 +28,7 @@ data.hashmap: 'ad hoc port exists'
 data.kvmap: 'ad hoc port exists'
 data.list.card: 'ad hoc port exists'
 data.list.pairwise: 'ad hoc port exists'
-data.list.perm: WIP @JamesGallicchio
+data.list.perm: mathlib4#1478 ; WIP @JamesGallicchio
 data.list.range: 'mathlib4#1463 ; ad hoc port exists'
 data.mllist: 'probably not needed'
 data.multiset.basic: 'ad hoc port exists'
