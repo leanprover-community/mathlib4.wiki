@@ -7,7 +7,6 @@
 algebra.group.default: do not port default files
 algebra.group_power.default: do not port default files
 algebra.group_with_zero.default: do not port default files
-algebra.hom.centroid: WIP @maxwell-thum
 algebra.order.nonneg.ring: Blocked by difficult to diagnose timeout
 algebra.ring.default: do not port default files
 category_theory.bicategory.basic: 'depends on slice tactic'
@@ -49,6 +48,7 @@ data.rbtree.main: WIP @digama
 data.rbtree.min_max: WIP @digama
 data.set.intervals.default: do not port default files
 data.set.intervals.iso_Ioo: 'Waiting on tactic field_simp'
+data.set.pointwise.smul: WIP @maxwell-thum
 data.sigma.default: do not port default files
 data.string.defs: 'ad hoc port exists'
 data.string.Lemmas: 'ad hoc port exists'
