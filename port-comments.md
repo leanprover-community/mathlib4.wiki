@@ -31,7 +31,7 @@ data.list.pairwise: 'ad hoc port exists'
 data.list.perm: mathlib4#1478 ; WIP @JamesGallicchio
 data.list.range: 'mathlib4#1463 ; ad hoc port exists'
 data.mllist: 'probably not needed'
-data.multiset.basic: 'ad hoc port exists'
+data.multiset.basic: 'mathlib4#1491 ; ad hoc port exists'
 data.multiset.nodup: 'ad hoc port exists'
 data.nat.choose.central: depends on the decide! tactic
 data.nat.sqrt_norm_num: 'meta code, do not port directly, instead rewrite the tactic'
