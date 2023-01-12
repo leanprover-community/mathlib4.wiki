@@ -69,4 +69,5 @@ lean_core.data.dlist: 'Waiting on tactic abstract'
 order.circular: 'waiting on tauto; WIP @thorimur'
 order.default: do not port default files
 order.hom.bounded: Blocked by type class issue. Impossible to satisfy the linter
+set_theory.game.pgame: 'Contains a local tactic `pgame_wf_tac`'
 ```
