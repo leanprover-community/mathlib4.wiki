@@ -46,6 +46,7 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
 5. If you want to record free-form comments about a file, please add them to the [port comments](https://github.com/leanprover-community/mathlib4/wiki/port-comments).
 6. Perform a bunch of mechanical updates on the file (i.e. things that in principle `mathport` could do, but doesn't yet), see below.
 7. Try to get everything compiling again.
+    * A helpful workflow is to go from red error to red error by pressing <kbd>F8</kbd> in VScode, ignoring orange linting errors; then, once all or most red errors are gone, run `scripts/fix-lints.py` on the file to fix many of the remaining orange errors automatically.
     * Leave `-- Porting note: ...` liberally: anytime you leave something out that was in mathlib3, there should be a porting note.
     * Use `-- Porting note: TODO ...` for things that must be fixed before the PR can be merged.
 8. It's sometimes useful to have the original mathlib file open in a separate window, so you can typecheck, discover where instances are coming from, etc. Some potential obstacles include
@@ -126,6 +127,8 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
 * Sometimes a "failed to show termination" error in a recursive definition can be resolved just by specifying the type on the right hand side of a match (`=>`).
 
 ## Linting
+
+You can fix many linting errors automatically by running `scripts/fix-lints.py` on the file.
 
 Run lints by adding `#lint` at the **bottom** of the file. Remove the #lint directive before checking in.
 
