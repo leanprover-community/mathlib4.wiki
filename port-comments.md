@@ -5,6 +5,7 @@
 ```
 
 ```
+algebra.add_torsor: blocked by dangerous instances
 algebra.group.default: do not port default files
 algebra.group_power.default: do not port default files
 algebra.group_with_zero.default: do not port default files
