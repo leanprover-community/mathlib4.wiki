@@ -50,7 +50,6 @@ data.rbtree.insert: WIP @digama
 data.rbtree.main: WIP @digama
 data.rbtree.min_max: WIP @digama
 data.set.intervals.default: do not port default files
-data.set.intervals.iso_Ioo: 'Waiting on tactic field_simp'
 data.set.pointwise.smul: Only minor fixes to to_additive required
 data.sigma.default: do not port default files
 data.string.defs: 'ad hoc port exists'
