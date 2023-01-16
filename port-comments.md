@@ -10,6 +10,7 @@ algebra.group.default: do not port default files
 algebra.group_power.default: do not port default files
 algebra.group_with_zero.default: do not port default files
 algebra.order.nonneg.ring: Blocked by difficult to diagnose timeout
+algebra.order.to_interval_mod: Would be nice to finish mathlib3#17743 first
 algebra.ring.default: do not port default files
 category_theory.bicategory.basic: 'depends on slice tactic'
 category_theory.equivalence: 'depends on obviously and slice tactic'
@@ -30,6 +31,7 @@ data.fintype.basic: 'ad hoc port exists'
 data.hashmap: 'ad hoc port exists'
 data.kvmap: 'ad hoc port exists'
 data.list.card: 'ad hoc port exists'
+data.list.of_fn: Would be nice to finish mathlib3#18192 first
 data.list.pairwise: 'ad hoc port exists'
 data.list.perm: mathlib4#1478 ; WIP @JamesGallicchio
 data.list.range: 'mathlib4#1463 ; ad hoc port exists'
