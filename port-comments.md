@@ -35,6 +35,7 @@ data.list.of_fn: Would be nice to finish mathlib3#18192 first
 data.list.pairwise: 'ad hoc port exists'
 data.list.perm: mathlib4#1478 ; WIP @JamesGallicchio
 data.list.range: 'mathlib4#1463 ; ad hoc port exists'
+data.matrix.basic: 'Likely to be annoying without leanprover/lean4#2042'
 data.mllist: 'probably not needed'
 data.multiset.basic: 'mathlib4#1491 ; ad hoc port exists'
 data.multiset.nodup: 'ad hoc port exists'
