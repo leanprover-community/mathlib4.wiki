@@ -42,6 +42,7 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
     find Mathlib -name "*.lean" | env LC_ALL=C sort | sed 's/\.lean//;s,/,.,g;s/^/import /' > Mathlib.lean
     ```
    * It creates a second commit with these changes.
+   * Note that on OS X, the OS installed version of `sed` and `awk` do not work with the `start_port.sh` script. The fix is to install the GNU versions (e.g. via `brew install gawk gsed`) and ensure they, rather than the OS versions, are the default for `sed` and `awk` (e.g. by following the path instructions provided by `brew`)
 4. Already at this point you should open a PR on the mathlib4 repository. The title should be `feat: port X`, and you can label it as `mathlib-port`, and also `WIP`. We open the PR early so others know you are working on the file.
 5. If you want to record free-form comments about a file, please add them to the [port comments](https://github.com/leanprover-community/mathlib4/wiki/port-comments).
 6. Perform a bunch of mechanical updates on the file (i.e. things that in principle `mathport` could do, but doesn't yet), see below.
