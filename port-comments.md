@@ -73,6 +73,7 @@ init.control.combinators: 'ad hoc port exists'
 init.core: 'ad hoc port exists'
 init.data.bool.basic: 'ad hoc port exists'
 lean_core.data.dlist: 'Waiting on tactic abstract'
+logic.equiv.array: 'currently contains `d_array`s which I believe are not in Lean 4; maybe see `data.array.lemmas` above?'
 order.circular: 'waiting on tauto; WIP @thorimur'
 order.default: 'do not port default files'
 order.hom.bounded: Blocked by type class issue. Impossible to satisfy the linter
