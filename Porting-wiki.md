@@ -54,6 +54,7 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
     * Discovering that an import `Y.lean` which you thought was sufficiently well ported already in fact isn't. (Either patch it up, or go back to step 1 with `X = Y`.)
     * Finding that a tactic `T` used in a proof is still missing. (Usually for now you'll just work around it by using simpler tactics, but ambitious porters are invited to give up on porting `X`, and instead port `T`!)
     * Encountering a surprising change in behavior in either a ported tactic or Lean core. (Ask on Zulip, create an issue, or hesitantly work around it.)
+    * Make sure imports are accurate (even down to casing) - Mathport is not super great at these.
 9. If you get stuck on something, please add the label `help-wanted`, but also post on Zulip asking for assistance.
 10. If everything works, please remove any `help-wanted` or `WIP` labels, and add the label `awaiting-review`.
 
