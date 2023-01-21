@@ -63,6 +63,7 @@ data.string.Lemmas: 'ad hoc port exists'
 data.uint: 'ad hoc port exists'
 data.union_find: 'ad hoc port exists'
 group_theory.monoid_localization: 'please wait for mathlib3#15584'
+group_theory.submonoid.default: do not port default files
 init.algebra.classes: 'ad hoc port exists'
 init.algebra.functions: 'ad hoc port exists'
 init.algebra.order: 'ad hoc port exists'
