@@ -17,10 +17,10 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
 0. If you're a mathlib maintainer, please remember to regularly check [#queue4](https://github.com/leanprover-community/mathlib4/pulls?q=is:open+label:awaiting-review+sort:updated-asc+-label:blocked-by-other-PR+-label:merge-conflict+-status:failure+-label:awaiting-CI) for mathlib4 PRs which are ready for review/merge.
 1. The first task is to decide what you want to port.
     * A bot regularly posts about [progress on various targets](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/port.20progress). You can also find the latest graphs here:
-        - [data.rat.order](https://tqft.net/mathlib4/latest/data.rat.order.pdf)
-        - [data.fintype.basic](https://tqft.net/mathlib4/latest/data.fintype.basic.pdf)
-        - [data.real.basic](https://tqft.net/mathlib4/latest/data.real.basic.pdf)
-        - [algebra.big_operators.basic](https://tqft.net/mathlib4/latest/algebra.big_operators.basic.pdf)
+        - [data.polynomial.basic](https://math.commelin.net/files/mathlib4/2023-01-20/data.polynomial.basic.pdf)
+        - [topology.metric_space.basic](https://math.commelin.net/files/mathlib4/2023-01-20/topology.metric_space.basic.pdf)
+        - [linear_algebra.basic](https://math.commelin.net/files/mathlib4/2023-01-20/linear_algebra.basic.pdf)
+        - [category_theory.limits.yoneda](https://math.commelin.net/files/mathlib4/2023-01-20/category_theory.limits.yoneda.pdf)
     * Clicking on one of the links will show you a graph of all the files leading up to that target.
         - Green nodes have already been ported.
         - Dark blue nodes have an open PR; you can click on the node to open the PR.
