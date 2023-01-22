@@ -30,6 +30,7 @@ data.fin.basic: 'mathlib4#1084 ; waiting for backport of algebraic instances on 
 data.fin.tuple.default: 'do not port default files'
 data.finset.basic: 'mathlib4#1555 ; ad hoc port exists'
 data.finsupp.defs: 'Please wait for mathlib3#18241'
+data.finsupp.basic: 'Please wait for mathlib3#17012'
 data.fintype.basic: 'ad hoc port exists'
 data.hashmap: 'ad hoc port exists'
 data.kvmap: 'ad hoc port exists'
