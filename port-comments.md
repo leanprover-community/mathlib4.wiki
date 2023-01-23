@@ -41,6 +41,7 @@ data.list.range: 'mathlib4#1463 ; ad hoc port exists'
 data.matrix.basic: 'Likely to be annoying without leanprover/lean4#2042'
 data.mllist: 'probably not needed'
 data.multiset.basic: 'mathlib4#1491 ; ad hoc port exists'
+data.multiset.functor: mathlib4#1790; WIP; `control_laws_tac` would be useful for this
 data.multiset.nodup: 'ad hoc port exists'
 data.nat.choose.central: depends on the decide! tactic
 data.nat.prime_norm_num: 'meta code, do not port directly, instead rewrite the tactic'
