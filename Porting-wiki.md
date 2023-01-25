@@ -230,13 +230,17 @@ theorem neZero_iff {R : Type _} [Zero R] {n : R} : NeZero n ↔ n ≠ 0 := sorry
 
 ## Type Classes
 
-Where Lean 3 often named type classes by the predicate implementing them implied, Lean 4 prefers to name the noun of the attribute implied by implementing them.
+Where Mathlib3 used `has_foo` Mathlib 4 will use `Foo`.
 
 Examples
 - Lean 3: `has_mul`, Lean 4: `Mul`
+
+Where Mathlib 3 used `is_foo`, Mathlib 4 will use `IsFoo`
+
+Note, however that Core `LawfulFoo` names follow a different convention (which may be changed in the future).
 - Lean 3: `is_lawful_monad`, Lean 4: `LawfulMonad`
 
-For the `mathlib` port, we wish to follow this for `has_foo` typeclasses, which should be named `Foo`; for `is_foo` typeclasses, we <?>
+See the discussion starting here: https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/ENnReal/near/312549431
 
 ## Categories
 
