@@ -88,6 +88,8 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
   changed a bit). If not, you can replace the `'No'` on https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status by 
   `'Waiting on tactic X'` or something.
 * remove `ₓ` in names
+* Review the names assigned by `mathport` for adherence to naming conventions (see Aligning Names below) and fix and align names manually.
+* Ensure the names in documentation are consistent with the updated names. Once you are done with `#align`s, `./scripts/fix-comments.py` can fix many of these automatically, so save this step to late in the porting process.
 * Missing attributes: 
   * For `refl`:
     ```
