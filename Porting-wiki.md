@@ -15,7 +15,8 @@ This document explains how to get involved with the porting process.
 Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the whole process on a very simple file. It is slightly out of date; the instructions below should be regarded as canonical.
 
 0. If you're a mathlib maintainer, please remember to regularly check [#queue4](https://github.com/leanprover-community/mathlib4/pulls?q=is:open+label:awaiting-review+sort:updated-asc+-label:blocked-by-other-PR+-label:merge-conflict+-status:failure+-label:awaiting-CI) for mathlib4 PRs which are ready for review/merge.
-1. The first task is to decide what you want to port.
+1. If you do not already have permissions to the `mathlib4` repo, ask for it [on Zulip](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4), and include your Github handle.
+2. The first task is to decide what you want to port.
     * A bot regularly posts about [progress on various targets](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/port.20progress). You can also find the latest graphs here:
         - [data.polynomial.basic](https://math.commelin.net/files/mathlib4/2023-01-20/data.polynomial.basic.pdf)
         - [topology.metric_space.basic](https://math.commelin.net/files/mathlib4/2023-01-20/topology.metric_space.basic.pdf)
@@ -30,8 +31,8 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
     * You can also visit the [port status page](https://math.commelin.net/files/port_status.html) to find files that need porting
       (whether or not they are needed for any of the near-term targets).
       This page shows the same results as you'd get from running `scripts/port_status.py` in the math `mathlib` directory.
-2. Once you've selected a file `X/Y/Z.lean` to work on, you can get started.
-3. Make sure you are in the root directory of the mathlib4 reposity, and run `./scripts/start_port.sh Mathlib/X/Y/Z.lean`.
+3. Once you've selected a file `X/Y/Z.lean` to work on, you can get started.
+4. Make sure you are in the root directory of the mathlib4 reposity, and run `./scripts/start_port.sh Mathlib/X/Y/Z.lean`.
    This will:
    * Create a new branch `port/X.Y.Z`.
    * Download the corresponding file from the [`mathlib3port`](https://github.com/leanprover-community/mathlib3port) repository.
@@ -43,20 +44,20 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
     ```
    * It creates a second commit with these changes.
    * Note that on OS X, the OS installed version of `sed` and `awk` do not work with the `start_port.sh` script. The fix is to install the GNU versions (e.g. via `brew install gawk gsed`) and ensure they, rather than the OS versions, are the default for `sed` and `awk` (e.g. by following the path instructions provided by `brew`)
-4. Already at this point you should open a PR on the mathlib4 repository. The title should be `feat: port X`, and you can label it as `mathlib-port`, and also `WIP`. We open the PR early so others know you are working on the file.
-5. If you want to record free-form comments about a file, please add them to the [port comments](https://github.com/leanprover-community/mathlib4/wiki/port-comments).
-6. Perform a bunch of mechanical updates on the file (i.e. things that in principle `mathport` could do, but doesn't yet), see below.
-7. Try to get everything compiling again.
+5. Already at this point you should open a PR on the mathlib4 repository. The title should be `feat: port X`, and you can label it as `mathlib-port`, and also `WIP`. We open the PR early so others know you are working on the file.
+6. If you want to record free-form comments about a file, please add them to the [port comments](https://github.com/leanprover-community/mathlib4/wiki/port-comments).
+7. Perform a bunch of mechanical updates on the file (i.e. things that in principle `mathport` could do, but doesn't yet), see below.
+8. Try to get everything compiling again.
     * A helpful workflow is to go from red error to red error by pressing <kbd>F8</kbd> in VScode, ignoring orange linting errors; then, once all or most red errors are gone, run `scripts/fix-lints.py` on the file to fix many of the remaining orange errors automatically.
     * Leave `-- Porting note: ...` liberally: anytime you leave something out that was in mathlib3, there should be a porting note.
     * Use `-- Porting note: TODO ...` for things that must be fixed before the PR can be merged.
-8. It's sometimes useful to have the original mathlib file open in a separate window, so you can typecheck, discover where instances are coming from, etc. Some potential obstacles include
+9. It's sometimes useful to have the original mathlib file open in a separate window, so you can typecheck, discover where instances are coming from, etc. Some potential obstacles include
     * Discovering that an import `Y.lean` which you thought was sufficiently well ported already in fact isn't. (Either patch it up, or go back to step 1 with `X = Y`.)
     * Finding that a tactic `T` used in a proof is still missing. (Usually for now you'll just work around it by using simpler tactics, but ambitious porters are invited to give up on porting `X`, and instead port `T`!)
     * Encountering a surprising change in behavior in either a ported tactic or Lean core. (Ask on Zulip, create an issue, or hesitantly work around it.)
     * Make sure imports are accurate (even down to casing) - Mathport is not super great at these.
-9. If you get stuck on something, please add the label `help-wanted`, but also post on Zulip asking for assistance.
-10. If everything works, please remove any `help-wanted` or `WIP` labels, and add the label `awaiting-review`.
+10. If you get stuck on something, please add the label `help-wanted`, but also post on Zulip asking for assistance.
+11. If everything works, please remove any `help-wanted` or `WIP` labels, and add the label `awaiting-review`.
 
 Implicit in this proposed scenario there is no "flag day" for all of `mathlib`: we just work our way up from the bottom.
 
