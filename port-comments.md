@@ -56,6 +56,7 @@ data.rbtree.init: WIP @digama0
 data.rbtree.insert: WIP @digama0
 data.rbtree.main: WIP @digama0
 data.rbtree.min_max: WIP @digama0
+data.seq.seq: merge mathlib#18284 first
 data.set.intervals.default: do not port default files
 data.set.pointwise.smul: Only minor fixes to to_additive required
 data.sigma.default: do not port default files
