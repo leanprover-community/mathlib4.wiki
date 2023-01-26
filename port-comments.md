@@ -59,7 +59,6 @@ data.rbtree.min_max: WIP @digama0
 data.set.intervals.default: do not port default files
 data.set.pointwise.smul: Only minor fixes to to_additive required
 data.sigma.default: do not port default files
-data.sign: 
 data.string.defs: 'ad hoc port exists'
 data.string.Lemmas: 'ad hoc port exists'
 data.uint: 'ad hoc port exists'
