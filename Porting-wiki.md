@@ -12,6 +12,24 @@ This document explains how to get involved with the porting process.
 
 ## Porting procedure
 
+### High level
+1. Decide the file you wish to port
+2. Run the `start_port.sh` from `Mathlib4` `master`; this copies the file from `mathlib3port`, runs various automated fixes and sets up a branch for you to work on.
+3. Run `lake exe cache get` and `lake build <library-name>` and review the file
+4. Publish the new branch and open a PR in Github (this automates tracking for porting status)
+   * Initially tag the branch with `mathlib-port` and `WIP`
+   * If you take it as far as you easily can, remove `WIP` and tag with `help wanted`
+5. Perform the various fixes noted below, pushing commits back to Github often
+6. When you are done, remove any `help-wanted` or `WIP` labels, and tag the PR with `awaiting-review`. Done is defined as:
+   * Builds and lints cleanly using CI automation (note that some lints can be automated via `fix-lints.py`
+   * Names follow Mathlib4 conventions
+   * Non-trival changes documented via `--porting note: <note>`
+   * Documentation updated to address name changes (note that some documentation changes can be automated via `fix-comments.py`
+7. Address any review comments
+8. 🎉
+
+### Details
+
 Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the whole process on a very simple file. It is slightly out of date; the instructions below should be regarded as canonical.
 
 0. If you're a mathlib maintainer, please remember to regularly check [#queue4](https://github.com/leanprover-community/mathlib4/pulls?q=is:open+label:awaiting-review+sort:updated-asc+-label:blocked-by-other-PR+-label:merge-conflict+-status:failure+-label:awaiting-CI) for mathlib4 PRs which are ready for review/merge.
@@ -32,7 +50,7 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
       (whether or not they are needed for any of the near-term targets).
       This page shows the same results as you'd get from running `scripts/port_status.py` in the math `mathlib` directory.
 3. Once you've selected a file `X/Y/Z.lean` to work on, you can get started.
-4. Make sure you are in the root directory of the mathlib4 reposity, and run `./scripts/start_port.sh Mathlib/X/Y/Z.lean`.
+4. Make sure you are in the root directory of the mathlib4 repository, and run `./scripts/start_port.sh Mathlib/X/Y/Z.lean`.
    This will:
    * Create a new branch `port/X.Y.Z`.
    * Download the corresponding file from the [`mathlib3port`](https://github.com/leanprover-community/mathlib3port) repository.
