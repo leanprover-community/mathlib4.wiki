@@ -7,6 +7,7 @@
 ```
 algebra.add_torsor: blocked by dangerous instances
 algebra.group.default: do not port default files
+group_theory.group_action.default: do not port default files
 algebra.group_power.default: do not port default files
 algebra.group_with_zero.default: do not port default files
 algebra.order.nonneg.ring: Blocked by difficult to diagnose timeout
