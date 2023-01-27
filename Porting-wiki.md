@@ -105,7 +105,9 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
   If the tactics mentioned in the imports are already ported, you can import the corresponding mathlib4 files (the file name might have 
   changed a bit). If not, you can replace the `'No'` on https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status by 
   `'Waiting on tactic X'` or something.
-* remove `ₓ` in names
+* when mathport suggests that you add `ₓ` in the name of an `#align` statement, figure out why it wants that and leave a porting note. Common reasons are:
+  - a change in the order of universe variables, typeclass arguments or implicit arguments
+  - some other defeq change, due to a change deep down in core or std.
 * Review the names assigned by `mathport` for adherence to naming conventions (see Aligning Names below) and fix and align names manually.
 * Ensure the names in documentation are consistent with the updated names. Once you are done with `#align`s, `./scripts/fix-comments.py` can fix many of these automatically, so save this step to late in the porting process.
 * Missing attributes: 
