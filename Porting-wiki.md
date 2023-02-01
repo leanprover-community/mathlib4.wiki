@@ -324,6 +324,16 @@ instance [AddGroupWithOne R] : CoeTail ℤ R where coe := cast
 
 ## Known tactic issues
 
+### `tfae`
+
+The `tfae` tactic does not yet exist for Lean4/Mathlib4. The following may work as a workaround (https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Tactic.20porting.20assignments/near/325095357)
+
+`apply_rules [tfae_of_cycle, Chain.cons, Chain.nil] <;> dsimp only [ilast']`
+
+then prove implications in the cycle.
+
+### `change ... with ...`/`change ... at ...`
+
 * `change e` defined in `Mathlib.Tactic.Basic` as an alias for `show e`, but the `at` form and `change .. with ..` are both defined without implementation in lean 4 core. These are just missing an implementation (and they should either be PR'd to lean 4 or moved to mathlib4).
 
 ### `to_additive` issues
