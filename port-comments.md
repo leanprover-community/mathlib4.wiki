@@ -6,14 +6,26 @@
 
 ```
 algebra.add_torsor: blocked by dangerous instances
-algebra.group.default: do not port default files
-group_theory.group_action.default: do not port default files
-algebra.group_power.default: do not port default files
-algebra.group_with_zero.default: do not port default files
-algebra.module.default: do not port default files
+algebra.group.default:
+  message: do not port default files
+  should_port: false
+group_theory.group_action.default:
+  message: do not port default files
+  should_port: false
+algebra.group_power.default:
+  message: do not port default files
+  should_port: false
+algebra.group_with_zero.default:
+  message: do not port default files
+  should_port: false
+algebra.module.default:
+  message: do not port default files
+  should_port: false
 algebra.order.nonneg.ring: Blocked by difficult to diagnose timeout
 algebra.order.to_interval_mod: Would be nice to finish mathlib3#17743 first
-algebra.ring.default: do not port default files
+algebra.ring.default:
+  message: do not port default files
+  should_port: false
 category_theory.bicategory.basic: 'depends on slice tactic'
 category_theory.equivalence: 'depends on obviously and slice tactic'
 control.bifunctor: ' blocked on @[higher_order] attr'
@@ -49,7 +61,9 @@ data.multiset.nodup: 'ad hoc port exists'
 data.nat.choose.central: depends on the decide! tactic
 data.nat.prime_norm_num: 'meta code, do not port directly, instead rewrite the tactic'
 data.nat.sqrt_norm_num: 'meta code, do not port directly, instead rewrite the tactic'
-data.rat.default: do not port default files
+data.rat.default:
+  message: do not port default files
+  should_port: false
 data.rbmap.basic: WIP @digama0
 data.rbmap.default: WIP @digama0
 data.rbtree.basic: WIP @digama0
@@ -61,14 +75,20 @@ data.rbtree.insert: WIP @digama0
 data.rbtree.main: WIP @digama0
 data.rbtree.min_max: WIP @digama0
 data.seq.seq: merge mathlib#18284 first
-data.set.intervals.default: do not port default files
+data.set.intervals.default:
+  message: do not port default files
+  should_port: false
 data.set.pointwise.smul: Only minor fixes to to_additive required
-data.sigma.default: do not port default files
+data.sigma.default:
+  message: do not port default files
+  should_port: false
 data.string.defs: 'ad hoc port exists'
 data.string.Lemmas: 'ad hoc port exists'
 data.uint: 'ad hoc port exists'
 data.union_find: 'ad hoc port exists'
-group_theory.submonoid.default: do not port default files
+group_theory.submonoid.default:
+  message: do not port default files
+  should_port: false
 init.algebra.classes: 'ad hoc port exists'
 init.algebra.functions: 'ad hoc port exists'
 init.algebra.order: 'ad hoc port exists'
