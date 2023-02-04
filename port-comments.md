@@ -34,7 +34,9 @@ control.bifunctor: ' blocked on @[higher_order] attr'
 control.monad.writer: 'needs control_laws_tac?'
 control.random: 'ad hoc port exists'
 control.simp_set: 'ad hoc port exists'
-control.traversable.default: 'do not port default files'
+control.traversable.default:
+  message: do not port default files
+  should_port: false
 control.writer: 'ad hoc port exists'
 data.array.basic: 'ad hoc port exists'
 data.array.defs: 'ad hoc port exists'
@@ -42,8 +44,12 @@ data.binary_heap: 'ad hoc port exists'
 data.byte_array: 'ad hoc port exists'
 data.equiv.functor: 'ad hoc port exists'
 data.fin.basic: 'mathlib4#1084 ; waiting for backport of algebraic instances on `fin n` to mathlib3 (https://github.com/leanprover-community/mathlib/pull/18107)'
-data.fin.tuple.default: 'do not port default files'
-data.finite.default: 'do not port default files'
+data.fin.tuple.default:
+  message: do not port default files
+  should_port: false
+data.finite.default:
+  message: do not port default files
+  should_port: false
 data.finset.basic: 'mathlib4#1555 ; ad hoc port exists'
 data.finsupp.basic: 'Please wait for mathlib3#17012'
 data.fintype.basic: 'ad hoc port exists'
@@ -104,7 +110,9 @@ lean_core.data.dlist: 'Waiting on tactic abstract'
 logic.equiv.array: 'currently contains `d_array`s which I believe are not in Lean 4; maybe see `data.array.lemmas` above?'
 order.circular: 'waiting on tauto; WIP @thorimur'
 order.compactly_generated: 'needs TFAE tactic'
-order.default: 'do not port default files'
+order.default:
+  message: do not port default files
+  should_port: false
 order.hom.bounded: Blocked by type class issue. Impossible to satisfy the linter
 set_theory.game.pgame: 'Contains a local tactic `pgame_wf_tac`'
 ```
