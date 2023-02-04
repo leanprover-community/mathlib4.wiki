@@ -26,6 +26,8 @@ algebra.order.to_interval_mod: Would be nice to finish mathlib3#17743 first
 algebra.ring.default:
   message: do not port default files
   should_port: false
+algebra.quaternion: 'please wait for mathlib3#18382, mathlib3#18347'
+algebra.triv_sq_zero_ext: 'please wait for mathlib3#18384'
 category_theory.bicategory.basic: 'depends on slice tactic'
 category_theory.equivalence: 'depends on obviously and slice tactic'
 control.bifunctor: ' blocked on @[higher_order] attr'
