@@ -149,11 +149,21 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
   * "-- @[simp] -- Porting note: simp can prove this" -- if proof is not rfl
   * "-- @[simp] -- Porting note: dsimp can prove this" -- if proof is rfl
   * "@[simp, nolint simpNF] -- Porting note: dsimp can not prove this" -- if proof is rfl
+* If you get `simpNF` lint that the left hand side can be simplified, it is often best to create a new `simp` lemma with the simplified LHS and remove the `simp` attribute from the original lemma.
 * The notation `fun x y => z` should be replaced by `fun x y ↦ z`.
 * `bit0` and `bit1` yield deprecation warnings. You should still port lemmas that involve them, but use `set_option linter.deprecated false` within a section or `set_option linter.deprecated false in` before a single result.
+* `nthLe` has been deprecated for `get` but has a significant API change. If it's easy and targeted to refactor to `get`, add a porting note, and leave a `deprecated` version of the old lemma. If not, use `set_option linter.deprecated false` as for `bit0`/`bit1` and add a porting note to refactor post-port
 * Long strings that include an explicit `\n` can have the explicit `\n` removed, and instead be broken up by actual newlines as necessary to satisfy the linter. (Single newlines in strings are ignored.)
   * `\n\n` should likewise be replaced with two actual newlines, as this signals a real line break in the generated documentation.
 * Sometimes a "failed to show termination" error in a recursive definition can be resolved just by specifying the type on the right hand side of a match (`=>`).
+
+## Workarounds for temporary issues
+
+### `Equiv` to `↑(RelIso.toRelEmbedding e).toEmbedding`
+
+See: https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/CoeFun/near/317644350
+
+`have : ↑(RelIso.toRelEmbedding e).toEmbedding = FunLike.coe e := rfl` can often be used to simplify.
 
 ## Linting
 
@@ -286,7 +296,7 @@ variable (g : α → Prop) (x : Subtype g)
 the coercion `(x : α)` is elaborated as `x.val`.
 
 There are several different typeclasses for coercions, the most common ones being `Coe`, `CoeFun` and `CoeTail`.
-Usually, mathlib3's `coe` corresponds to `Coe`, `coe_fn` to `CoeFun` and `coeTC` to `CoeTail`.
+Usually, mathlib3's `coe` corresponds to `Coe`, `coe_fn` to `CoeFun` and `coeTC` to `CoeTail`. In most cases, replacing `coe` with `Coe.coe` (or one of the other `CoeFoo` classes) will work.
 
 ### Consequences for porting
 
@@ -335,6 +345,8 @@ then prove implications in the cycle.
 ### `change ... with ...`/`change ... at ...`
 
 * `change e` defined in `Mathlib.Tactic.Basic` as an alias for `show e`, but the `at` form and `change .. with ..` are both defined without implementation in lean 4 core. These are just missing an implementation (and they should either be PR'd to lean 4 or moved to mathlib4).
+
+In the meantime, sometimes `dsimp` works, sometimes ??
 
 ### `to_additive` issues
 
