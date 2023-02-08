@@ -57,7 +57,7 @@ data.finite.default:
 data.finset.basic: 'mathlib4#1555 ; ad hoc port exists'
 data.finsupp.basic: 'Please wait for mathlib3#17012'
 data.fintype.basic: 'ad hoc port exists'
-data.fintype.quotient: 'there is a work in progress, dont port it now'
+data.fintype.quotient: 'please wait for [this Zulip thread](https://leanprover.zulipchat.com/#narrow/stream/217875-Is-there-code-for-X.3F/topic/quotient.2Elift_on_family/near/286096782) to resolve'
 data.hashmap: 'ad hoc port exists'
 data.kvmap: 'ad hoc port exists'
 data.list.card: 'ad hoc port exists'
