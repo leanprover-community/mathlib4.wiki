@@ -346,7 +346,9 @@ then prove implications in the cycle.
 
 * `change e` defined in `Mathlib.Tactic.Basic` as an alias for `show e`, but the `at` form and `change .. with ..` are both defined without implementation in lean 4 core. These are just missing an implementation (and they should either be PR'd to lean 4 or moved to mathlib4).
 
-In the meantime, sometimes `dsimp` works, sometimes an equivalent `rw`, sometimes a `revert`/`change`/`intro`, sometimes `change … = _`
+In the meantime, sometimes `dsimp` works, sometimes an equivalent `rw`, sometimes a `revert`/`change`/`intro`, sometimes `change … = _`.
+
+For `change…at h`, sometimes a `have h': <results of change> := h` will work
 
 ### `to_additive` issues
 
