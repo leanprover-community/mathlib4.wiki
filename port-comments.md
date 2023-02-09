@@ -117,4 +117,5 @@ order.default:
   should_port: false
 order.hom.bounded: Blocked by type class issue. Impossible to satisfy the linter
 set_theory.game.pgame: 'Contains a local tactic `pgame_wf_tac`'
+topology.algebra.infinite_sum: 'Please wait for mathlib3#18405'
 ```
