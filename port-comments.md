@@ -9,10 +9,37 @@ algebra.add_torsor: blocked by dangerous instances
 algebra.big_operators.default:
   message: do not port default files
   should_port: false
+algebra.big_operators.default:
+  message: do not port default files
+  should_port: false
+algebra.category.Group.default:
+  message: do not port default files
+  should_port: false
+algebra.category.Mon.default:
+  message: do not port default files
+  should_port: false
+algebra.category.Ring.default:
+  message: do not port default files
+  should_port: false
+algebra.char_p.default:
+  message: do not port default files
+  should_port: false
+algebra.continued_fractions.computation.default:
+  message: do not port default files
+  should_port: false
+algebra.continued_fractions.default:
+  message: do not port default files
+  should_port: false
+algebra.default:
+  message: do not port default files
+  should_port: false
 algebra.group.default:
   message: do not port default files
   should_port: false
-group_theory.group_action.default:
+algebra.group.default:
+  message: do not port default files
+  should_port: false
+algebra.group_power.default:
   message: do not port default files
   should_port: false
 algebra.group_power.default:
@@ -21,21 +48,60 @@ algebra.group_power.default:
 algebra.group_with_zero.default:
   message: do not port default files
   should_port: false
+algebra.group_with_zero.default:
+  message: do not port default files
+  should_port: false
+algebra.module.default:
+  message: do not port default files
+  should_port: false
 algebra.module.default:
   message: do not port default files
   should_port: false
 algebra.order.nonneg.ring: Blocked by difficult to diagnose timeout
 algebra.order.to_interval_mod: Would be nice to finish mathlib3#17743 first
+algebra.quaternion: 'please wait for mathlib3#18382, mathlib3#18347'
 algebra.ring.default:
   message: do not port default files
   should_port: false
-algebra.quaternion: 'please wait for mathlib3#18382, mathlib3#18347'
+algebra.ring.default:
+  message: do not port default files
+  should_port: false
 algebra.triv_sq_zero_ext: 'please wait for mathlib3#18384'
+category_theory.adjunction.default:
+  message: do not port default files
+  should_port: false
+category_theory.concrete_category.default:
+  message: do not port default files
+  should_port: false
+category_theory.functor.default:
+  message: do not port default files
+  should_port: false
+category_theory.limits.constructions.over.default:
+  message: do not port default files
+  should_port: false
+category_theory.limits.shapes.default:
+  message: do not port default files
+  should_port: false
+category_theory.monad.default:
+  message: do not port default files
+  should_port: false
+category_theory.products.default:
+  message: do not port default files
+  should_port: false
+category_theory.subobject.default:
+  message: do not port default files
+  should_port: false
+category_theory.sums.default:
+  message: do not port default files
+  should_port: false
 combinatorics.catalan: 'please wait for mathlib3#16583'
 control.bifunctor: ' blocked on @[higher_order] attr'
 control.monad.writer: 'needs control_laws_tac?'
 control.random: 'ad hoc port exists'
 control.simp_set: 'ad hoc port exists'
+control.traversable.default:
+  message: do not port default files
+  should_port: false
 control.traversable.default:
   message: do not port default files
   should_port: false
@@ -46,19 +112,34 @@ data.binary_heap: 'ad hoc port exists'
 data.byte_array: 'ad hoc port exists'
 data.equiv.functor: 'ad hoc port exists'
 data.fin.basic: 'mathlib4#1084 ; waiting for backport of algebraic instances on `fin n` to mathlib3 (https://github.com/leanprover-community/mathlib/pull/18107)'
-data.fin.tuple.default:
+data.finite.default:
   message: do not port default files
   should_port: false
 data.finite.default:
   message: do not port default files
   should_port: false
 data.finset.basic: 'mathlib4#1555 ; ad hoc port exists'
+data.finset.default:
+  message: do not port default files
+  should_port: false
 data.finsupp.basic: 'Please wait for mathlib3#17012'
+data.finsupp.default:
+  message: do not port default files
+  should_port: false
+data.fin.tuple.default:
+  message: do not port default files
+  should_port: false
+data.fin.tuple.default:
+  message: do not port default files
+  should_port: false
 data.fintype.basic: 'ad hoc port exists'
 data.fintype.quotient: 'please wait for [this Zulip thread](https://leanprover.zulipchat.com/#narrow/stream/217875-Is-there-code-for-X.3F/topic/quotient.2Elift_on_family/near/286096782) to resolve'
 data.hashmap: 'ad hoc port exists'
 data.kvmap: 'ad hoc port exists'
 data.list.card: 'ad hoc port exists'
+data.list.default:
+  message: do not port default files
+  should_port: false
 data.list.of_fn: Would be nice to finish mathlib3#18192 first
 data.list.pairwise: 'ad hoc port exists'
 data.list.perm: mathlib4#1478 ; WIP @JamesGallicchio
@@ -66,25 +147,59 @@ data.list.range: 'mathlib4#1463 ; ad hoc port exists'
 data.matrix.basic: 'Likely to be annoying without leanprover/lean4#2042'
 data.mllist: 'probably not needed'
 data.multiset.basic: 'mathlib4#1491 ; ad hoc port exists'
+data.multiset.default:
+  message: do not port default files
+  should_port: false
 data.multiset.functor: mathlib4#1790 ; WIP; `control_laws_tac` would be useful for this
 data.multiset.nodup: 'ad hoc port exists'
+data.mv_polynomial.default:
+  message: do not port default files
+  should_port: false
 data.nat.choose.central: depends on the decide! tactic
+data.nat.choose.default:
+  message: do not port default files
+  should_port: false
 data.nat.prime_norm_num: 'meta code, do not port directly, instead rewrite the tactic'
 data.nat.sqrt_norm_num: 'meta code, do not port directly, instead rewrite the tactic'
+data.pfunctor.univariate.default:
+  message: do not port default files
+  should_port: false
+data.polynomial.default:
+  message: do not port default files
+  should_port: false
+data.polynomial.degree.default:
+  message: do not port default files
+  should_port: false
+data.qpf.multivariate.default:
+  message: do not port default files
+  should_port: false
+data.rat.default:
+  message: do not port default files
+  should_port: false
 data.rat.default:
   message: do not port default files
   should_port: false
 data.rbmap.basic: WIP @digama0
-data.rbmap.default: WIP @digama0
+data.rbmap.default:
+  message: WIP @digama0 do not port default files
+  should_port: false 
 data.rbtree.basic: WIP @digama0
+data.rbtree.default:
+  message: WIP @digama0 do not port default files
+  should_port: false
 data.rbtree.default_lt: WIP @digama0
-data.rbtree.default: WIP @digama0
 data.rbtree.find: WIP @digama0
 data.rbtree.init: WIP @digama0
 data.rbtree.insert: WIP @digama0
 data.rbtree.main: WIP @digama0
 data.rbtree.min_max: WIP @digama0
 data.seq.seq: merge mathlib#18284 first
+data.set.default:
+  message: do not port default files
+  should_port: false
+data.set.intervals.default:
+  message: do not port default files
+  should_port: false
 data.set.intervals.default:
   message: do not port default files
   should_port: false
@@ -92,10 +207,28 @@ data.set.pointwise.smul: Only minor fixes to to_additive required
 data.sigma.default:
   message: do not port default files
   should_port: false
+data.sigma.default:
+  message: do not port default files
+  should_port: false
 data.string.defs: 'ad hoc port exists'
 data.string.Lemmas: 'ad hoc port exists'
 data.uint: 'ad hoc port exists'
 data.union_find: 'ad hoc port exists'
+field_theory.minpoly.default:
+  message: do not port default files
+  should_port: false
+geometry.euclidean.default:
+  message: do not port default files
+  should_port: false
+group_theory.group_action.default:
+  message: do not port default files
+  should_port: false
+group_theory.group_action.default:
+  message: do not port default files
+  should_port: false
+group_theory.submonoid.default:
+  message: do not port default files
+  should_port: false
 group_theory.submonoid.default:
   message: do not port default files
   should_port: false
@@ -109,13 +242,61 @@ init.control.combinators: 'ad hoc port exists'
 init.core: 'ad hoc port exists'
 init.data.bool.basic: 'ad hoc port exists'
 lean_core.data.dlist: 'Waiting on tactic abstract'
+linear_algebra.clifford_algebra.default:
+  message: do not port default files
+  should_port: false
+linear_algebra.default:
+  message: do not port default files
+  should_port: false
+linear_algebra.matrix.default:
+  message: do not port default files
+  should_port: false
 logic.equiv.array: 'currently contains `d_array`s which I believe are not in Lean 4; maybe see `data.array.lemmas` above?'
+number_theory.padics.default:
+  message: do not port default files
+  should_port: false
 order.circular: 'waiting on tauto; WIP @thorimur'
 order.compactly_generated: 'needs TFAE tactic'
 order.default:
   message: do not port default files
   should_port: false
+order.default:
+  message: do not port default files
+  should_port: false
+order.filter.default:
+  message: do not port default files
+  should_port: false
 order.hom.bounded: Blocked by type class issue. Impossible to satisfy the linter
+ring_theory.adjoin.default:
+  message: do not port default files
+  should_port: false
+ring_theory.polynomial.default:
+  message: do not port default files
+  should_port: false
 set_theory.game.pgame: 'Contains a local tactic `pgame_wf_tac`'
+tactic.default:
+  message: do not port default files
+  should_port: false
+tactic.linarith.default:
+  message: do not port default files
+  should_port: false
+tactic.lint.default:
+  message: do not port default files
+  should_port: false
+tactic.monotonicity.default:
+  message: do not port default files
+  should_port: false
+tactic.nth_rewrite.default:
+  message: do not port default files
+  should_port: false
+tactic.omega.default:
+  message: do not port default files
+  should_port: false
+tactic.rewrite_search.default:
+  message: do not port default files
+  should_port: false
 topology.algebra.infinite_sum: 'Please wait for mathlib3#18405'
+topology.category.Top.default:
+  message: do not port default files
+  should_port: false
 ```
