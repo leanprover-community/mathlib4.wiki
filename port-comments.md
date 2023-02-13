@@ -299,4 +299,7 @@ topology.algebra.infinite_sum: 'Please wait for mathlib3#18405'
 topology.category.Top.default:
   message: do not port default files
   should_port: false
+topology.tactic:
+  message: Contains the `continuity` tactic, which is now in `Tactic.Continuity`
+  should_port: false
 ```
