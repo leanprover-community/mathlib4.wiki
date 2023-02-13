@@ -6,7 +6,6 @@
 
 ```
 algebra.add_torsor: blocked by dangerous instances
-algebra.algebra.basic: please wait for mathlib3#18422
 algebra.big_operators.default:
   message: do not port default files
   should_port: false
