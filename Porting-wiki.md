@@ -103,7 +103,7 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
   [this list](https://github.com/leanprover-community/mathlib4/issues/430). Tactics, attributes and commands that are not on this list 
   should be working in Lean 4.
   If the tactics mentioned in the imports are already ported, you can import the corresponding mathlib4 files (the file name might have 
-  changed a bit). If not, check the open PR's on mathlib4 with the "meta" label—sometimes tactics are effectively ported and functional, but are not yet merged as they await review. If you find it there, feel free to merge that tactic's feature branch into your branch, and your PR will become dependent on that branch. If that fails too, you can replace the `'No'` on https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status by 
+  changed a bit). If not, check the open PR's on mathlib4 with the "meta" label—sometimes tactics are effectively ported and functional, but are not yet merged as they await review. If you find it there, feel free to merge that tactic's feature branch into your branch, and your PR will become dependent on that branch. (Note that the tactic porting tracking issue is not always up to date, so it's worth taking a look just in case.) If that fails too, you can replace the `'No'` on https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status by 
   `'Waiting on tactic X'` or something.
 * when mathport suggests that you add `ₓ` in the name of an `#align` statement, figure out why it wants that and leave a porting note. Common reasons are:
   - a change in the order of universe variables, typeclass arguments or implicit arguments
