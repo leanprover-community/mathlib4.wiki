@@ -71,7 +71,7 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
     * Use `-- Porting note: TODO ...` for things that must be fixed before the PR can be merged.
 9. It's sometimes useful to have the original mathlib file open in a separate window, so you can typecheck, discover where instances are coming from, etc. Some potential obstacles include
     * Discovering that an import `Y.lean` which you thought was sufficiently well ported already in fact isn't. (Either patch it up, or go back to step 1 with `X = Y`.)
-    * Finding that a tactic `T` used in a proof is still missing. (Usually for now you'll just work around it by using simpler tactics, but ambitious porters are invited to give up on porting `X`, and instead port `T`!)
+    * Finding that a tactic `T` used in a proof is still missing. (Usually for now you'll just work around it by using simpler tactics, but ambitious porters are invited to give up on porting `X`, and instead port `T`! Also check the open PR's—tactic `T` might be effectively ported, and just awaiting review.)
     * Encountering a surprising change in behavior in either a ported tactic or Lean core. (Ask on Zulip, create an issue, or hesitantly work around it.)
     * Make sure imports are accurate (even down to casing) - Mathport is not super great at these.
 10. If you get stuck on something, please add the label `help-wanted`, but also post on Zulip asking for assistance.
@@ -103,7 +103,7 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
   [this list](https://github.com/leanprover-community/mathlib4/issues/430). Tactics, attributes and commands that are not on this list 
   should be working in Lean 4.
   If the tactics mentioned in the imports are already ported, you can import the corresponding mathlib4 files (the file name might have 
-  changed a bit). If not, you can replace the `'No'` on https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status by 
+  changed a bit). If not, check the open PR's on mathlib4 with the "meta" label—sometimes tactics are effectively ported and functional, but are not yet merged as they await review. If you find it there, feel free to merge that tactic's feature branch into your branch, and your PR will become dependent on that branch. If that fails too, you can replace the `'No'` on https://github.com/leanprover-community/mathlib/wiki/mathlib4-port-status by 
   `'Waiting on tactic X'` or something.
 * when mathport suggests that you add `ₓ` in the name of an `#align` statement, figure out why it wants that and leave a porting note. Common reasons are:
   - a change in the order of universe variables, typeclass arguments or implicit arguments
