@@ -274,6 +274,7 @@ ring_theory.polynomial.default:
   message: do not port default files
   should_port: false
 set_theory.game.pgame: 'Contains a local tactic `pgame_wf_tac`'
+set_theory.ordinal.exponential: 'Just split `set_theory.ordinal.arithmetic`.'
 tactic.default:
   message: do not port default files
   should_port: false
