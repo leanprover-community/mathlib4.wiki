@@ -46,7 +46,7 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
         - Light blue nodes are ready to be ported.
     * If you are an experienced porter, you are encouraged to prioritise helping out with any open PRs that might be "stuck".
     * For everyone, the light blue nodes that appear on these graphs are the next highest priorities.
-    * You can also visit the [port status page](https://math.commelin.net/files/port_status.html) to find files that need porting
+    * You can also visit the [port status page](https://leanprover-community.github.io/mathlib-port-status/)to find files that need porting
       (whether or not they are needed for any of the near-term targets).
       This page shows the same results as you'd get from running `scripts/port_status.py` in the math `mathlib` directory.
 3. Once you've selected a file `X/Y/Z.lean` to work on, you can get started.
