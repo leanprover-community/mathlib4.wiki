@@ -13,7 +13,7 @@ This document explains how to get involved with the porting process.
 ## Porting procedure
 
 ### High level
-1. Decide the file you wish to port
+1. Decide the file you wish to port.
 2. Run the `start_port.sh` from `Mathlib4` `master`; this copies the file from `mathlib3port`, runs various automated fixes and sets up a branch for you to work on.
 3. Run `lake exe cache get` and `lake build <library-name>` and review the file
 4. Publish the new branch and open a PR in Github (this automates tracking for porting status)
@@ -35,7 +35,7 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
 0. If you're a mathlib maintainer, please remember to regularly check [#queue4](https://github.com/leanprover-community/mathlib4/pulls?q=is:open+label:awaiting-review+sort:updated-asc+-label:blocked-by-other-PR+-label:merge-conflict+-status:failure+-label:awaiting-CI) for mathlib4 PRs which are ready for review/merge.
 1. If you do not already have permissions to the `mathlib4` repo, ask for it [on Zulip](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4), and include your Github handle.
 2. The first task is to decide what you want to port.
-    * A bot regularly posts about [progress on various targets](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/port.20progress). You can also find the latest graphs here:
+    * A bot regularly posts about [progress on various targets](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/port.20progress). You can also find some somewhat-out-of-date graphs here:
         - [data.polynomial.basic](https://math.commelin.net/files/mathlib4/2023-01-20/data.polynomial.basic.pdf)
         - [topology.metric_space.basic](https://math.commelin.net/files/mathlib4/2023-01-20/topology.metric_space.basic.pdf)
         - [linear_algebra.basic](https://math.commelin.net/files/mathlib4/2023-01-20/linear_algebra.basic.pdf)
@@ -46,7 +46,8 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
         - Light blue nodes are ready to be ported.
     * If you are an experienced porter, you are encouraged to prioritise helping out with any open PRs that might be "stuck".
     * For everyone, the light blue nodes that appear on these graphs are the next highest priorities.
-    * You can also visit the [port status page](https://leanprover-community.github.io/mathlib-port-status/)to find files that need porting
+    * **Before starting to port such a node**, check the [port status page](https://leanprover-community.github.io/mathlib-port-status/) to check there are no comments about this file that should be considered first.
+    * You can also use the [port status page](https://leanprover-community.github.io/mathlib-port-status/) to find files that need porting
       (whether or not they are needed for any of the near-term targets).
       This page shows the same results as you'd get from running `scripts/port_status.py` in the math `mathlib` directory.
 3. Once you've selected a file `X/Y/Z.lean` to work on, you can get started.
