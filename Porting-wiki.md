@@ -336,10 +336,6 @@ instance [AddGroupWithOne R] : CoeTail ℤ R where coe := cast
 
 ## Known tactic issues
 
-### `tfae`
-
-~~The `tfae` tactic does not yet exist for Lean4/Mathlib4. [The following may work as a workaround](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Tactic.20porting.20assignments/near/325095357)~~ `tfae` is ready to be used and is currently awaiting review. If it’s used in a file you’re porting, feel free to merge the branch `tfae` and make your porting PR dependent on the `tfae` PR ([#2062](https://github.com/leanprover-community/mathlib4/pull/2062)).
-
 ### `change ... with ...`/`change ... at ...`
 
 * `change e` defined in `Mathlib.Tactic.Basic` as an alias for `show e`, but the `at` form and `change .. with ..` are both defined without implementation in lean 4 core. These are just missing an implementation (and they should either be PR'd to lean 4 or moved to mathlib4).
