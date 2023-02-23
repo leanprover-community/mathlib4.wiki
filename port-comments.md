@@ -95,7 +95,7 @@ category_theory.sums.default:
   message: do not port default files
   should_port: false
 combinatorics.catalan: 'please wait for mathlib3#16583'
-control.bifunctor: ' blocked on @[higher_order] attr'
+control.bifunctor: ' blocked on @[higher_order] attr: mathlib4#2438'
 control.monad.writer: 'needs control_laws_tac?'
 control.random: 'ad hoc port exists'
 control.simp_set: 'ad hoc port exists'
@@ -276,7 +276,6 @@ ring_theory.polynomial.default:
   message: do not port default files
   should_port: false
 set_theory.game.pgame: 'Contains a local tactic `pgame_wf_tac`'
-set_theory.ordinal.exponential: 'Just split `set_theory.ordinal.arithmetic`.'
 tactic.default:
   message: do not port default files
   should_port: false
