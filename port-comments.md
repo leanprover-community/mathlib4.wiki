@@ -163,6 +163,7 @@ data.nat.sqrt_norm_num: 'meta code, do not port directly, instead rewrite the ta
 data.pfunctor.univariate.default:
   message: do not port default files
   should_port: false
+data.polynomial.cancel_leads: 'Relies on `compute_degree_le` tactic which is not yet implemented'
 data.polynomial.default:
   message: do not port default files
   should_port: false
