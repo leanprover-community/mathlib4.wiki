@@ -66,7 +66,6 @@ algebra.ring.default:
 algebra.ring.default:
   message: do not port default files
   should_port: false
-algebra.triv_sq_zero_ext: 'please wait for mathlib3#18386'
 category_theory.adjunction.default:
   message: do not port default files
   should_port: false
