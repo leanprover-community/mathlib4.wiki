@@ -342,7 +342,7 @@ instance [AddGroupWithOne R] : CoeTail ℤ R where coe := cast
 
 In the meantime, sometimes `dsimp` works, sometimes an equivalent `rw`, sometimes a `revert`/`change`/`intro`, sometimes `change … = _`.
 
-For `change…at h`, sometimes a `have h': <results of change> := h` will work
+For `change <foo> at h`, `replace h: <foo> := h` works.
 
 ### `to_additive` issues
 
