@@ -60,7 +60,7 @@ algebra.module.default:
 algebra.module.localized_module: 'please wait for mathlib3#17973'
 algebra.order.nonneg.ring: Blocked by difficult to diagnose timeout
 algebra.order.to_interval_mod: Would be nice to finish mathlib3#17743 first
-algebra.quaternion: 'please wait for mathlib3#18382, mathlib3#18347'
+algebra.quaternion: 'please wait for mathlib3#18349'
 algebra.ring.default:
   message: do not port default files
   should_port: false
