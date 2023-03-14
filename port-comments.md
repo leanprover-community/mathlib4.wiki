@@ -73,6 +73,7 @@ category_theory.adjunction.default:
 category_theory.concrete_category.default:
   message: do not port default files
   should_port: false
+category_theory.elementwise: blocked by missing elementwise tactic
 category_theory.functor.default:
   message: do not port default files
   should_port: false
