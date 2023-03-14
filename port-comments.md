@@ -94,7 +94,6 @@ category_theory.subobject.default:
 category_theory.sums.default:
   message: do not port default files
   should_port: false
-combinatorics.catalan: 'please wait for mathlib3#16583'
 control.monad.writer: 'needs control_laws_tac?'
 control.random: 'ad hoc port exists'
 control.simp_set: 'ad hoc port exists'
