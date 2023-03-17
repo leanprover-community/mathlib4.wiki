@@ -255,7 +255,6 @@ linear_algebra.default:
 linear_algebra.matrix.default:
   message: do not port default files
   should_port: false
-linear_algebra.direct_sum.tensor_product: 'please wait for mathlib3#18514'
 logic.equiv.array: 'currently contains `d_array`s which I believe are not in Lean 4; maybe see `data.array.lemmas` above?'
 number_theory.padics.default:
   message: do not port default files
