@@ -150,7 +150,7 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
 * If you get a `simp can prove this` lint, check if `by simp` can close the original goal and consider removing the `simp` attribute to address the lint. Put porting comments to indicate the change. If the original proof is `rfl`, check if `by dsimp` can close the goal. If not, *do not* remove the `simp`, instead add a `nolint simpNF` (and again, document the decision via porting notes). In some cases, the path to `simp can prove this` is very complicated or nonsensical - in such cases ask for guidance on the Zulip. Templates for porting notes:
   * "-- @[simp] -- Porting note: simp can prove this" -- if proof is not rfl
   * "-- @[simp] -- Porting note: dsimp can prove this" -- if proof is rfl
-  * "@[simp, nolint simpNF] -- Porting note: dsimp can not prove this" -- if proof is rfl
+  * "@[simp, nolint simpNF] -- Porting note: dsimp cannot prove this" -- if proof is rfl
 * If you get `simpNF` lint that the left hand side can be simplified, it is often best to create a new `simp` lemma with the simplified LHS and remove the `simp` attribute from the original lemma.
 * The notation `fun x y => z` should be replaced by `fun x y ↦ z`.
 * `bit0` and `bit1` yield deprecation warnings. You should still port lemmas that involve them, but use `set_option linter.deprecated false` within a section or `set_option linter.deprecated false in` before a single result.
