@@ -263,6 +263,7 @@ logic.equiv.array: 'currently contains `d_array`s which I believe are not in Lea
 number_theory.padics.default:
   message: do not port default files
   should_port: false
+order.category.Preorder: 'Wait for the rename in mathlib3#18657'
 order.circular: 'waiting on tauto; WIP @thorimur'
 order.compactly_generated: 'needs TFAE tactic'
 order.default:
