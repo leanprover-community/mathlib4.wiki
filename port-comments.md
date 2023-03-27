@@ -204,6 +204,7 @@ data.seq.seq: merge mathlib#18284 first
 data.set.default:
   message: do not port default files
   should_port: false
+data.set.pairwise.basic: depends on forward-port of mathlib3#17880
 data.set.intervals.default:
   message: do not port default files
   should_port: false
