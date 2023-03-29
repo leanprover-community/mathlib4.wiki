@@ -8,7 +8,10 @@ This pages describes how to forward-port changes to mathlib3 files that touch a 
    lists all files that are *out of sync*. You can forward-port a single file, but often it might be necessary/desirable to forward-port multiple files at once (e.g. all files touched by the same mathlib3-PR). To do so just repeat the following steps for each file you want to port.
 
 
-4. Check the [Port-Dashboard](https://leanprover-community.github.io/mathlib-port-status/out-of-sync) that there is no open PR for this file yet. (Note that in race conditions they show up delayed, check the [PR-queue](https://github.com/leanprover-community/mathlib4/pulls?q=is%3Aopen+is%3Apr+label%3Amathlib3-pair+sort%3Aupdated-desc) as well)
+4. Check the [Port-Dashboard](https://leanprover-community.github.io/mathlib-port-status/out-of-sync) that there is no open PR for this file yet.
+   - Note that in race conditions they show up delayed, check the [PR-queue](https://github.com/leanprover-community/mathlib4/pulls?q=is%3Aopen+is%3Apr+label%3Amathlib3-pair+sort%3Aupdated-desc) as well.
+   - PRs where the label [mathlib3-pair](https://github.com/leanprover-community/mathlib4/labels/mathlib3-pair) is missing don't show up. FIx this by adding the label.
+   - Placeholder PRs are not necessary anymore, but some still exist. Empty placeholder PRs that do not modifify the file in question don't show on the [Port-Dashboard](https://leanprover-community.github.io/mathlib-port-status/out-of-sync). Fix this by pushing a comment `-- TODO: sync` to the files that will be synced later.
 5. Open the file's site by clicking on it's name, e.g. [topology.basic](https://leanprover-community.github.io/mathlib-port-status/file/topology/basic).
 6. On the left, you see the "Changes in mathlib3". The last synced PR is marked `(last sync)`. If there are more than one unported changed for your file, you must either port all of them or the oldest ones. **You must not skip any intermediate changes!**
 7. The middle column shows you the [Mathport](https://github.com/leanprover-community/mathlib3port/tree/master/Mathbin) output which you can use for porting. See the [Porting Wiki](https://github.com/leanprover-community/mathlib4/wiki/Porting-wiki#some-common-fixes) for general porting instructions and make changes in mathlib4 to match the mathlib3 content.
