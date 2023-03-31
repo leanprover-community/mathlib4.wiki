@@ -218,7 +218,7 @@ data.sigma.default:
 data.sigma.default:
   message: do not port default files
   should_port: false
-data.string.basic: mathlib4#1054 ; WIP @chabulhwi
+data.string.basic: mathlib4#1054
 data.string.defs: 'ad hoc port exists'
 data.string.Lemmas: 'ad hoc port exists'
 data.uint: 'ad hoc port exists'
