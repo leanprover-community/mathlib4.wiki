@@ -150,6 +150,7 @@ data.list.pairwise: 'ad hoc port exists'
 data.list.perm: mathlib4#1478 ; WIP @JamesGallicchio
 data.list.range: 'mathlib4#1463 ; ad hoc port exists'
 data.matrix.basic: 'Likely to be annoying without leanprover/lean4#2042. It would be best to wait for mathlib3#18696.'
+data.matrix.notation: 'Needs the ToLevel construction in mathlib4#3215'
 data.mllist: 'probably not needed'
 data.multiset.basic: 'mathlib4#1491 ; ad hoc port exists'
 data.multiset.default:
