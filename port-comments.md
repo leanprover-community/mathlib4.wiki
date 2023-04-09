@@ -108,9 +108,11 @@ control.traversable.default:
   message: do not port default files
   should_port: false
 control.writer: 'ad hoc port exists'
-data.array.basic: 'ad hoc port exists'
-data.array.defs: 'ad hoc port exists'
+data.array.basic: 'ad hoc port exists, not needed'
+data.array.defs: 'ad hoc port exists, not needed'
+data.array.lemmas: 'not needed'
 data.binary_heap: 'ad hoc port exists'
+data.buffer.basic: 'not needed'
 data.byte_array: 'ad hoc port exists'
 data.equiv.functor: 'ad hoc port exists'
 data.fin.basic: 'mathlib4#1084 ; waiting for backport of algebraic instances on `fin n` to mathlib3 (https://github.com/leanprover-community/mathlib/pull/18107)'
@@ -136,7 +138,7 @@ data.fin.tuple.default:
   should_port: false
 data.fintype.basic: 'ad hoc port exists'
 data.fintype.quotient: 'please wait for [this Zulip thread](https://leanprover.zulipchat.com/#narrow/stream/217875-Is-there-code-for-X.3F/topic/quotient.2Elift_on_family/near/286096782) to resolve'
-data.hashmap: 'ad hoc port exists'
+data.hashmap: 'not needed, ad hoc port exists'
 data.kvmap: 'ad hoc port exists'
 data.list.card: 'ad hoc port exists'
 data.list.default:
