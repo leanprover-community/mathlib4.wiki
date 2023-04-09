@@ -264,6 +264,8 @@ linear_algebra.dimension: >
 linear_algebra.matrix.default:
   message: do not port default files
   should_port: false
+linear_algebra.matrix.adjugate: >
+  Please wait for mathlib3#18738
 logic.equiv.array: 'currently contains `d_array`s which I believe are not in Lean 4; maybe see `data.array.lemmas` above?'
 number_theory.padics.default:
   message: do not port default files
