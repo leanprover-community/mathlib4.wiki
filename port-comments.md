@@ -110,7 +110,9 @@ control.traversable.default:
 control.writer: 'ad hoc port exists'
 data.array.basic: 'ad hoc port exists, not needed'
 data.array.defs: 'ad hoc port exists, not needed'
-data.array.lemmas: 'not needed'
+data.array.lemmas:
+  message: 'not needed'
+  should_port: false
 data.binary_heap: 'ad hoc port exists'
 data.buffer.basic: 'not needed'
 data.byte_array: 'ad hoc port exists'
@@ -129,6 +131,9 @@ data.finset.default:
 data.finsupp.basic: 'Please wait for mathlib3#17012'
 data.finsupp.default:
   message: do not port default files
+  should_port: false
+data.fintype.array:
+  message: 'not needed'
   should_port: false
 data.fin.tuple.default:
   message: do not port default files
@@ -266,7 +271,9 @@ linear_algebra.matrix.default:
   should_port: false
 linear_algebra.matrix.adjugate: >
   Please wait for mathlib3#18738
-logic.equiv.array: 'not needed'
+logic.equiv.array:
+  message: 'not needed'
+  should_port: false
 number_theory.padics.default:
   message: do not port default files
   should_port: false
