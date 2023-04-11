@@ -24,7 +24,7 @@ This document explains how to get involved with the porting process.
    * Builds and lints cleanly using CI automation (note that some lints can be automated via `fix-lints.py`
    * Names follow Mathlib4 conventions
    * Non-trival changes documented via `--porting note: <note>`
-   * Documentation updated to address name changes (note that some documentation changes can be automated via `fix-comments.py`
+   * Documentation updated to address name changes (note that some documentation changes can be automated via `scripts/fix-comments.py`)
 7. Address any review comments
 8. 🎉
 
@@ -70,7 +70,8 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
     * A helpful workflow is to go from red error to red error by pressing <kbd>F8</kbd> in VScode, ignoring orange linting errors; then, once all or most red errors are gone, run `scripts/fix-lints.py` on the file to fix many of the remaining orange errors automatically.
     * Leave `-- Porting note: ...` liberally: anytime you leave something out that was in mathlib3, there should be a porting note.
     * Use `-- Porting note: TODO ...` for things that must be fixed before the PR can be merged.
-9. It's sometimes useful to have the original mathlib file open in a separate window, so you can typecheck, discover where instances are coming from, etc. Some potential obstacles include
+    * Fix documentation changes via `scripts/fix-comments.py`
+9. It's sometimes useful to have the original mathlib file open in a separate window, so you can typecheck, discover where instances are coming from, etc. Some potential obstacles include:
     * Discovering that an import `Y.lean` which you thought was sufficiently well ported already in fact isn't. (Either patch it up, or go back to step 1 with `X = Y`.)
     * Finding that a tactic `T` used in a proof is still missing. (Usually for now you'll just work around it by using simpler tactics, but ambitious porters are invited to give up on porting `X`, and instead port `T`! Also check the open PR's—tactic `T` might be effectively ported, and just awaiting review.)
     * Encountering a surprising change in behavior in either a ported tactic or Lean core. (Ask on Zulip, create an issue, or hesitantly work around it.)
