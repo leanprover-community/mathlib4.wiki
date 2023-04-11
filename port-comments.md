@@ -263,10 +263,6 @@ linear_algebra.clifford_algebra.default:
 linear_algebra.default:
   message: do not port default files
   should_port: false
-linear_algebra.alternating: >
-  Consider backporting a fun_like instance first (mathlib3#18766)
-linear_algebra.dimension: >
-  Please wait for the refactor in [this Zulip thread](https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/naming.3A.20finrank.20and.20rank.20lemmas/near/346790440) to conclude.
 linear_algebra.matrix.default:
   message: do not port default files
   should_port: false
@@ -320,7 +316,6 @@ tactic.rewrite_search.default:
   message: do not port default files
   should_port: false
 topology.algebra.infinite_sum: 'Please wait for mathlib3#18405'
-topology.algebra.module.multilinear: 'Please wait for mathlib3#18766'
 topology.category.Top.default:
   message: do not port default files
   should_port: false
