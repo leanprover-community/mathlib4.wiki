@@ -52,16 +52,16 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
       This page shows the same results as you'd get from running `scripts/port_status.py` in the math `mathlib` directory.
 3. Once you've selected a file `X/Y/Z.lean` to work on, you can get started.
 4. Make sure you are in the root directory of the mathlib4 repository, and run `./scripts/start_port.sh Mathlib/X/Y/Z.lean`.
-   This will:
-   * Create a new branch `port/X.Y.Z`.
-   * Download the corresponding file from the [`mathlib3port`](https://github.com/leanprover-community/mathlib3port) repository.
-   * **Commit it as-is.** This allows reviewers to see the diff between mathport and the manually ported version, making it easy to check aligns and similar statements.
-   * Add the new file as import to `Mathlib.lean`.
-   * Replace all occurences of `import Mathbin.` with `import Mathlib.`, running effectively
+   This will automatically do the following:
+   * Creates a new branch `port/X.Y.Z`.
+   * Downloads the corresponding file from the [`mathlib3port`](https://github.com/leanprover-community/mathlib3port) repository.
+   * **Commits it as-is.** This allows reviewers to see the diff between mathport and the manually ported version, making it easy to check aligns and similar statements.
+   * Adds the new file as import to `Mathlib.lean`.
+   * Replaces all occurences of `import Mathbin.` with `import Mathlib.`, running effectively
     ```
     find Mathlib -name "*.lean" | env LC_ALL=C sort | sed 's/\.lean//;s,/,.,g;s/^/import /' > Mathlib.lean
     ```
-   * It creates a second commit with these changes.
+   * Creates a second commit with these changes.
    * Note that on OS X, the built-in version of `sed` does not work with the `start_port.sh` script. The fix is to install the GNU version (e.g. via `brew install gsed`) and ensure it – rather than the OS version – is the default for `sed` (e.g. by following the path instructions provided by `brew`).
 5. Already at this point you should open a PR on the mathlib4 repository. The title should be `feat: port X`, and you can label it as `mathlib-port`, and also `WIP`. We open the PR early so others know you are working on the file.
 6. If you want to record free-form comments about a file, please add them to the [port comments](https://github.com/leanprover-community/mathlib4/wiki/port-comments).
