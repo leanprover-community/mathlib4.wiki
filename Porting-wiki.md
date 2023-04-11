@@ -13,7 +13,7 @@ This document explains how to get involved with the porting process.
 ## Porting procedure
 
 ### High level
-1. Decide the file you wish to port.
+1. Decide the file you wish to port; you may wish to use the [port status page](https://leanprover-community.github.io/mathlib-port-status/).
 2. Run the `start_port.sh` from `Mathlib4` `master`; this copies the file from `mathlib3port`, runs various automated fixes and sets up a branch for you to work on.
 3. Run `lake exe cache get` and `lake build <library-name>` and review the file
 4. Publish the new branch and open a PR in Github (this automates tracking for porting status)
