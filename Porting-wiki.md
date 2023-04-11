@@ -264,6 +264,10 @@ theorem neZero_iff {R : Type _} [Zero R] {n : R} : NeZero n ↔ n ≠ 0 := sorry
 
 ### Further conventions
 
+## `irreducible_def`
+
+There is a difference between `irreducible_def` and `@[irreducible] def`, namely that `irreducible_def` applies to both the kernel and the elaborator, whereas `@[irreducible] def` only applies to the elaborator. Moreover, `irreducible_def foo` creates a definitional lemma for unfolding called `foo_def`, so one should use `rw [foo_def]` instead of `rw [foo]` or `unfold foo`. If you are in a situation where you see `Wrapper.value✝ wrapped✝` somewhere in your goal, it is likely the result of an `irreducible_def` which has been unfolded improperly (i.e., not using `foo_def`).
+
 ## Type Classes
 
 Where Mathlib3 used `has_foo` Mathlib 4 will use `Foo`.
