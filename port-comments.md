@@ -70,6 +70,7 @@ algebra.ring.default:
 algebra.ring.default:
   message: do not port default files
   should_port: false
+analysis.seminorm: wait for #18801
 category_theory.adjunction.default:
   message: do not port default files
   should_port: false
