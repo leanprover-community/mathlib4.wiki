@@ -322,4 +322,10 @@ topology.category.Top.default:
 topology.tactic:
   message: Contains the `continuity` tactic, which is now in `Tactic.Continuity`
   should_port: false
+analysis.special_functions.complex.arg: >
+  please wait for mathlib4#3388
+analysis.special_functions.trigonometric.angle: >
+  please wait for mathlib4#3388
+topology.instances.add_circle: >
+  please wait for mathlib4#3388
 ```
