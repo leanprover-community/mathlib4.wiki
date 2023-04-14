@@ -263,6 +263,8 @@ linear_algebra.clifford_algebra.default:
 linear_algebra.default:
   message: do not port default files
   should_port: false
+linear_algebra.free_module.finite.rank: >
+  Please wait for mathlib3#18811
 linear_algebra.matrix.default:
   message: do not port default files
   should_port: false
