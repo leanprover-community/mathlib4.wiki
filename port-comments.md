@@ -5,7 +5,6 @@
 ```
 
 ```
-algebra.add_torsor: blocked by dangerous instances
 algebra.big_operators.default:
   message: do not port default files
   should_port: false
