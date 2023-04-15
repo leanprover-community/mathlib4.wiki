@@ -153,7 +153,7 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
   * "-- @[simp] -- Porting note: dsimp can prove this" -- if proof is rfl
   * "@[simp, nolint simpNF] -- Porting note: dsimp cannot prove this" -- if proof is rfl
 * If you get `simpNF` lint that the left hand side can be simplified, it is often best to create a new `simp` lemma with the simplified LHS and remove the `simp` attribute from the original lemma.
-* The notation `fun x y => z` should be replaced by `fun x y ↦ z`.
+* ~~The notation `fun x y => z` should be replaced by `fun x y ↦ z`.~~ *This change is not recommended, because it makes review more difficult and it can be done automatically later.*
 * `bit0` and `bit1` yield deprecation warnings. You should still port lemmas that involve them, but use `set_option linter.deprecated false` within a section or `set_option linter.deprecated false in` before a single result.
 * `nthLe` has been deprecated for `get` but has a significant API change. If it's easy and targeted to refactor to `get`, add a porting note, and leave a `deprecated` version of the old lemma. If not, use `set_option linter.deprecated false` as for `bit0`/`bit1` and add a porting note to refactor post-port
 * Long strings that include an explicit `\n` can have the explicit `\n` removed, and instead be broken up by actual newlines as necessary to satisfy the linter. (Single newlines in strings are ignored.)
