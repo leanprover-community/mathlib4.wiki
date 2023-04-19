@@ -59,9 +59,8 @@ algebra.module.default:
 algebra.module.localized_module: 'please wait for mathlib3#17973'
 algebra.module.torsion: 'please wait for mathlib3#14734'
 algebra.monoid_algebra.division: >
-  note this file's dependent count computation is a severe overestimate, as the dependents are already ported. Please wait for mathlib3#18633 to be through mathport, and for mathlib4#3059.
+  note this file's dependent count computation is a severe overestimate, as the dependents are already ported.
 algebra.order.nonneg.ring: Blocked by difficult to diagnose timeout
-algebra.order.to_interval_mod: "Would be nice to finish mathlib3#17743 first. Once that lands, existing work can be found in mathlib4#2148."
 algebra.quaternion: 'please wait for mathlib3#18803'
 algebra.ring.default:
   message: do not port default files
@@ -116,14 +115,13 @@ data.binary_heap: 'ad hoc port exists'
 data.buffer.basic: 'not needed'
 data.byte_array: 'ad hoc port exists'
 data.equiv.functor: 'ad hoc port exists'
-data.fin.basic: 'mathlib4#1084 ; waiting for backport of algebraic instances on `fin n` to mathlib3 (https://github.com/leanprover-community/mathlib/pull/18107)'
 data.finite.default:
   message: do not port default files
   should_port: false
 data.finite.default:
   message: do not port default files
   should_port: false
-data.finset.basic: 'mathlib4#1555 ; ad hoc port exists'
+data.finset.basic: 'ad hoc port exists'
 data.finset.default:
   message: do not port default files
   should_port: false
@@ -148,17 +146,14 @@ data.list.default:
   message: do not port default files
   should_port: false
 data.list.pairwise: 'ad hoc port exists'
-data.list.perm: mathlib4#1478 ; WIP @JamesGallicchio
-data.list.range: 'mathlib4#1463 ; ad hoc port exists'
-data.matrix.basic: 'Likely to be annoying without leanprover/lean4#2042. It would be best to wait for mathlib3#18696.'
+data.list.range: 'ad hoc port exists'
 data.matrix.notation: 'Needs the ToLevel construction in mathlib4#3215'
 data.matrix.rank: 'Please wait for mathlib3#18818'
 data.mllist: 'probably not needed'
-data.multiset.basic: 'mathlib4#1491 ; ad hoc port exists'
+data.multiset.basic: 'ad hoc port exists'
 data.multiset.default:
   message: do not port default files
   should_port: false
-data.multiset.functor: mathlib4#1790 ; WIP; `control_laws_tac` would be useful for this
 data.multiset.nodup: 'ad hoc port exists'
 data.mv_polynomial.default:
   message: do not port default files
@@ -259,17 +254,12 @@ linear_algebra.default:
 linear_algebra.matrix.default:
   message: do not port default files
   should_port: false
-linear_algebra.matrix.adjugate: >
-  Please wait for mathlib3#18738
 logic.equiv.array:
   message: 'not needed'
   should_port: false
 number_theory.padics.default:
   message: do not port default files
   should_port: false
-order.category.Preorder: 'Wait for the rename in mathlib3#18657'
-order.circular: 'waiting on tauto; WIP @thorimur'
-order.compactly_generated: 'needs TFAE tactic'
 order.default:
   message: do not port default files
   should_port: false
