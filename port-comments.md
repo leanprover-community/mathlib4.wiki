@@ -127,7 +127,6 @@ data.finset.basic: 'mathlib4#1555 ; ad hoc port exists'
 data.finset.default:
   message: do not port default files
   should_port: false
-data.finsupp.basic: 'Please wait for mathlib3#17012'
 data.finsupp.default:
   message: do not port default files
   should_port: false
@@ -148,7 +147,6 @@ data.list.card: 'ad hoc port exists'
 data.list.default:
   message: do not port default files
   should_port: false
-data.list.of_fn: Would be nice to finish mathlib3#18192 first
 data.list.pairwise: 'ad hoc port exists'
 data.list.perm: mathlib4#1478 ; WIP @JamesGallicchio
 data.list.range: 'mathlib4#1463 ; ad hoc port exists'
@@ -204,12 +202,9 @@ data.rbtree.init: WIP @digama0
 data.rbtree.insert: WIP @digama0
 data.rbtree.main: WIP @digama0
 data.rbtree.min_max: WIP @digama0
-data.real.ereal: please wait for mathlib#18481
-data.seq.seq: merge mathlib#18284 first
 data.set.default:
   message: do not port default files
   should_port: false
-data.set.pairwise.basic: depends on forward-port of mathlib3#17880
 data.set.intervals.default:
   message: do not port default files
   should_port: false
@@ -223,7 +218,6 @@ data.sigma.default:
 data.sigma.default:
   message: do not port default files
   should_port: false
-data.string.basic: mathlib4#1054
 data.string.defs: 'ad hoc port exists'
 data.string.Lemmas: 'ad hoc port exists'
 data.uint: 'ad hoc port exists'
@@ -262,8 +256,6 @@ linear_algebra.clifford_algebra.default:
 linear_algebra.default:
   message: do not port default files
   should_port: false
-linear_algebra.free_module.finite.rank: >
-  Please wait for mathlib3#18811
 linear_algebra.matrix.default:
   message: do not port default files
   should_port: false
