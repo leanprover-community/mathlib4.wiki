@@ -59,7 +59,7 @@ algebra.module.default:
 algebra.module.localized_module: 'please wait for mathlib3#17973'
 algebra.module.torsion: 'please wait for mathlib3#14734'
 algebra.monoid_algebra.division: >
-  note this file's dependent count computation is a severe overestimate, as the dependents are already ported.
+  note dependent count computation of this file is a severe overestimate, as the dependents are already ported.
 algebra.order.nonneg.ring: Blocked by difficult to diagnose timeout
 algebra.quaternion: 'please wait for mathlib3#18803'
 algebra.ring.default:
