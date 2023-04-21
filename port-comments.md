@@ -121,7 +121,6 @@ data.finite.default:
 data.finite.default:
   message: do not port default files
   should_port: false
-data.finset.basic: 'ad hoc port exists'
 data.finset.default:
   message: do not port default files
   should_port: false
@@ -137,7 +136,6 @@ data.fin.tuple.default:
 data.fin.tuple.default:
   message: do not port default files
   should_port: false
-data.fintype.basic: 'ad hoc port exists'
 data.fintype.quotient: 'please wait for [this Zulip thread](https://leanprover.zulipchat.com/#narrow/stream/217875-Is-there-code-for-X.3F/topic/quotient.2Elift_on_family/near/286096782) to resolve'
 data.hashmap: 'not needed, ad hoc port exists'
 data.kvmap: 'ad hoc port exists'
@@ -145,16 +143,12 @@ data.list.card: 'ad hoc port exists'
 data.list.default:
   message: do not port default files
   should_port: false
-data.list.pairwise: 'ad hoc port exists'
-data.list.range: 'ad hoc port exists'
 data.matrix.notation: 'Needs the ToLevel construction in mathlib4#3215'
 data.matrix.rank: 'Please wait for mathlib3#18818'
 data.mllist: 'probably not needed'
-data.multiset.basic: 'ad hoc port exists'
 data.multiset.default:
   message: do not port default files
   should_port: false
-data.multiset.nodup: 'ad hoc port exists'
 data.mv_polynomial.default:
   message: do not port default files
   should_port: false
