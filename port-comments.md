@@ -254,6 +254,8 @@ linear_algebra.default:
 linear_algebra.matrix.default:
   message: do not port default files
   should_port: false
+linear_algebra.matrix.nonsingular_inverse: >
+  Please wait for mathlib3#18843
 logic.equiv.array:
   message: 'not needed'
   should_port: false
