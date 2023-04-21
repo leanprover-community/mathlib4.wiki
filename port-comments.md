@@ -309,5 +309,5 @@ analysis.special_functions.trigonometric.angle: >
 topology.instances.add_circle: >
   please wait for mathlib4#3388
 topology.vector_bundle.basic: >
-  please wait for [#18825](https://github.com/leanprover-community/mathlib/pull/18825) and [#18826](https://github.com/leanprover-community/mathlib/pull/18826)
+  please wait for mathlib3#18825 and mathlib3#18826
 ```
