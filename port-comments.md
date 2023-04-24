@@ -207,7 +207,7 @@ data.sigma.default:
 data.sigma.default:
   message: do not port default files
   should_port: false
-data.string.defs: 'ad hoc port exists', WIP @chabulhwi
+data.string.defs: 'ad hoc port exists, WIP @chabulhwi'
 data.string.Lemmas: 'ad hoc port exists'
 data.uint: 'ad hoc port exists'
 data.union_find: 'ad hoc port exists'
