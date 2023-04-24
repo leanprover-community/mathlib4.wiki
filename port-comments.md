@@ -250,6 +250,8 @@ linear_algebra.matrix.default:
   should_port: false
 linear_algebra.matrix.nonsingular_inverse: >
   Please wait for mathlib3#18850
+linear_algebra.matrix.schur_complement: >
+  Please wait for mathlib3#18843
 logic.equiv.array:
   message: 'not needed'
   should_port: false
