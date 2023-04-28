@@ -214,6 +214,8 @@ data.union_find: 'ad hoc port exists'
 field_theory.minpoly.default:
   message: do not port default files
   should_port: false
+field_theory.tower: >
+  Please wait for mathlib3#18885
 geometry.euclidean.default:
   message: do not port default files
   should_port: false
