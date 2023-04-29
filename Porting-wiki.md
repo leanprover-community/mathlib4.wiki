@@ -284,7 +284,7 @@ See the discussion starting here: https://leanprover.zulipchat.com/#narrow/strea
 
 ## Categories
 
-- Categories are suffixed with `Cat`, e.g. `LatticeCat`.
+- Categories are suffixed with `Cat` when a name clash would otherwise occur, e.g. `GroupCat`.
 
 ## Coercions
 
