@@ -58,10 +58,6 @@ algebra.module.default:
   should_port: false
 algebra.module.localized_module: 'please wait for mathlib3#17973'
 algebra.module.torsion: 'please wait for mathlib3#14734'
-algebra.monoid_algebra.division: >
-  note dependent count computation of this file is a severe overestimate, as the dependents are already ported.
-algebra.order.nonneg.ring: Blocked by difficult to diagnose timeout
-algebra.quaternion: 'please wait for mathlib3#18803'
 algebra.ring.default:
   message: do not port default files
   should_port: false
@@ -74,7 +70,6 @@ category_theory.adjunction.default:
 category_theory.concrete_category.default:
   message: do not port default files
   should_port: false
-category_theory.elementwise: blocked by missing elementwise tactic
 category_theory.functor.default:
   message: do not port default files
   should_port: false
