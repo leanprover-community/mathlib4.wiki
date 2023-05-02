@@ -301,6 +301,7 @@ topology.category.Top.default:
 topology.tactic:
   message: Contains the `continuity` tactic, which is now in `Tactic.Continuity`
   should_port: false
+analysis.convex.cone.basic: 'Please wait for mathlib3#16266'
 analysis.special_functions.complex.arg: >
   please wait for mathlib4#3388
 analysis.special_functions.trigonometric.angle: >
