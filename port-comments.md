@@ -64,6 +64,8 @@ algebra.ring.default:
 algebra.ring.default:
   message: do not port default files
   should_port: false
+algebra.order.to_interval_mod: >
+  Please wait mathlib#17743. Once this is merged, mathlib4#3388 can be used to help re-port the file.
 category_theory.adjunction.default:
   message: do not port default files
   should_port: false
