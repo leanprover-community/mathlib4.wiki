@@ -268,6 +268,8 @@ order.hom.bounded: Blocked by type class issue. Impossible to satisfy the linter
 ring_theory.adjoin.default:
   message: do not port default files
   should_port: false
+ring_theory.derivation: >
+  Please wait for the pre-requisites of #18936 (but not that PR itself)
 ring_theory.polynomial.default:
   message: do not port default files
   should_port: false
