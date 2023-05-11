@@ -65,7 +65,7 @@ algebra.ring.default:
   message: do not port default files
   should_port: false
 algebra.order.to_interval_mod: >
-  Please wait mathlib#17743. Once this is merged, mathlib4#3388 can be used to help re-port the file.
+  mathlib4#3388 can be used to help (re-)port the file.
 category_theory.adjunction.default:
   message: do not port default files
   should_port: false
@@ -304,12 +304,6 @@ topology.tactic:
   message: Contains the `continuity` tactic, which is now in `Tactic.Continuity`
   should_port: false
 analysis.convex.cone.basic: 'Please wait for mathlib3#16266'
-analysis.special_functions.complex.arg: >
-  please wait for mathlib4#3388
-analysis.special_functions.trigonometric.angle: >
-  please wait for mathlib4#3388
-topology.instances.add_circle: >
-  please wait for mathlib4#3388
 topology.vector_bundle.basic: >
   please wait for mathlib3#18825 and mathlib3#18826
 ```
