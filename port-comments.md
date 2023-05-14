@@ -273,7 +273,7 @@ ring_theory.derivation: >
 ring_theory.polynomial.default:
   message: do not port default files
   should_port: false
-ring_theory.polynomial.hermite: 'Do not port without pinging @lukemantle who is actively developing this new file'
+ring_theory.polynomial.hermite.basic: 'Do not port without pinging @lukemantle who is actively developing this new file'
 set_theory.game.pgame: 'Contains a local tactic `pgame_wf_tac`'
 tactic.default:
   message: do not port default files
