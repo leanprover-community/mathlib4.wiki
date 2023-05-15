@@ -56,7 +56,6 @@ algebra.module.default:
 algebra.module.default:
   message: do not port default files
   should_port: false
-algebra.module.localized_module: 'please wait for mathlib3#17973'
 algebra.module.torsion: 'please wait for mathlib3#14734'
 algebra.ring.default:
   message: do not port default files
