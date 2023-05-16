@@ -305,4 +305,6 @@ topology.tactic:
 analysis.convex.cone.basic: 'Please wait for mathlib3#16266'
 topology.vector_bundle.basic: >
   please wait for mathlib3#18825 and mathlib3#18826
+field_theory.splitting field:
+  message: Please wait for mathlib3#18857!
 ```
