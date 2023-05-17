@@ -303,7 +303,7 @@ topology.tactic:
   message: Contains the `continuity` tactic, which is now in `Tactic.Continuity`
   should_port: false
 analysis.convex.cone.basic: 'Please wait for mathlib3#16266'
-analysis.calculus.fderiv: 'Please do not port without pinging @urkud'
+analysis.calculus.fderiv.basic: 'Please do not port without pinging @urkud'
 topology.vector_bundle.basic: >
   please wait for mathlib3#18825 and mathlib3#18826
 field_theory.splitting field:
