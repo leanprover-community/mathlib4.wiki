@@ -35,6 +35,7 @@ This pages describes how to forward-port changes to mathlib3 files that touch a 
    - Check that the PR you clicked on doesn't depend on any other PRs; if so, those should be reviewed first
 2. Visit the diff page for the PR:
    * If everything has gone well with the bot, each forward-ported file will have added comments that say things like
+     ![image](https://github.com/leanprover-community/mathlib4/assets/425260/d110e456-95e4-42bc-8874-a828366f0b26)
      ```
      See https://leanprover-community.github.io/mathlib-port-status/file/topology/sets/compacts?range=dc6c365e751e34d100e80fe6e314c3c3e0fd2988..8c1b484d6a214e059531e22f1be9898ed6c1fd47
      ```
