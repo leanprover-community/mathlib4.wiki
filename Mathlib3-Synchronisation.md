@@ -44,6 +44,8 @@ This pages describes how to forward-port changes to mathlib3 files that touch a 
      Notice: See https://leanprover-community.github.io/mathlib-port-status/file/topology/sets/compacts?range=dc6c365e751e34d100e80fe6e314c3c3e0fd2988..8c1b484d6a214e059531e22f1be9898ed6c1fd47
      ```
      These links _are_ clickable!
+   * The author may have posted links for you in the description.
+     These links may be incorrect! If you click them, you should verify that the commits they link to match the SHA in the files in the diff.
 3. Check that every file in the PR comes with such a link; if the link is missing, it means the author either forgot to update the SHA, or that the SHA was somehow correct (which should be explained in the PR description)
 4. Click each link in turn.
    * The page you arrive at will show the original mathlib3 change highlighted in red, and the version being synced to highlighted in green.
