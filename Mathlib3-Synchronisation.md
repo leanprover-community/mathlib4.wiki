@@ -36,8 +36,7 @@ This pages describes how to forward-port changes to mathlib3 files that touch a 
 2. Visit the diff page for the PR:
    * If everything has gone well with the bot, each forward-ported file will have added comments that say things like
      ![image](https://github.com/leanprover-community/mathlib4/assets/425260/d110e456-95e4-42bc-8874-a828366f0b26)
-     ```
-     unfortunately these are not clickable; you will have to copy out the URL manually.
+     Unfortunately, these are not clickable; you will have to copy out the URL manually.
      The one above leads [here](https://leanprover-community.github.io/mathlib-port-status/file/topology/sets/compacts?range=dc6c365e751e34d100e80fe6e314c3c3e0fd2988..8c1b484d6a214e059531e22f1be9898ed6c1fd47).
    * If the bot is having a tantrum (or there are more than 10 files being forward-ported), click "Detect changes to header SHAs", then "Add annotations", then "run the script". 
      This will show output like
