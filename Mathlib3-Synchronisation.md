@@ -49,6 +49,9 @@ This pages describes how to forward-port changes to mathlib3 files that touch a 
    * The page you arrive at will show the original mathlib3 change highlighted in red, and the version being synced to highlighted in green.
      Your job is to check that everything between the red change (exclusive) and the green change (inclusive) has been ported!
    * To do this, you look for the corresponding entry in the "mathlib3port" column in the center, and verify that the author hasn't missed any hunks.
+
+   ![image](https://github.com/leanprover-community/mathlib4/assets/425260/fcb06ab6-e01c-40c0-b4d0-e3af1f6c608b)
+
 5. After reviewing that the author has faithfully ported the _automatic_ changes, check that any ported comments and declarations have been adjusted to match mathlib4 naming conventions.
 6. Approve the PR!
    
