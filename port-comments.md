@@ -302,7 +302,7 @@ topology.category.Top.default:
 topology.tactic:
   message: Contains the `continuity` tactic, which is now in `Tactic.Continuity`
   should_port: false
-analysis.convex.cone.basic: 'Please wait for mathlib3#16266'
+analysis.convex.cone.proper: 'Please wait for mathlib3#18913 and mathlib3#19008'
 analysis.calculus.fderiv.basic: 'Please do not port without pinging @urkud'
 topology.vector_bundle.basic: >
   please wait for mathlib3#18825 and mathlib3#18826
