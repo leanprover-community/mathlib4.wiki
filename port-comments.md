@@ -305,7 +305,7 @@ topology.tactic:
 analysis.convex.cone.proper: 'Please wait for mathlib3#18913 and mathlib3#19008'
 analysis.calculus.fderiv.basic: 'Please do not port without pinging @urkud'
 topology.vector_bundle.basic: >
-  please wait for mathlib3#18825 and mathlib3#18826
+  21 May @hrmacbeth is thinking about a definition that may need to be changed, please wait 1 week
 field_theory.splitting field:
   message: Please wait for mathlib3#18857!
 analysis.normed_space.triv_sq_zero_ext: >
