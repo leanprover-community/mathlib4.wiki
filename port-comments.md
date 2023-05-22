@@ -314,4 +314,6 @@ analysis.calculus.deriv: >
   Please wait for mathlib3#19038
 analysis.inner_product_space.basic: >
   Please wait for mathlib3#19058
+analysis.special_functions.exponential: >
+  Please wait for mathlib3#19062
 ```
