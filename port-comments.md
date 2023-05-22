@@ -310,5 +310,7 @@ field_theory.splitting field:
   message: Please wait for mathlib3#18857!
 analysis.normed_space.triv_sq_zero_ext: >
   Please wait for mathlib3#19049
+analysis.calculus.deriv: >
+  Please wait for mathlib3#19038
 
 ```
