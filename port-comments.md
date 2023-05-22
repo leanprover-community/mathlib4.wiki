@@ -308,4 +308,7 @@ topology.vector_bundle.basic: >
   please wait for mathlib3#18825 and mathlib3#18826
 field_theory.splitting field:
   message: Please wait for mathlib3#18857!
+analysis.normed_space.triv_sq_zero_ext: >
+  Please wait for mathlib3#19049
+
 ```
