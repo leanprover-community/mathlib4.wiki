@@ -312,5 +312,6 @@ analysis.normed_space.triv_sq_zero_ext: >
   Please wait for mathlib3#19049
 analysis.calculus.deriv: >
   Please wait for mathlib3#19038
-
+analysis.inner_product_space.basic: >
+  Please wait for mathlib3#19058
 ```
