@@ -316,4 +316,6 @@ measure_theory.function.l1_space: >
   Please wait for mathlib3#19073
 measure_theory.function.lp_space: >
   Please wait for mathlib3#19083
+analysis.normed_space.lp_space: >
+  Please wait for mathlib3#19085
 ```
