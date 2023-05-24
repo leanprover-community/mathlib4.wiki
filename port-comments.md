@@ -314,4 +314,6 @@ analysis.special_functions.exponential: >
   Please wait for mathlib3#19062
 measure_theory.function.l1_space: >
   Please wait for mathlib3#19073
+measure_theory.function.lp_space: >
+  Please ping @eric-wieser
 ```
