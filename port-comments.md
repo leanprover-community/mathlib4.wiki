@@ -56,7 +56,6 @@ algebra.module.default:
 algebra.module.default:
   message: do not port default files
   should_port: false
-algebra.module.torsion: 'please wait for mathlib3#14734'
 algebra.ring.default:
   message: do not port default files
   should_port: false
@@ -140,7 +139,6 @@ data.list.default:
   message: do not port default files
   should_port: false
 data.matrix.notation: 'Needs the ToLevel construction in mathlib4#3215'
-data.matrix.rank: 'Please wait for mathlib3#18818'
 data.mllist: 'probably not needed'
 data.multiset.default:
   message: do not port default files
@@ -210,8 +208,6 @@ data.union_find: 'ad hoc port exists'
 field_theory.minpoly.default:
   message: do not port default files
   should_port: false
-field_theory.tower: >
-  Please wait for mathlib3#18885
 geometry.euclidean.default:
   message: do not port default files
   should_port: false
@@ -308,12 +304,10 @@ topology.vector_bundle.basic: >
   21 May @hrmacbeth is thinking about a definition that may need to be changed, please wait 1 week
 analysis.normed_space.triv_sq_zero_ext: >
   Please wait for mathlib3#19049
-analysis.calculus.deriv: >
-  Please wait for mathlib3#19038
 analysis.special_functions.exponential: >
   Please wait for mathlib3#19062
 measure_theory.function.l1_space: >
-  Please wait for mathlib3#19073
+  Please wait for mathlib3#19073, which depends on mathlib3#19080 and mathlib3#19081
 measure_theory.function.lp_space: >
   Please wait for mathlib3#19083
 analysis.normed_space.lp_space: >
