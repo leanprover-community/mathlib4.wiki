@@ -1,6 +1,6 @@
 # Links
 * Lean 4 cheatsheet: https://github.com/madvorak/lean4-cheatsheet/blob/main/lean-tactics.pdf
-* Differences with Lean 3 from the official Lean 4 manual: https://leanprover.github.io/lean4/doc/lean3changes.html
+* [manual] The most important differences with Lean 3 are documented in the Lean 4 manual: https://leanprover.github.io/lean4/doc/lean3changes.html
 
 # Syntax changes
 * Function notation changed from `λ x, f x` to `fun x => f x` or `λ x => f x`. If you import (almost) any file from mathlib, you can also use `fun x ↦ f x` or `λ x ↦ f x`.
@@ -29,7 +29,7 @@ def Option.str3 : Option Nat → String :=
     | some a => "some " ++ toString a
     | none   => "none"
 ```
-* For infix notation like `+` you cannot use `(+)` or `(+ n)` anymore, instead use `(· + ·)` or `(· + n)`. The `·` (entered with `\.`, *not* `\cdot`) is an anonymous lambda expression. The lambda expression will be inserted at the nearest enclosing parentheses (see linked manual page).
+* For infix notation like `+` you cannot use `(+)` or `(+ n)` anymore, instead use `(· + ·)` or `(· + n)`. The `·` (entered with `\.`, *not* `\cdot`) is an anonymous lambda expression. The lambda expression will be inserted at the nearest enclosing parentheses (see [manual]).
 * `f $ x` has a new notation `f <| x` (although the old notation still works)
 * Lean is whitespace sensitive. This generally means that you end a multi-line command (like `by`, `do`, `match`, the tactic mode `·`, ...) by unindenting the first line after the command. 
 ```lean
@@ -86,8 +86,8 @@ example : (True → p) → q → p ∧ q := by
 There are some rare counter-exceptions to preserve local naming symmetry: e.g., we use `Ne` rather than `NE` to follow the example of `Eq`; `outParam` has a `Sort` output but is not `UpperCamelCase`; etc. Any such counter-exceptions should be discussed on Zulip.
 
 # New features
-* Named implicit arguments, like `f (x := 3)` (see manual)
-* `f ..` for multiple unnamed arguments (see manual)
+* Named implicit arguments, like `f (x := 3)` (see [manual])
+* `f ..` for multiple unnamed arguments (see [manual])
 * `#align` is a command to connect Lean 3 names to Lean 4 names, used by mathport. They will be deleted from mathlib at some point after the port is finished.
 
 # How do I do X?
