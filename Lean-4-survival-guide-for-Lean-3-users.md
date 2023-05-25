@@ -31,7 +31,9 @@ example : (True → p) → q → p ∧ q := by
 * Certain new Lean 4 tactics (like `refine`) treat `_` and `?_` differently. `_` should be used for implicit arguments that can be figured out by the elaborator. `?_` should be used for underscores that produce a new subgoal. You can name these subgoals using `?myName` instead of `?_`.
 
 ## Specific tactic changes
-* The analogue of `refine` is `refine'`.
+* Lean 3's `refine` is Lean 4's `refine'`.
+* Lean 3's `cases` is Lean 4's `cases'`
+* Lean 3's `induction` is Lean 4's `induction'`
 * The square brackets in `rw [h]` are mandatory
 * `split` has been removed. Use `constructor`.
 
