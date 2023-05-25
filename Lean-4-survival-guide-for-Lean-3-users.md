@@ -5,6 +5,14 @@
 # Syntax changes
 * Function notation changed from `λ x, f x` to `fun x => f x` or `λ x => f x`. If you import (almost) any file from mathlib, you can also use `fun x ↦ f x` or `λ x ↦ f x`.
 * `Π x : A, P x` is not legal anymore. Use `∀ x : A, P x` or `(x : A) → P x`
+* For structures, `{ field1 := value1, field2 := value2, ..parent1, ..parent2 }` is now entered as 
+```lean
+{ parent1
+  parent2 with 
+  field1 := value1
+  field2 := value2 }
+```
+If you have no additional fields, this becomes `{ parent1, parent2 with }`.
 * For infix notation like `+` you cannot use `(+)` or `(+ n)` anymore, instead use `(· + ·)` or `(· + n)`. The `·` (entered with `\.`, *not* `\cdot`) is an anonymous lambda expression. The lambda expression will be inserted at the nearest enclosing parentheses (see linked manual page).
 * `f $ x` has a new notation `f <| x` (although the old notation still works)
 
