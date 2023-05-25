@@ -1,5 +1,5 @@
 # Links
-* [manual] The most important differences with Lean 3 are documented in the Lean 4 manual: https://leanprover.github.io/lean4/doc/lean3changes.html
+* The most important differences with Lean 3 are documented in the Lean 4 [[manual]](https://leanprover.github.io/lean4/doc/lean3changes.html)
 
 # Syntax changes
 * Function notation changed from `λ x, f x` to `fun x => f x` or `λ x => f x`. If you import (almost) any file from mathlib, you can also use `fun x ↦ f x` or `λ x ↦ f x`.
