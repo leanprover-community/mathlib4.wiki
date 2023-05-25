@@ -5,7 +5,7 @@
 # Syntax changes
 * Function notation changed from `λ x, f x` to `fun x => f x` or `λ x => f x`. If you import (almost) any file from mathlib, you can also use `fun x ↦ f x` or `λ x ↦ f x`.
 * `Π x : A, P x` is not legal anymore. Use `∀ x : A, P x` or `(x : A) → P x`
-* For infix notation like `+` you cannot use `(+)` or `(+ n)` anymore, instead use `(· + ·)` or `(· + n)`. The `·` (entered with `\.`) is an anonymous lambda expression. The lambda expression will be inserted at the nearest enclosing parentheses (see linked manual page).
+* For infix notation like `+` you cannot use `(+)` or `(+ n)` anymore, instead use `(· + ·)` or `(· + n)`. The `·` (entered with `\.`, *not* `\cdot`) is an anonymous lambda expression. The lambda expression will be inserted at the nearest enclosing parentheses (see linked manual page).
 * `f $ x` has a new notation `f <| x` (although the old notation still works)
 
 # Tactic changes
@@ -18,7 +18,7 @@ example : True := by
   trivial
 ```
 * Don't place comma's after tactics, you can go to the next tactic if you write it on a new line (in the same column)
-* If you have multiple goals, you can focus on the first goal using `\.`
+* If you have multiple goals, you can work on the first goal using `· <tactics>` instead of `{<tactics>}`. Note that `·` is `\.`, *not* `\cdot`.
 ```lean
 example : (True → p) → q → p ∧ q := by
   intros hp hq
@@ -34,7 +34,6 @@ example : (True → p) → q → p ∧ q := by
 * The analogue of `refine` is `refine'`.
 * The square brackets in `rw [h]` are mandatory
 * `split` has been removed. Use `constructor`.
-* To work on the first goal use `· exact foo` instead of `{exact foo}`. Note that `·` is `\.`, *not* `\cdot`.
 
 # Naming Conventions
 (This list is taken from [the porting wiki](https://github.com/leanprover-community/mathlib4/wiki/Porting-wiki#naming-convention). The instructions there might be more up to date in certain edge cases. There are also some examples on that page)
