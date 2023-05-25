@@ -102,5 +102,5 @@ There are some rare counter-exceptions to preserve local naming symmetry: e.g., 
 * You can generally hover over more declarations/commands/... to get a pop-up with information. You can also jump to more definitions and notation (using F12). Note that when right-clicking on a declaration you can both "go to definition" and "go to declaration".
 
 # How do I do X?
-* **Metaprogramming** works completely differently in Lean 4, see the [Lean 4 Metaprogramming book](https://github.com/arthurpaulino/lean4-metaprogramming-book) and [Functional Programming in Lean](https://leanprover.github.io/functional_programming_in_lean/).
+* **Metaprogramming** works completely differently in Lean 4, see the [Lean 4 Metaprogramming book](https://github.com/arthurpaulino/lean4-metaprogramming-book), [Functional Programming in Lean](https://leanprover.github.io/functional_programming_in_lean/) and [meta4dummies](https://github.com/leanprover-community/mathlib4/wiki/Metaprogramming-for-dummies).
 * How to declare notation? [todo]
