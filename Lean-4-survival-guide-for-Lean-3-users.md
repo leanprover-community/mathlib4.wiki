@@ -7,19 +7,6 @@
 * `Π x : A, P x` is not legal anymore. Use `∀ x : A, P x` or `(x : A) → P x`
 * For infix notation like `+` you cannot use `(+)` or `(+ n)` anymore, instead use `(· + ·)` or `(· + n)`. The `·` (entered with `\.`) is an anonymous lambda expression. The lambda expression will be inserted at the nearest enclosing parentheses (see linked manual page).
 
-# Naming Conventions
-(This list is taken from [the porting wiki](https://github.com/leanprover-community/mathlib4/wiki/Porting-wiki#naming-convention). The instructions there might be more up to date in certain edge cases.
-
-1. Terms of `Prop`s (e.g. proofs, theorem names) are in `snake_case`.
-2. `Prop`s and `Type`s (or `Sort`) (inductive types, structures, classes) are in `UpperCamelCase`.
-3. Functions are named the same way as their return values (e.g. a function of type `A → B → C` is named as though it is a term of type `C`).
-4. All other terms of `Type`s (basically anything else) are in `lowerCamelCase`.
-5. When something named with `UpperCamelCase` is part of something named with `snake_case`, it is referenced in `lowerCamelCase`.
-6. Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
-7. Rules 1-6 apply to fields of a structure or constructors of an inductive type in the same way.
-
-There are some rare counter-exceptions to preserve local naming symmetry: e.g., we use `Ne` rather than `NE` to follow the example of `Eq`; `outParam` has a `Sort` output but is not `UpperCamelCase`; etc. Any such counter-exceptions should be discussed on Zulip.
-
 # Tactic changes
 
 ## Tactic block changes
@@ -47,9 +34,23 @@ example : (True → p) → q → p ∧ q := by
 * `split` has been removed. Use `constructor`.
 * To work on the first goal use `· exact foo` instead of `{exact foo}`. Note that `·` is `\.`, *not* `\cdot`.
 
+# Naming Conventions
+(This list is taken from [the porting wiki](https://github.com/leanprover-community/mathlib4/wiki/Porting-wiki#naming-convention). The instructions there might be more up to date in certain edge cases. There are also some examples on that page)
+
+1. Terms of `Prop`s (e.g. proofs, theorem names) are in `snake_case`.
+2. `Prop`s and `Type`s (or `Sort`) (inductive types, structures, classes) are in `UpperCamelCase`.
+3. Functions are named the same way as their return values (e.g. a function of type `A → B → C` is named as though it is a term of type `C`).
+4. All other terms of `Type`s (basically anything else) are in `lowerCamelCase`.
+5. When something named with `UpperCamelCase` is part of something named with `snake_case`, it is referenced in `lowerCamelCase`.
+6. Acronyms like `LE` are written upper-/lowercase as a group, depending on what the first character would be.
+7. Rules 1-6 apply to fields of a structure or constructors of an inductive type in the same way.
+
+There are some rare counter-exceptions to preserve local naming symmetry: e.g., we use `Ne` rather than `NE` to follow the example of `Eq`; `outParam` has a `Sort` output but is not `UpperCamelCase`; etc. Any such counter-exceptions should be discussed on Zulip.
+
 # New features
 * Named implicit arguments, like `f (x := 3)` (see manual)
 * `f ..` for multiple unnamed arguments (see manual)
+* `#align` is a command to connect Lean 3 names to Lean 4 names, used by mathport. They will be deleted from mathlib at some point after the port is finished.
 
 # How do I do X?
 * **Metaprogramming** works completely differently in Lean 4, see the [Lean 4 Metaprogramming book](https://github.com/arthurpaulino/lean4-metaprogramming-book) and [Functional Programming in Lean](https://leanprover.github.io/functional_programming_in_lean/).
