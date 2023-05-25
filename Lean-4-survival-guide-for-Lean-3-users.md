@@ -1,5 +1,4 @@
 # Links
-* Lean 4 cheatsheet: https://github.com/madvorak/lean4-cheatsheet/blob/main/lean-tactics.pdf
 * [manual] The most important differences with Lean 3 are documented in the Lean 4 manual: https://leanprover.github.io/lean4/doc/lean3changes.html
 
 # Syntax changes
@@ -66,6 +65,7 @@ example : (True → p) → q → p ∧ q := by
 * Certain new Lean 4 tactics (like `refine`) treat `_` and `?_` differently. `_` should be used for implicit arguments that can be figured out by the elaborator. `?_` should be used for underscores that produce a new subgoal. You can name these subgoals using `?myName` instead of `?_`.
 
 ## Specific tactic changes
+* Take a look at the Lean 4 tactic cheat sheet: https://github.com/madvorak/lean4-cheatsheet/blob/main/lean-tactics.pdf
 * Lean 3's `refine` is Lean 4's `refine'`.
 * Lean 3's `cases` is Lean 4's `cases'`
 * Lean 3's `induction` is Lean 4's `induction'`
