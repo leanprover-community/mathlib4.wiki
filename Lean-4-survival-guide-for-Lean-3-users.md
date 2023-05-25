@@ -13,7 +13,7 @@
   field2 := value2 }
 ```
 If you have no additional fields, this becomes `{ parent1, parent2 with }`.
-* Pattern matching notation is different, you can use the following examples. Note the use of `=>` (which *cannot* be `↦`) and that there is no `end` ending a `match`.
+* Pattern matching notation is different, you can use the following examples. Note the use of `=>` instead of `:=` (you *cannot* use `↦` here) and that there is no `end` ending a `match`.
 ```lean
 def Option.str1 : Option Nat → String
   | some a => "some " ++ toString a
