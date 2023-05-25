@@ -72,6 +72,10 @@ example : (True → p) → q → p ∧ q := by
 * The square brackets in `rw [h]` are mandatory
 * `split` has been removed. Use `constructor`.
 
+## Misc changes
+* `@[simp, priority 100]` is replaced by `@[simp 100]`. Note: you can also do `@[simp low]` or `@[simp high]`.
+* `open_locale foo` is (roughly) replaced by `open scoped Foo`
+
 # Naming Conventions
 (This list is taken from [the porting wiki](https://github.com/leanprover-community/mathlib4/wiki/Porting-wiki#naming-convention). The instructions there might be more up to date in certain edge cases. There are also some examples on that page)
 
@@ -93,3 +97,4 @@ There are some rare counter-exceptions to preserve local naming symmetry: e.g., 
 
 # How do I do X?
 * **Metaprogramming** works completely differently in Lean 4, see the [Lean 4 Metaprogramming book](https://github.com/arthurpaulino/lean4-metaprogramming-book) and [Functional Programming in Lean](https://leanprover.github.io/functional_programming_in_lean/).
+* How to declare notation? [todo]
