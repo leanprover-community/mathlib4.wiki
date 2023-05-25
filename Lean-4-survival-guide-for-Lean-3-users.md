@@ -4,6 +4,7 @@
 
 # Syntax changes
 * Function notation changed from `λ x, f x` to `fun x => f x` or `λ x => f x`. If you import (almost) any file from mathlib, you can also use `fun x ↦ f x` or `λ x ↦ f x`.
+* `Π x : A, P x` is not legal anymore. Use `∀ x : A, P x` or `(x : A) → P x`
 * For infix notation like `+` you cannot use `(+)` or `(+ n)` anymore, instead use `(· + ·)` or `(· + n)`. The `·` (entered with `\.`) is an anonymous lambda expression. The lambda expression will be inserted at the nearest enclosing parentheses (see linked manual page).
 
 # Naming Conventions
@@ -36,7 +37,8 @@ example : (True → p) → q → p ∧ q := by
 * To work on the first goal use `· exact foo` instead of `{exact foo}`. Note that `·` is `\.`, *not* `\cdot`.
 
 # New features
-* Named implicit arguments, like `f (x := 3)`
+* Named implicit arguments, like `f (x := 3)` (see manual)
+* `f ..` for multiple unnamed arguments (see manual)
 
 # How do I do X?
 
