@@ -5,7 +5,13 @@
 # Syntax changes
 
 # Tactic changes
+
+## Tactic block changes
+
+## Specific tactic changes
 * The analogue of `refine` is `refine'`.
+* The square brackets in `rw [h]` are mandatory
+* `split` has been removed. Use `constructor`.
 
 # How do I do X?
 
