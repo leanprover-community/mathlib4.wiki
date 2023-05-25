@@ -4,6 +4,7 @@
 
 # Syntax changes
 * Function notation changed from `λ x, f x` to `fun x => f x` or `λ x => f x`. If you import (almost) any file from mathlib, you can also use `fun x ↦ f x` or `λ x ↦ f x`.
+* For infix notation like `+` you cannot use `(+)` or `(+ n)` anymore, instead use `(· + ·)` or `(· + n)`. The `·` (entered with `\.`) is an anonymous lambda expression. The lambda expression will be inserted at the nearest enclosing parentheses (see linked manual page).
 
 # Naming Conventions
 
