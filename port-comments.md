@@ -8,9 +8,8 @@
 algebra.big_operators.default:
   message: do not port default files
   should_port: false
-algebra.big_operators.default:
-  message: do not port default files
-  should_port: false
+algebra.big_operators.norm_num: >
+  @Vierkantor: work in progress on `norm_num-bigop` branch
 algebra.category.Group.default:
   message: do not port default files
   should_port: false
