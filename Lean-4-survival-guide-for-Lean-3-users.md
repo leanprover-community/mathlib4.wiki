@@ -41,4 +41,4 @@ example : (True → p) → q → p ∧ q := by
 * `f ..` for multiple unnamed arguments (see manual)
 
 # How do I do X?
-
+* **Metaprogramming** works completely differently in Lean 4, see the [Lean 4 Metaprogramming book](https://github.com/arthurpaulino/lean4-metaprogramming-book) and [Functional Programming in Lean](https://leanprover.github.io/functional_programming_in_lean/).
