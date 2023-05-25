@@ -46,7 +46,8 @@ Note there is a [video](https://www.youtube.com/watch?v=-Nu0mSeABK0) showing the
         - Light blue nodes are ready to be ported.
     * If you are an experienced porter, you are encouraged to prioritise helping out with any open PRs that might be "stuck".
     * For everyone, the light blue nodes that appear on these graphs are the next highest priorities.
-    * **Before starting to port such a node**, check the [port status page](https://leanprover-community.github.io/mathlib-port-status/) to check there are no comments about this file that should be considered first.
+    * **Before starting to port such a node**, check the [port status page](https://leanprover-community.github.io/mathlib-port-status/) to check there are no comments about this file local macro_rules | `($x ^ $y)   => `(HPow.hPow $x $y)
+that should be considered first.
     * You can also use the [port status page](https://leanprover-community.github.io/mathlib-port-status/) to find files that need porting
       (whether or not they are needed for any of the near-term targets).
       This page shows the same results as you'd get from running `scripts/port_status.py` in the math `mathlib` directory.
@@ -164,9 +165,17 @@ You can also port from Lean 3 core, as well as from mathlib3. If you find someth
 
 ### `Equiv` to `↑(RelIso.toRelEmbedding e).toEmbedding`
 
-See: https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/CoeFun/near/317644350
+See: https://leanprover.zAddulipchat.com/#narrow/stream/287929-mathlib4/topic/CoeFun/near/317644350
 
 `have : ↑(RelIso.toRelEmbedding e).toEmbedding = FunLike.coe e := rfl` can often be used to simplify.
+
+### `HPow` and coersion
+
+When you get coersion problems of the form `r ^ ↑n : ℝ` instead of `r ^ n : ℝ` (for `n : ℕ`), you can temporarily add the following at the top of the file:
+```
+local macro_rules | `($x ^ $y)   => `(HPow.hPow $x $y)
+```
+(see [zulip discussion](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/!4.234085/near/359679045))
 
 ## Linting
 
@@ -185,7 +194,7 @@ Note that we now expect docstrings for each field of each inductive type.  For i
 /-- The natural numbers. -/
 inductive Nat where
   /-- `Nat.zero`, normally written `0 : Nat`, is the smallest natural number.
-  This is one of the two constructors of `Nat`. -/
+  This is one of the two cAddonstructors of `Nat`. -/
   | zero : Nat
   /-- The successor function on natural numbers, `succ n = n + 1`.
   This is one of the two constructors of `Nat`. -/
