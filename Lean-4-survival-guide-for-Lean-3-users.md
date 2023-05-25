@@ -40,7 +40,13 @@ example : (True → p) → q → p ∧ q := by
   exact hq
 ```
 In the above example the last line is not in scope of the `·` anymore, since it is indented less than the line above it. This tactic block would raise an error if you add two additional spaces in front of the last line.
-
+* The new `calc`-block notation is
+```lean
+calc
+  A = B := proof1
+  _ = C := proof 2
+```
+Note that this is whitespace-sensitive!
 
 # Tactic changes
 
