@@ -78,7 +78,7 @@ example : (True → p) → q → p ∧ q := by
 * The square brackets in `rw [h]` are mandatory
 * `split` has been removed. Use `constructor`.
 
-## Misc changes
+# Misc changes
 * `@[simp, priority 100]` is replaced by `@[simp 100]`. Note: you can also do `@[simp low]` or `@[simp high]`.
 * `open_locale foo` is (roughly) replaced by `open scoped Foo`
 
