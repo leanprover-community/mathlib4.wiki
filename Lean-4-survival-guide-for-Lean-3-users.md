@@ -89,6 +89,7 @@ There are some rare counter-exceptions to preserve local naming symmetry: e.g., 
 * Named implicit arguments, like `f (x := 3)` (see [manual])
 * `f ..` for multiple unnamed arguments (see [manual])
 * `#align` is a command to connect Lean 3 names to Lean 4 names, used by mathport. They will be deleted from mathlib at some point after the port is finished.
+* You can generally hover over more declarations/commands/... to get a pop-up with information. You can also jump to more definitions and notation (using F12). Note that when right-clicking on a declaration you can both "go to definition" and "go to declaration".
 
 # How do I do X?
 * **Metaprogramming** works completely differently in Lean 4, see the [Lean 4 Metaprogramming book](https://github.com/arthurpaulino/lean4-metaprogramming-book) and [Functional Programming in Lean](https://leanprover.github.io/functional_programming_in_lean/).
