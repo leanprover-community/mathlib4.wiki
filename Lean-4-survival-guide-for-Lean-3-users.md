@@ -44,7 +44,7 @@ In the above example the last line is not in scope of the `·` anymore, since it
 ```lean
 calc
   A = B := proof1
-  _ = C := proof 2
+  _ = C := proof2
 ```
 Note that this is whitespace-sensitive!
 
