@@ -35,5 +35,8 @@ example : (True → p) → q → p ∧ q := by
 * `split` has been removed. Use `constructor`.
 * To work on the first goal use `· exact foo` instead of `{exact foo}`. Note that `·` is `\.`, *not* `\cdot`.
 
+# New features
+* Named implicit arguments, like `f (x := 3)`
+
 # How do I do X?
 
