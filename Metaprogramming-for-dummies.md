@@ -1,6 +1,9 @@
 Metaprogramming reference guide
 ===============================
 
+This is an overview to the most common functions that are useful for writing tactics in Lean 4.
+We assume some knowledge of functional programming and a basic understanding of how metaprogramming works in Lean 4.
+The standard references are [Lean 4 Metaprogramming book](https://github.com/arthurpaulino/lean4-metaprogramming-book) and [Functional Programming in Lean](https://leanprover.github.io/functional_programming_in_lean/), respectively.
 
 # Monads
 
