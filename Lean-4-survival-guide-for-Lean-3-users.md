@@ -16,6 +16,7 @@
 * The analogue of `refine` is `refine'`.
 * The square brackets in `rw [h]` are mandatory
 * `split` has been removed. Use `constructor`.
+* To work on the first goal use `· exact foo` instead of `{exact foo}`. Note that `·` is `\.`, *not* `\cdot`.
 
 # How do I do X?
 
