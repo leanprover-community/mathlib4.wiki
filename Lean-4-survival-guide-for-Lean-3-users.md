@@ -31,6 +31,17 @@ def Option.str3 : Option Nat → String :=
 ```
 * For infix notation like `+` you cannot use `(+)` or `(+ n)` anymore, instead use `(· + ·)` or `(· + n)`. The `·` (entered with `\.`, *not* `\cdot`) is an anonymous lambda expression. The lambda expression will be inserted at the nearest enclosing parentheses (see linked manual page).
 * `f $ x` has a new notation `f <| x` (although the old notation still works)
+* Lean is whitespace sensitive. This generally means that you end a multi-line command (like `by`, `do`, `match`, the tactic mode `·`, ...) by unindenting the first line after the command. 
+```lean
+example : (True → p) → q → p ∧ q := by
+  intros hp hq
+  constructor
+  · apply hp
+    trivial
+  exact hq
+```
+In the above example the last line is not in scope of the `·` anymore, since it is indented less than the line above it. This tactic block would raise an error if you add two additional spaces in front of the last line.
+
 
 # Tactic changes
 
