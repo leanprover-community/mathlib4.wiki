@@ -29,7 +29,7 @@ def Option.str3 : Option Nat → String :=
     | some a => "some " ++ toString a
     | none   => "none"
 ```
-* For infix notation like `+` you cannot use `(+)` or `(+ n)` anymore, instead use `(· + ·)` or `(· + n)`. The `·` (entered with `\.`, *not* `\cdot`) is an anonymous lambda expression. The lambda expression will be inserted at the nearest enclosing parentheses (see [manual]).
+* For infix notation like `+` you cannot use `(+)` or `(+ n)` anymore, instead use `(· + ·)` or `(· + n)`. The `·` (entered with `\.`, *not* `\cdot`) is an implicit lambda expression. The lambda expression will be inserted at the nearest enclosing parentheses (see [manual]).
 * `f $ x` has a new notation `f <| x` (although the old notation still works)
 * Lean is whitespace sensitive. This generally means that you end a multi-line command (like `by`, `do`, `match`, the tactic mode `·`, ...) by unindenting the first line after the command. 
 ```lean
@@ -90,7 +90,7 @@ example : (True → p) → q → p ∧ q := by
 There are some rare counter-exceptions to preserve local naming symmetry: e.g., we use `Ne` rather than `NE` to follow the example of `Eq`; `outParam` has a `Sort` output but is not `UpperCamelCase`; etc. Any such counter-exceptions should be discussed on Zulip.
 
 # New features
-* Named implicit arguments, like `f (x := 3)` (see [manual])
+* Named implicit arguments, like `f (x := 3) a`. This can be used instead of something like `@f _ _ _ 3 _ _ _ a` (see [manual])
 * `f ..` for multiple unnamed arguments (see [manual])
 * `#align` is a command to connect Lean 3 names to Lean 4 names, used by mathport. They will be deleted from mathlib at some point after the port is finished.
 * You can generally hover over more declarations/commands/... to get a pop-up with information. You can also jump to more definitions and notation (using F12). Note that when right-clicking on a declaration you can both "go to definition" and "go to declaration".
