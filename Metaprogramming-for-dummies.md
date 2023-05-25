@@ -76,10 +76,11 @@ forallTelescope
 
 ## Applications
 
-isApp
-getAppFn
-getAppNumArgs
-getAppArgs
+ * isApp
+ * getAppFn
+ * getAppNumArgs
+ * getAppArgs
+ * `Expr.getAppFnArgs`: This is useful if you have an expression and you want to pattern-match
 
 
 ## The rest
