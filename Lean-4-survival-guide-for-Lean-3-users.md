@@ -13,6 +13,22 @@
   field2 := value2 }
 ```
 If you have no additional fields, this becomes `{ parent1, parent2 with }`.
+* Pattern matching notation is different, you can use the following examples. Note the use of `=>` (which *cannot* be `↦`) and that there is no `end` ending a `match`.
+```lean
+def Option.str1 : Option Nat → String
+  | some a => "some " ++ toString a
+  | none   => "none"
+
+def Option.str2 (x : Option Nat) : String :=
+  match x with
+  | some a => "some " ++ toString a
+  | none   => "none"
+
+def Option.str3 : Option Nat → String :=
+  fun
+    | some a => "some " ++ toString a
+    | none   => "none"
+```
 * For infix notation like `+` you cannot use `(+)` or `(+ n)` anymore, instead use `(· + ·)` or `(· + n)`. The `·` (entered with `\.`, *not* `\cdot`) is an anonymous lambda expression. The lambda expression will be inserted at the nearest enclosing parentheses (see linked manual page).
 * `f $ x` has a new notation `f <| x` (although the old notation still works)
 
