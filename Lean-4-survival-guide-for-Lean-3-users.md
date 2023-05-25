@@ -4,9 +4,13 @@
 
 # Syntax changes
 
+# Naming Conventions
+
 # Tactic changes
 
 ## Tactic block changes
+
+* Enter tactic mode by using `by` and then a newline, 
 
 ## Specific tactic changes
 * The analogue of `refine` is `refine'`.
