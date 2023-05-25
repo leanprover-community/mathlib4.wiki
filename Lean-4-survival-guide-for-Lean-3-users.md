@@ -25,6 +25,7 @@ example : (True → p) → q → p ∧ q := by
     trivial
   · exact hq
 ```
+* If you want multiple tactics on the same line, you can use `tac1; tac2` (which corresponds to `tac1, tac2` in Lean 3) or `tac1 <;> tac2` (which corresponds to `tac1; tac2` in Lean 3)
 
 ## Specific tactic changes
 * The analogue of `refine` is `refine'`.
