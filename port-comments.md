@@ -310,4 +310,6 @@ measure_theory.function.lp_space: >
   Please wait for mathlib3#19083, and then for @eric-wieser to split the file
 analysis.normed_space.lp_space: >
   Please wait for mathlib3#19085
+analysis.schwartz_space: >
+  Please wait for mathlib3#18649 and mathlib3#18755
 ```
