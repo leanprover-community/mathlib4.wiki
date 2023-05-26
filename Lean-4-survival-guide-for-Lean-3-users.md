@@ -103,6 +103,7 @@ example : a + 3 = 3 + a := by rw [Nat.add_comm]
 ```
 This can be a problem if you make a mistake in a name, now it is interpreted as a fresh variable. Remark: A variable like this will be colored differently than a declaration, but you might need a high-contrast color scheme to see the difference. You can disable this behavior using `set_option autoImplicit false`.
 
+* In Lean 3 named instances were not automatically included in every lemma, but in Lean 4 they are.
 
 # New features
 * Named implicit arguments, like `f (x := 3) a`. This can be used instead of something like `@f _ _ _ 3 _ _ _ a` (see [manual])
