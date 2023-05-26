@@ -49,7 +49,7 @@ open Lean.Expr
 
 ## Metavariables
 
-Check whether something is a metavariable: isMVar
+Check whether something is a metavariable: 
 Create metavariable:
 Assign metavariable:
 Check whether it is assigned
@@ -58,9 +58,10 @@ Note about delayed assignments (and reference to meta-book)
 
 ## Free variables
 
-isFVar
-fvarId!
-FVarId.getUserName
+* [Lean.Expr.isFVar](https://leanprover-community.github.io/mathlib4_docs/Lean/Expr.html#Lean.Expr.isFVar)
+* [Lean.Expr.fvarId!](https://leanprover-community.github.io/mathlib4_docs/Lean/Expr.html#Lean.Expr.fvarId!)
+* [Lean.FVarId.getType](https://leanprover-community.github.io/mathlib4_docs/Lean/Meta/Basic.html#Lean.FVarId.getType)
+* [Lean.FVarId.getUserName](https://leanprover-community.github.io/mathlib4_docs/Lean/Meta/Basic.html#Lean.FVarId.getUserName)
 
 ## Bounded variables
 
