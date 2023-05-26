@@ -117,4 +117,4 @@ This can be a problem if you make a mistake in a name, now it is interpreted as 
 
 # Cache
 * What used to be called `leanproject get-cache` is now `lake exe cache get`. This downloads as many ready-made "olean" files as possible from the so-called "cache" on Github. This makes building on your own computer go much faster.
-* If you think something might have gone wrong while downloading the cache (for example if things are suddenly very slow), try running `lake exe cache get!`. The exclamation mark makes Lean refresh the entire cache.
+* If you think something might have gone wrong while downloading the cache (for example if things are suddenly very slow), try running `lake exe cache get!`. The exclamation mark forces Lean to (re)download the entire cache.
