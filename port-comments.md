@@ -307,7 +307,7 @@ analysis.special_functions.exponential: >
 measure_theory.function.l1_space: >
   Please wait for mathlib3#19073, which depends on mathlib3#19080 and mathlib3#19081
 measure_theory.function.lp_space: >
-  Please wait for mathlib3#19083, and then for @eric-wieser to split the file
+  Please wait for mathlib3#19083, and [this Zulip thread](https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/Splitting.20file.23measure_theory.2Ffunction.2Flp_space/near/361359360)
 analysis.normed_space.lp_space: >
   Please wait for mathlib3#19085
 analysis.schwartz_space: >
