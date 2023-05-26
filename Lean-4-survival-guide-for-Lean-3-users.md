@@ -103,7 +103,10 @@ example : a + 3 = 3 + a := by rw [Nat.add_comm]
 ```
 This can be a problem if you make a mistake in a name, now it is interpreted as a fresh variable. Remark: A variable like this will be colored differently than a declaration, but you might need a high-contrast color scheme to see the difference. You can disable this behavior using `set_option autoImplicit false`.
 
-* In Lean 3 named instances were not automatically included in every lemma, but in Lean 4 they are.
+* In Lean 4 *all* variables are included in the context for a declaration (including named instances - which were not automatically included in Lean 3). 
+This means that the commands `include` and `omit` are also removed. After elaborating the declaration, Lean checks which variables are actually used, and only turns the variables that are actually used into arguments. This can cause a few issues:
+  - the goal state might be cluttered by variables that are not actually arguments of the current declaration
+  - the `induction` tactic generalizes all variables in the local context. This means that all the variables will therefore occur in the proof term, even though they are not actually used in the declaration. You can work around this by using `clear` on all variables that you don't want before the `induction` tactic.
 
 # New features
 * Named implicit arguments, like `f (x := 3) a`. This can be used instead of something like `@f _ _ _ 3 _ _ _ a` (see [manual])
