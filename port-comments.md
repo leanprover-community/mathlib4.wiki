@@ -307,7 +307,7 @@ analysis.special_functions.exponential: >
 measure_theory.function.l1_space: >
   Please wait for mathlib3#19073, which depends on mathlib3#19080 and mathlib3#19081
 measure_theory.function.lp_space: >
-  Please wait for mathlib3#19083
+  Please wait for mathlib3#19083, and then for @eric-wieser to split the file
 analysis.normed_space.lp_space: >
   Please wait for mathlib3#19085
 ```
