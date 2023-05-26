@@ -95,6 +95,14 @@ example : (True → p) → q → p ∧ q := by
 
 There are some rare counter-exceptions to preserve local naming symmetry: e.g., we use `Ne` rather than `NE` to follow the example of `Eq`; `outParam` has a `Sort` output but is not `UpperCamelCase`; etc. Any such counter-exceptions should be discussed on Zulip.
 
+# Pitfalls
+* If you write a name in the type of a declaration that does not mean anything (is not a declaration name or a variable), then it is assumed to be a fresh variable of unknown type, and added as argument to the declaration. In the next example `a` is interpreted as a variable of type `Nat`.
+```lean
+example : a + 3 = 3 + a := by rw [Nat.add_comm]
+```
+This can be a problem if you make a mistake in a name, now it is interpreted as a fresh variable. Remark: A variable like this will be colored differently than a declaration, but you might need a high-contrast color scheme to see the difference. You can disable this behavior using `set_option autoImplicit false`.
+
+
 # New features
 * Named implicit arguments, like `f (x := 3) a`. This can be used instead of something like `@f _ _ _ 3 _ _ _ a` (see [manual])
 * `f ..` for multiple unnamed arguments (see [manual])
