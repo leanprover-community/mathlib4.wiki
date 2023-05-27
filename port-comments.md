@@ -301,8 +301,6 @@ analysis.normed_space.triv_sq_zero_ext: >
   Please wait for mathlib3#19049
 measure_theory.function.l1_space: >
   Please wait for mathlib3#19073
-measure_theory.function.lp_space: >
-  Please wait for [this Zulip thread](https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/Splitting.20file.23measure_theory.2Ffunction.2Flp_space/near/361359360)
 analysis.schwartz_space: >
   Please wait for mathlib3#18649 and mathlib3#18755
 ```
