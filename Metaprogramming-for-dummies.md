@@ -9,9 +9,13 @@ The standard references are [Lean 4 Metaprogramming book](https://github.com/art
 
 ## Important metaprogramming monads
 
+There are a lot of monads that are used in metaprogramming, but for tactics we can get away with using only two monads:
+
 * **MetaM** is the monad you want to use if you modify metavariables.
 
 * **TacticM** is the topmost monad for tactic-writing. You can get and set goals, etc
+
+We also mention `TermElabM` which is the monad for term elaboration and it sits in between `MetaM` and `TacticM`. Using the `Quote4` (also called `Qq`) library (see information on that below) one can do all elaboration of user-supplied expressions in `TacticM` and 'internal' elaboration in `MetaM` using `Qq`.
 
 ## Going up
 
