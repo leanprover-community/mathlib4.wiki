@@ -41,7 +41,8 @@ We also mention `TermElabM` which is the monad for term elaboration and it sits 
 
 # Objects
 
-## Expressions
+Apart from the usual basic types of functional programming, Lean 4 has a lot of specialized types for metaprogramming.
+We will focus on the ones that are important for tactic-writing.
 
 ## Syntax
 
@@ -60,42 +61,39 @@ withLocalDeclD
 ## Names
 
 
-# Expressions
+## Expressions
 
-open Lean.Expr
+An expression is a general elaborated term in Lean.
+The most important types of expressions are the following:
 
-## Metavariables
+### Metavariables
 
-Check whether something is a metavariable: 
-Create metavariable:
-Assign metavariable:
-Check whether it is assigned
+* `Expr.isMVar`
+* `Expr.mvarId!`
 
-Note about delayed assignments (and reference to meta-book)
-
-## Free variables
+### Free variables
 
 * [Lean.Expr.isFVar](https://leanprover-community.github.io/mathlib4_docs/Lean/Expr.html#Lean.Expr.isFVar)
 * [Lean.Expr.fvarId!](https://leanprover-community.github.io/mathlib4_docs/Lean/Expr.html#Lean.Expr.fvarId!)
 * [Lean.FVarId.getType](https://leanprover-community.github.io/mathlib4_docs/Lean/Meta/Basic.html#Lean.FVarId.getType)
 * [Lean.FVarId.getUserName](https://leanprover-community.github.io/mathlib4_docs/Lean/Meta/Basic.html#Lean.FVarId.getUserName)
 
-## Bounded variables
+### Bound variables
 
-isBVar
+* `isBVar`
 
-## Lambdas
+### Lambdas
 
-isLambda
-lambdaTelescope
+* `isLambda`
+* `lambdaTelescope`
 
-## Foralls
+### Foralls
 
-isForall
-forallTelescope
+* `isForall`
+* `forallTelescope`
 
 
-## Applications
+### Applications
 
  * isApp
  * getAppFn
@@ -103,9 +101,16 @@ forallTelescope
  * getAppArgs
  * `Expr.getAppFnArgs`: This is useful if you have an expression and you want to pattern-match
 
+### The rest
 
-## The rest
+## MVarId
 
+* Assignment
+* type
+
+Note about delayed assignments (and reference to meta-book)
+
+## FVarId
 
 # Goals
 
