@@ -38,6 +38,8 @@ We also mention `TermElabM` which is the monad for term elaboration and it sits 
 
 ## Syntax
 
+Lean has two different types for syntax: [Lean.Syntax](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Lean.Syntax) and [Lean.TSyntax](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Lean.TSyntax) (typed syntax), where the later is a dependent type to allow compile-time checks of syntax. The kind of typed syntax is defined in [Lean.SyntaxNodeKinds](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Lean.SyntaxNodeKinds), which is just a `List Lean.Name`.
+
 * elabTerm
 * elabTermForApply
 * elabTermEnsuringType
