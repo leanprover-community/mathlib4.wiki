@@ -1,21 +1,8 @@
-Metaprogramming reference guide
-===============================
-
 This is an overview to the most common functions that are useful for writing tactics in Lean 4.
 We assume some knowledge of functional programming and a basic understanding of how metaprogramming works in Lean 4.
 The standard references are [Lean 4 Metaprogramming book](https://github.com/arthurpaulino/lean4-metaprogramming-book) and [Functional Programming in Lean](https://leanprover.github.io/functional_programming_in_lean/), respectively.
 
 # Monads
-
-## Important metaprogramming monads
-
-There are a lot of monads that are used in metaprogramming, but for tactics we can get away with using only two monads:
-
-* **MetaM** is the monad you want to use if you modify metavariables.
-
-* **TacticM** is the topmost monad for tactic-writing. You can get and set goals, etc
-
-We also mention `TermElabM` which is the monad for term elaboration and it sits in between `MetaM` and `TacticM`. Using the `Quote4` (also called `Qq`) library (see information on that below) one can do all elaboration of user-supplied expressions in `TacticM` and 'internal' elaboration in `MetaM` using `Qq`.
 
 ## General monadology
 
@@ -35,6 +22,15 @@ We also mention some monadic higher order functions that are very useful to writ
 * `mapM`
 * `filterM`
 
+## Important metaprogramming monads
+
+There are a lot of monads that are used in metaprogramming, but for tactics we can get away with using only two monads:
+
+* **MetaM** is the monad you want to use if you modify metavariables.
+
+* **TacticM** is the topmost monad for tactic-writing. You can get and set goals, etc
+
+We also mention `TermElabM` which is the monad for term elaboration and it sits in between `MetaM` and `TacticM`. Using the `Quote4` (also called `Qq`) library (see information on that below) one can do all elaboration of user-supplied expressions in `TacticM` and 'internal' elaboration in `MetaM` using `Qq`.
 
 # Objects
 
