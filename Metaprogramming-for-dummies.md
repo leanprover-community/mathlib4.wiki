@@ -19,8 +19,15 @@ Todo:
 
 We also mention some monadic higher order functions that are very useful to write efficient code:
 
-* `mapM`
-* `filterM`
+* [Monad.join](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Init/Control/Combinators.html#Monad.join):
+combine the state of `m (m α)` to `m α`
+
+For iterating monadic functions over lists and arrays (to be found in the `List` and `Array` namespace, respectively):
+* `mapM`: takes a monadic function `f : α → m β` and a list of inputs `List α` and applies
+`f` to each input and returns a monadic list of outputs `m (List β)`.  
+* `filterM`: takes a monadic function `f : α → m Bool` and a list of inputs `List α` and filters the input list by `f` returning
+`m (List α)`.
+* `foldlM` and `foldrM`: take a monadic function `f : s → α → m s`, an initial value `a : s` and a `List α` and iterates `f` using the list in each step as parameters and returns the result `m s`. The difference between `foldlM` and `foldrM` is that direction in which the elements of `List α` are taken (left vs. right).
 
 ## Important metaprogramming monads
 
