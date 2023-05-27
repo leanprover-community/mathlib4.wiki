@@ -7,7 +7,7 @@
 * `Π x : A, P x` is not legal anymore. Use `∀ x : A, P x` or `(x : A) → P x`
 * For structures, `{ field1 := value1, field2 := value2, ..parent1, ..parent2 }` is now entered as 
 ```lean
-{ parent1
+{ parent1,
   parent2 with 
   field1 := value1
   field2 := value2 }
