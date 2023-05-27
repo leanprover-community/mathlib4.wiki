@@ -312,4 +312,6 @@ analysis.normed_space.lp_space: >
   Please wait for mathlib3#19085
 analysis.schwartz_space: >
   Please wait for mathlib3#18649 and mathlib3#18755
+measure_theory.function.simple_func_dense_lp:
+  Please wait for mathlib3#19111
 ```
