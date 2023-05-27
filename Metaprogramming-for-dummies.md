@@ -17,15 +17,23 @@ There are a lot of monads that are used in metaprogramming, but for tactics we c
 
 We also mention `TermElabM` which is the monad for term elaboration and it sits in between `MetaM` and `TacticM`. Using the `Quote4` (also called `Qq`) library (see information on that below) one can do all elaboration of user-supplied expressions in `TacticM` and 'internal' elaboration in `MetaM` using `Qq`.
 
-## Going up
-
-In a `do` block (←) takes care of bumping to a stronger monad
-
 ## General monadology
 
-* mapM
-* (←)
-* filterM
+The abstract monad is built out of two operations, `(>>=)` (also known as `bind`) and `return`.
+These have the signature `(>>=) : m α -> (α -> m β) -> m β` and `return : α -> m α`.
+Thinking about monads as types carrying around state, the bind operation takes a stateful variable `a : m α` function `f : α -> m β`,
+'unpacks' `a`, inserts it into `f` and combines the state.
+
+In practise we don't use `(>>=)` by hand, instead we use `do` notation, which is very handy syntactic sugar for chains of `(>>=)` (and in Lean 4 it also allows for automatic lifting of monads.
+
+Todo:
+* Examples for `do` notation with corresponding `(>>=)` version.
+* Example for lifting where the direction version is complicated.
+
+We also mention some monadic higher order functions that are very useful to write efficient code:
+
+* `mapM`
+* `filterM`
 
 
 # Objects
