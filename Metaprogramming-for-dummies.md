@@ -92,11 +92,11 @@ forallTelescope
 
 # Goals
 
-open Lean.Elab.Tactic
+`open Lean.Elab.Tactic`
 
-getGoals
-getMainGoal
-setGoals
+`getGoals`
+`getMainGoal`
+`setGoals`
 
 
 # Tactics
