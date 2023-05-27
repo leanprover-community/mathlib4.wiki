@@ -130,7 +130,6 @@ data.fin.tuple.default:
 data.fin.tuple.default:
   message: do not port default files
   should_port: false
-data.fintype.quotient: 'please wait for [this Zulip thread](https://leanprover.zulipchat.com/#narrow/stream/217875-Is-there-code-for-X.3F/topic/quotient.2Elift_on_family/near/286096782) to resolve'
 data.hashmap: 'not needed, ad hoc port exists'
 data.kvmap: 'ad hoc port exists'
 data.list.card: 'ad hoc port exists'
@@ -262,8 +261,6 @@ order.hom.bounded: Blocked by type class issue. Impossible to satisfy the linter
 ring_theory.adjoin.default:
   message: do not port default files
   should_port: false
-ring_theory.derivation: >
-  Please wait for the pre-requisites of #18936 (but not that PR itself)
 ring_theory.polynomial.default:
   message: do not port default files
   should_port: false
@@ -302,16 +299,10 @@ topology.vector_bundle.basic: >
   21 May @hrmacbeth is thinking about a definition that may need to be changed, please wait 1 week
 analysis.normed_space.triv_sq_zero_ext: >
   Please wait for mathlib3#19049
-analysis.special_functions.exponential: >
-  Please wait for mathlib3#19062
 measure_theory.function.l1_space: >
-  Please wait for mathlib3#19073, which depends on mathlib3#19080 and mathlib3#19081
+  Please wait for mathlib3#19073
 measure_theory.function.lp_space: >
-  Please wait for mathlib3#19083, and [this Zulip thread](https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/Splitting.20file.23measure_theory.2Ffunction.2Flp_space/near/361359360)
-analysis.normed_space.lp_space: >
-  Please wait for mathlib3#19085
+  Please wait for [this Zulip thread](https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/Splitting.20file.23measure_theory.2Ffunction.2Flp_space/near/361359360)
 analysis.schwartz_space: >
   Please wait for mathlib3#18649 and mathlib3#18755
-measure_theory.function.simple_func_dense_lp:
-  Please wait for mathlib3#19111
 ```
