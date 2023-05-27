@@ -101,18 +101,18 @@ setGoals
 
 # Tactics
 
-open Lean.Elab.Tactic
+`open Lean.Elab.Tactic`
 
-evalTactic
-withMainContext
-liftMetaTactic
+`evalTactic`
+`withMainContext`
+`liftMetaTactic`
 
-Lean.MVarId.apply
+`Lean.MVarId.apply`
 
-Example:
-If no universe levels: mvarId.apply (mkConst ``foo [])
-If known universe levels: mvarId.apply (mkConst ``foo [u,v])
-Otherwise: mvarId.apply (← mkConstWithFreshMVarLevels ``foo)
+**Example:**
+* If no universe levels: ```mvarId.apply (mkConst ``foo [])```
+* If known universe levels: ```mvarId.apply (mkConst ``foo [u,v])```
+* Otherwise: ```mvarId.apply (← mkConstWithFreshMVarLevels ``foo)```
 
 However, see also: `Qq`.
 
