@@ -6,9 +6,9 @@ The standard references are [Lean 4 Metaprogramming book](https://github.com/art
 
 ## General monadology
 
-The abstract monad is built out of two operations, `(>>=)` (also known as `bind`) and `return`.
-These have the signature `(>>=) : m α -> (α -> m β) -> m β` and `return : α -> m α`.
-Thinking about monads as types carrying around state, the bind operation takes a stateful variable `a : m α` function `f : α -> m β`,
+The abstract [Monad](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Monad) `m` is built out of two operations, `(>>=)` (also known as `bind`) and `return` (also known as `pure`).
+These have the signature `(>>=) : m α → (α → m β) → m β` and `return : α → m α`.
+Thinking about monads as types carrying around state, the bind operation takes a stateful variable `a : m α` function `f : α → m β`,
 'unpacks' `a`, inserts it into `f` and combines the state.
 
 In practise we don't use `(>>=)` by hand, instead we use `do` notation, which is very handy syntactic sugar for chains of `(>>=)` (and in Lean 4 it also allows for automatic lifting of monads.
