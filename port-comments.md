@@ -306,5 +306,5 @@ analysis.normed_space.triv_sq_zero_ext: >
 measure_theory.function.l1_space: >
   Please wait for mathlib3#19073
 analysis.schwartz_space: >
-  Please wait for mathlib3#18649 and mathlib3#18755
+  Please wait for mathlib3#18649
 ```
