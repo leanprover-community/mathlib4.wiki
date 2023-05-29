@@ -3,7 +3,7 @@
 * The [porting wiki](https://github.com/leanprover-community/mathlib4/wiki/Porting-wiki#naming-convention) has various tips
 
 # Syntax changes
-* Function notation changed from `λ x, f x` to `fun x => f x` or `λ x => f x`. If you import (almost) any file from mathlib, you can also use `fun x ↦ f x` or `λ x ↦ f x`.
+* Function notation changed from `λ x, f x` to `fun x => f x` or `λ x => f x` or `fun x ↦ f x` or `λ x ↦ f x`.
 * `Π x : A, P x` is not legal anymore. Use `∀ x : A, P x` or `(x : A) → P x`
 * For structures, `{ field1 := value1, field2 := value2, ..parent1, ..parent2 }` is now entered as 
 ```lean
