@@ -6,12 +6,12 @@ The standard references are [Lean 4 Metaprogramming book](https://github.com/art
 
 ## General monadology
 
-The abstract [Monad](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Monad) `m` is built out of two operations, `(>>=)` (also known as `bind`) and `return` (also known as `pure`).
+The abstract [Monad](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Monad) `m` is built out of two operations, `(>>=)` (also known as `bind`) and `pure`.
 These have the signature `(>>=) : m α → (α → m β) → m β` and `return : α → m α`.
 Thinking about monads as types carrying around state, the bind operation takes a stateful variable `a : m α` function `f : α → m β`,
-'unpacks' `a`, inserts it into `f` and combines the state.
+'unpacks' `a`, inserts it into `f` and combines the state and `pure` just takes a value and 'packs' it into the monad.
 
-In practise we don't use `(>>=)` by hand, instead we use `do` notation, which is very handy syntactic sugar for chains of `(>>=)` (and in Lean 4 it also allows for automatic lifting of monads.
+In practise we don't use `(>>=)` and `pure` by hand, instead we use `do` notation, which is very handy syntactic sugar for chains of `(>>=)` (and in Lean 4 it also allows for automatic lifting of monads and we use `return`, which differs from `pure` in that it discards all code that would have run later, so that we can use `if` branches and `return` as in python.
 
 Todo:
 * Examples for `do` notation with corresponding `(>>=)` version.
