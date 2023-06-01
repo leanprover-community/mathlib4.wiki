@@ -133,7 +133,9 @@ data.fin.tuple.default:
   message: do not port default files
   should_port: false
 data.hashmap: 'not needed, ad hoc port exists'
-data.json: 'is ported to `Mathlib.Lean.Json`'
+data.json:
+  message: is ported to `Mathlib.Lean.Json`
+  should_port: false
 data.kvmap: 'ad hoc port exists'
 data.list.card: 'ad hoc port exists'
 data.list.default:
