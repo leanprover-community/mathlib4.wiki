@@ -310,8 +310,6 @@ analysis.normed_space.triv_sq_zero_ext: >
   Please wait for mathlib3#19049
 measure_theory.function.l1_space: >
   Please wait for mathlib3#19073
-analysis.schwartz_space: >
-  Please wait for mathlib3#18649
 measure_theory.measure.hausdorff: >
   Please wait for mathlib3#18981
 ```
