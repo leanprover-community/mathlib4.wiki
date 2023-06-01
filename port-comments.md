@@ -250,6 +250,8 @@ linear_algebra.matrix.schur_complement: >
 logic.equiv.array:
   message: 'not needed'
   should_port: false
+number_theory.liouville.basic:
+  message: please wait for mathlib3#19126
 number_theory.padics.default:
   message: do not port default files
   should_port: false
