@@ -188,19 +188,11 @@ import Std.Tactic.Lint.Frontend
 import Std.Tactic.Lint.Misc
 ```
 
-Note that we now expect docstrings for each field of each inductive type.  For instance
-```lean
-/-- The natural numbers. -/
-inductive Nat where
-  /-- `Nat.zero`, normally written `0 : Nat`, is the smallest natural number.
-  This is one of the two constructors of `Nat`. -/
-  | zero : Nat
-  /-- The successor function on natural numbers, `succ n = n + 1`.
-  This is one of the two constructors of `Nat`. -/
-  | succ (n : Nat) : Nat
-```
+Note that we *do not* expect new documentation to be added during the porting process. Writing `#lint` at the bottom of a file will complain about missing documentation, but this can be ignored. The documentation linter has been disabled in CI, for purposes of the port.
+Adding documentation will be done separately, so that it can be done with a focus on writing good documentation.
 
-We also expect documentation of notations. You should usually use the `@[inherit_doc]` attribute, which will copy the documentation from another declaration. This attribute takes a declaration name as an optional parameter in case Lean doesn't figure out which declaration should give its documentation to the notation.
+In Lean 4, notation can also be documented. This can usually be done using the `@[inherit_doc]` attribute, which will copy the documentation from another declaration. This attribute takes a declaration name as an optional parameter in case Lean doesn't figure out which declaration should give its documentation to the notation.
+In case `@[inherit_doc]` is not sufficient, please leave a `-- Porting note: TODO add documentation`.
 
 ## Aligning names
 
