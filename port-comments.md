@@ -92,7 +92,7 @@ category_theory.subobject.default:
 category_theory.sums.default:
   message: do not port default files
   should_port: false
-control.monad.writer: 'needs control_laws_tac?'
+control.monad.writer: 'is ported'
 control.random: 'ad hoc port exists'
 control.simp_set: 'ad hoc port exists'
 control.traversable.default:
@@ -101,7 +101,6 @@ control.traversable.default:
 control.traversable.default:
   message: do not port default files
   should_port: false
-control.writer: 'ad hoc port exists'
 data.array.basic: 'ad hoc port exists, not needed'
 data.array.defs: 'ad hoc port exists, not needed'
 data.array.lemmas:
