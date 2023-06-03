@@ -69,7 +69,7 @@ example : (True → p) → q → p ∧ q := by
   · exact hq
 ```
 * If you want multiple tactics on the same line, you can use `tac1; tac2` (which corresponds to `tac1, tac2` in Lean 3) or `tac1 <;> tac2` (which corresponds to `tac1; tac2` in Lean 3)
-* Certain new Lean 4 tactics (like `refine`) treat `_` and `?_` differently. `_` should be used for implicit arguments that can be figured out by the elaborator. `?_` should be used for underscores that produce a new subgoal. You can name these subgoals using `?myName` instead of `?_`.
+* Certain new Lean 4 tactics (like `refine` and `calc`) treat `_` and `?_` differently. `_` should be used for implicit arguments that can be figured out by the elaborator. `?_` should be used for underscores that produce a new subgoal. You can name these subgoals using `?myName` instead of `?_`.
 
 ## Specific tactic changes
 * Take a look at the [Lean 4 tactic cheat sheet](https://github.com/madvorak/lean4-cheatsheet/blob/main/lean-tactics.pdf)
