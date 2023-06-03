@@ -65,6 +65,8 @@ algebra.ring.default:
   should_port: false
 algebra.order.to_interval_mod: >
   mathlib4#3388 can be used to help (re-)port the file.
+algebraic_geometry.open_immersion:
+  message: please wait for #19149
 category_theory.adjunction.default:
   message: do not port default files
   should_port: false
