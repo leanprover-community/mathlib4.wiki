@@ -334,4 +334,7 @@ measure_theory.measure.hausdorff: >
 linear_algebra.clifford_algebra.basic: >
   If porting is challenging, consider whether mathlib3#18179 will help.
   If everything is easy, then the mathlib3 PR is probably not needed.
+testing.slim_check.gen: already manually ported
+testing.slim_check.sampleable: already manually ported
+testing.slim_check.testable: already manually ported
 ```
