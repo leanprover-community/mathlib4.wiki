@@ -175,20 +175,36 @@ data.rat.default:
 data.rat.default:
   message: do not port default files
   should_port: false
-data.rbmap.basic: WIP @digama0
-data.rbmap.default:
-  message: WIP @digama0 do not port default files
-  should_port: false 
-data.rbtree.basic: WIP @digama0
-data.rbtree.default:
-  message: WIP @digama0 do not port default files
+data.rbmap.basic:
+  message: essentially already ported to Std4
   should_port: false
-data.rbtree.default_lt: WIP @digama0
-data.rbtree.find: WIP @digama0
-data.rbtree.init: WIP @digama0
-data.rbtree.insert: WIP @digama0
-data.rbtree.main: WIP @digama0
-data.rbtree.min_max: WIP @digama0
+data.rbmap.default:
+  message: do not port default files
+  should_port: false 
+data.rbtree.basic:
+  message: essentially already ported to Std4
+  should_port: false
+data.rbtree.default:
+  message: do not port default files
+  should_port: false
+data.rbtree.default_lt:
+  message: essentially already ported to Std4
+  should_port: false
+data.rbtree.find:
+  message: essentially already ported to Std4
+  should_port: false
+data.rbtree.init:
+  message: essentially already ported to Std4
+  should_port: false
+data.rbtree.insert:
+  message: essentially already ported to Std4
+  should_port: false
+data.rbtree.main:
+  message: essentially already ported to Std4
+  should_port: false
+data.rbtree.min_max:
+  message: essentially already ported to Std4
+  should_port: false
 data.set.default:
   message: do not port default files
   should_port: false
