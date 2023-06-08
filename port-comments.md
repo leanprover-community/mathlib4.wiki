@@ -36,28 +36,13 @@ algebra.default:
 algebra.group.default:
   message: do not port default files
   should_port: false
-algebra.group.default:
-  message: do not port default files
-  should_port: false
-algebra.group_power.default:
-  message: do not port default files
-  should_port: false
 algebra.group_power.default:
   message: do not port default files
   should_port: false
 algebra.group_with_zero.default:
   message: do not port default files
   should_port: false
-algebra.group_with_zero.default:
-  message: do not port default files
-  should_port: false
 algebra.module.default:
-  message: do not port default files
-  should_port: false
-algebra.module.default:
-  message: do not port default files
-  should_port: false
-algebra.ring.default:
   message: do not port default files
   should_port: false
 algebra.ring.default:
@@ -100,9 +85,6 @@ control.simp_set: 'ad hoc port exists'
 control.traversable.default:
   message: do not port default files
   should_port: false
-control.traversable.default:
-  message: do not port default files
-  should_port: false
 data.array.basic: 'ad hoc port exists, not needed'
 data.array.defs: 'ad hoc port exists, not needed'
 data.array.lemmas:
@@ -115,9 +97,6 @@ data.equiv.functor: 'ad hoc port exists'
 data.finite.default:
   message: do not port default files
   should_port: false
-data.finite.default:
-  message: do not port default files
-  should_port: false
 data.finset.default:
   message: do not port default files
   should_port: false
@@ -126,9 +105,6 @@ data.finsupp.default:
   should_port: false
 data.fintype.array:
   message: 'not needed'
-  should_port: false
-data.fin.tuple.default:
-  message: do not port default files
   should_port: false
 data.fin.tuple.default:
   message: do not port default files
@@ -172,9 +148,6 @@ data.qpf.multivariate.default:
 data.rat.default:
   message: do not port default files
   should_port: false
-data.rat.default:
-  message: do not port default files
-  should_port: false
 data.rbmap.basic:
   message: essentially already ported to Std4
   should_port: false
@@ -211,13 +184,7 @@ data.set.default:
 data.set.intervals.default:
   message: do not port default files
   should_port: false
-data.set.intervals.default:
-  message: do not port default files
-  should_port: false
 data.set.pointwise.smul: Only minor fixes to to_additive required
-data.sigma.default:
-  message: do not port default files
-  should_port: false
 data.sigma.default:
   message: do not port default files
   should_port: false
@@ -234,12 +201,6 @@ geometry.euclidean.default:
 geometry.manifold.cont_mdiff: >
   please wait for mathlib3#19094
 group_theory.group_action.default:
-  message: do not port default files
-  should_port: false
-group_theory.group_action.default:
-  message: do not port default files
-  should_port: false
-group_theory.submonoid.default:
   message: do not port default files
   should_port: false
 group_theory.submonoid.default:
@@ -272,9 +233,6 @@ logic.equiv.array:
 number_theory.liouville.basic:
   message: please wait for mathlib3#19126
 number_theory.padics.default:
-  message: do not port default files
-  should_port: false
-order.default:
   message: do not port default files
   should_port: false
 order.default:
