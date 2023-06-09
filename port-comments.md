@@ -287,8 +287,6 @@ analysis.normed_space.triv_sq_zero_ext: >
   Please wait for mathlib3#19049
 measure_theory.function.l1_space: >
   Please wait for mathlib3#19073
-measure_theory.measure.hausdorff: >
-  Please wait for mathlib3#18981
 linear_algebra.clifford_algebra.basic: >
   If porting is challenging, consider whether mathlib3#18179 will help.
   If everything is easy, then the mathlib3 PR is probably not needed.
