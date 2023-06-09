@@ -79,7 +79,6 @@ category_theory.subobject.default:
 category_theory.sums.default:
   message: do not port default files
   should_port: false
-control.monad.writer: 'is ported'
 control.random: 'ad hoc port exists'
 control.simp_set: 'ad hoc port exists'
 control.traversable.default:
