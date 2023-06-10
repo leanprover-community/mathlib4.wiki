@@ -241,6 +241,8 @@ order.filter.default:
   message: do not port default files
   should_port: false
 order.hom.bounded: Blocked by type class issue. Impossible to satisfy the linter
+representation_theory.group_cohomology.basic: 'Waiting on mathlib3 refactor #19170'
+representation_theory.group_cohomology.resolution: 'Waiting on mathlib3 refactor #19170'
 ring_theory.adjoin.default:
   message: do not port default files
   should_port: false
