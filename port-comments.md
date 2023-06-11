@@ -282,8 +282,6 @@ analysis.convex.cone.proper: 'Please wait for mathlib3#18913 and mathlib3#19008'
 analysis.calculus.fderiv.basic: 'Please do not port without pinging @urkud'
 topology.vector_bundle.basic: >
   21 May @hrmacbeth is thinking about a definition that may need to be changed, please wait 1 week
-topology.vector_bundle.hom: >
-  mathlib#19107 should be forward-ported before this is ported
 analysis.normed_space.triv_sq_zero_ext: >
   Please wait for mathlib3#19049
 measure_theory.function.l1_space: >
