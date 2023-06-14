@@ -214,7 +214,6 @@ init.classical: 'ad hoc port exists'
 init.control.combinators: 'ad hoc port exists'
 init.core: 'ad hoc port exists'
 init.data.bool.basic: 'ad hoc port exists'
-lean_core.data.dlist: 'Waiting on tactic abstract'
 linear_algebra.clifford_algebra.default:
   message: do not port default files
   should_port: false
