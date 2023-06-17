@@ -117,7 +117,6 @@ data.list.card: 'ad hoc port exists'
 data.list.default:
   message: do not port default files
   should_port: false
-data.matrix.notation: 'Needs the ToLevel construction in mathlib4#3215'
 data.mllist: 'probably not needed'
 data.multiset.default:
   message: do not port default files
@@ -228,8 +227,6 @@ linear_algebra.matrix.schur_complement: >
 logic.equiv.array:
   message: 'not needed'
   should_port: false
-number_theory.liouville.basic:
-  message: please wait for mathlib3#19126
 number_theory.padics.default:
   message: do not port default files
   should_port: false
@@ -240,8 +237,6 @@ order.filter.default:
   message: do not port default files
   should_port: false
 order.hom.bounded: Blocked by type class issue. Impossible to satisfy the linter
-representation_theory.group_cohomology.basic: 'Dont port for now, waiting on mathlib3 refactor #19170'
-representation_theory.group_cohomology.resolution: 'Dont port for now, waiting on mathlib3 refactor #19170'
 ring_theory.adjoin.default:
   message: do not port default files
   should_port: false
@@ -277,14 +272,10 @@ topology.category.Top.default:
 topology.tactic:
   message: Contains the `continuity` tactic, which is now in `Tactic.Continuity`
   should_port: false
-analysis.convex.cone.proper: 'Please wait for mathlib3#18913 and mathlib3#19008'
+analysis.convex.cone.proper: 'Please wait for mathlib3#19008'
 analysis.calculus.fderiv.basic: 'Please do not port without pinging @urkud'
 topology.vector_bundle.basic: >
   21 May @hrmacbeth is thinking about a definition that may need to be changed, please wait 1 week
-analysis.normed_space.triv_sq_zero_ext: >
-  Please wait for mathlib3#19049
-measure_theory.function.l1_space: >
-  Please wait for mathlib3#19073
 linear_algebra.clifford_algebra.basic: >
   If porting is challenging, consider whether mathlib3#18179 will help.
   If everything is easy, then the mathlib3 PR is probably not needed.
