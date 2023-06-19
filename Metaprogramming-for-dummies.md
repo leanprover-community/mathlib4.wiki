@@ -52,6 +52,93 @@ Lean has two different types for syntax: [Lean.Syntax](https://leanprover-commun
 * elabTermForApply
 * elabTermEnsuringType
 
+Let's begin with a very simple example.
+
+This example shows how to take a user input `a` and add to the local context
+the assumption `[a].length = 1`.
+
+The underlying principle is that we want to take some user input, embed it
+into the rich type-system that Lean has and then process it.
+
+```lean
+import Lean
+open Lean Elab Tactic Term Meta
+```
+The following line of code, informs Lean that `single_me <something>` is a tactic.
+It also makes Lean aware that `<something>` is a `term` (or, with all the
+namespaces, a `Lean.Parser.Category.term`).
+```lean
+syntax "single_me " term : tactic
+```
+Thus, if we are in tactic mode and we write `single_me whatever`, then Lean
+knows that this is a tactic and that `whatever` is a `term`.
+
+Let's test this out!
+```lean
+example : true := by
+  single_me whatever  -- tactic 'tacticSingleMe_' has not been implemented
+```
+Sure, Lean has no idea what the tactic is supposed to do.
+
+However, if you remove `whatever`, leaving only `singleMe`, then the error
+message changes to `expected term`: the tactic is not implemented, but Lean
+knows that it should expect a `term`.
+If you tried with something else, say `whoKnows`, Lean would have replied with
+`unknown tactic`.
+
+Let's implement the `single_me` tactic.
+
+```lean
+-- these are the "elaboration rules" for a tactic
+elab_rules : tactic
+-- if Lean finds `single_me [stuff]`, it is going to assign the label `x`
+-- to [stuff] and it is going to assume that it is a `term`.  This basically
+-- affects what we can ask Lean to do with `x`.
+| `(tactic| single_me $x:term) => do
+  -- at this point, the tactic state contains ``x: TSyntax `term``:
+  -- `x` "entered" the local context of our tactic development as a
+  -- "Typed Syntax" with `Category` `term`.
+  -- The next line essentially runs `have : [$x].length = 1 := by simp` in
+  -- the local context of where our tactic will be called.
+  evalTactic (← `(tactic| have : [$x].length = 1 := by simp))
+  -- Note that we are using `$x` to refer to the "quoted" variable `x`.
+  -- This is "our" input: we are going to type it in tactic mode, Lean
+  -- parses it and performs actions with it.
+
+example : True := by
+  single_me 0  -- local context now contains `this: List.length [0] = 1`!
+  trivial
+```
+
+Great!  We managed to add to the local context the hypothesis that the
+list consisting of `0` has length 1.
+
+In a similar vein, here are more examples of our new tactic:
+
+```lean
+example {α : Type} [Add α] {a b : α} : True := by
+  single_me a
+  -- local context now contains `this: List.length [a] = 1`
+  single_me 1 + 2
+  -- local context now contains `this: List.length [1 + 2] = 1`
+  single_me a + b
+  -- local context now contains `this: List.length [a + b] = 1`
+  single_me [a]
+  -- local context now contains `this: List.length [[a]] = 1`
+  single_me ∀ x : Int, x + 5 = 0
+  -- local context now contains `this: List.length [∀ x : Int, x + 5 = 0] = 1`
+  trivial
+```
+
+As you can see, the `term` Category is fairly flexible: basically, anything
+that looks like an `Expr`ession will be allowed.
+
+If we had used `ident` instead of `term`, then we would have been allowed
+to use "identifiers", essentially the variables in our context.  If we did
+that, then in the final example `single_me a` would have worked, but
+nothing else would have.
+
+
 ## LocalDecl
 
 withLocalDeclD
