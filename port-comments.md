@@ -196,8 +196,6 @@ field_theory.minpoly.default:
 geometry.euclidean.default:
   message: do not port default files
   should_port: false
-geometry.manifold.cont_mdiff: >
-  please wait for mathlib3#19209
 group_theory.group_action.default:
   message: do not port default files
   should_port: false
