@@ -6,10 +6,11 @@ To start a new project that uses mathlib4 as a dependency, run
 ```
 lake +leanprover/lean4:nightly-2023-02-04 new <your_project_name> math
 ```
-This uses the Lake version with the most recent `new math` implementation independent of your default `elan` toolchain.
+(Despite the `+leanprover/lean4:nightly-2023-02-04` argument apparently referencing an old version of Lean,
+this will set the Lean version in your new project to match the current version used by mathlib4.)
+
 You now have a folder named `your_project_name` that contains a new Lake project.
 The `lakefile.lean` file is configured with the `mathlib4` dependency.
-`lean-toolchain` points to the same version of Lean 4 as used by mathlib4.
 Continue with "Getting started" below.
 
 ### In an existing project
@@ -44,6 +45,8 @@ lake update
 curl -L https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain -o lean-toolchain
 lake exe cache get
 ```
+
+(Note that running `lake update` in mathlib4 itself is only useful if you are planning on making a PR to mathlib4 with this change. These instructions are only about running `lake update` in your downstream project which *depends on* mathlib4.)
 
 ### More on `lake exe cache`
 
