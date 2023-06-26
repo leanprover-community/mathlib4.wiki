@@ -84,11 +84,10 @@ control.simp_set: 'ad hoc port exists'
 control.traversable.default:
   message: do not port default files
   should_port: false
-data.array.basic: 'ad hoc port exists, not needed'
-data.array.defs: 'ad hoc port exists, not needed'
+data.array.basic: 'ad hoc port exists, we should port completely in terms of the new Array'
+data.array.defs: 'ad hoc port exists, we should port completely in terms of the new Array'
 data.array.lemmas:
-  message: 'not needed'
-  should_port: false
+  message: 'port (perhaps already in Std), but in terms of the new Array'
 data.binary_heap: 'ad hoc port exists'
 data.buffer.basic: 'not needed'
 data.byte_array: 'ad hoc port exists'
@@ -103,8 +102,7 @@ data.finsupp.default:
   message: do not port default files
   should_port: false
 data.fintype.array:
-  message: 'not needed'
-  should_port: false
+  message: 'port, but completely rewrite in terms of the new array'
 data.fin.tuple.default:
   message: do not port default files
   should_port: false
@@ -223,8 +221,7 @@ linear_algebra.matrix.default:
 linear_algebra.matrix.schur_complement: >
   Please wait for mathlib3#18843
 logic.equiv.array:
-  message: 'not needed'
-  should_port: false
+  message: 'port, but rewrite in terms of the new array'
 number_theory.padics.default:
   message: do not port default files
   should_port: false
