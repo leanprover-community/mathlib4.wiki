@@ -11,6 +11,7 @@ algebra.big_operators.norm_num: >
   @Vierkantor work in progress on `norm_num-bigop` branch
 algebraic_geometry.open_immersion: >
   please wait for mathlib3#19149
+analysis.convex.cone.proper: 'Please wait for mathlib3#19008'
 control.simp_set: 'ad hoc port exists'
 data.array.basic: 'ad hoc port exists, we should port completely in terms of the new Array'
 data.array.defs: 'ad hoc port exists, we should port completely in terms of the new Array'
@@ -23,9 +24,6 @@ data.equiv.functor: 'ad hoc port exists'
 data.fintype.array:
   message: 'port, but completely rewrite in terms of the new array'
 data.hashmap: 'not needed, ad hoc port exists'
-data.json:
-  message: is ported to `Mathlib.Lean.Json`
-  should_port: false
 data.kvmap: 'ad hoc port exists'
 data.list.card: 'ad hoc port exists'
 data.polynomial.cancel_leads: 'Relies on `compute_degree_le` tactic which is not yet implemented'
@@ -45,5 +43,4 @@ linear_algebra.matrix.schur_complement: >
   Please wait for mathlib3#18843
 logic.equiv.array:
   message: 'port, but rewrite in terms of the new array'
-analysis.convex.cone.proper: 'Please wait for mathlib3#19008'
 ```
