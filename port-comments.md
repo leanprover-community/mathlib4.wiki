@@ -12,32 +12,16 @@ algebra.big_operators.norm_num: >
 algebraic_geometry.open_immersion: >
   please wait for mathlib3#19149
 analysis.convex.cone.proper: 'Please wait for mathlib3#19008'
-control.simp_set: 'ad hoc port exists'
 data.array.basic: 'ad hoc port exists, we should port completely in terms of the new Array'
 data.array.defs: 'ad hoc port exists, we should port completely in terms of the new Array'
 data.array.lemmas:
   message: 'port (perhaps already in Std), but in terms of the new Array'
-data.binary_heap: 'ad hoc port exists'
 data.buffer.basic: 'not needed'
-data.byte_array: 'ad hoc port exists'
 data.equiv.functor: 'ad hoc port exists'
 data.fintype.array:
   message: 'port, but completely rewrite in terms of the new array'
-data.hashmap: 'not needed, ad hoc port exists'
-data.kvmap: 'ad hoc port exists'
 data.list.card: 'ad hoc port exists'
 data.polynomial.cancel_leads: 'Relies on `compute_degree_le` tactic which is not yet implemented'
-data.string.Lemmas: 'ad hoc port exists'
-data.uint: 'ad hoc port exists'
-data.union_find: 'ad hoc port exists'
-init.algebra.classes: 'ad hoc port exists'
-init.algebra.functions: 'ad hoc port exists'
-init.algebra.order: 'ad hoc port exists'
-init.align: 'ad hoc port exists'
-init.cc_lemmas: 'ad hoc port exists'
-init.classical: 'ad hoc port exists'
-init.control.combinators: 'ad hoc port exists'
-init.core: 'ad hoc port exists'
 init.data.bool.basic: 'ad hoc port exists'
 linear_algebra.matrix.schur_complement: >
   Please wait for mathlib3#18843
