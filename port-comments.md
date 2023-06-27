@@ -29,8 +29,6 @@ data.json:
 data.kvmap: 'ad hoc port exists'
 data.list.card: 'ad hoc port exists'
 data.polynomial.cancel_leads: 'Relies on `compute_degree_le` tactic which is not yet implemented'
-data.set.pointwise.smul: Only minor fixes to to_additive required
-data.string.defs: 'ad hoc port exists, WIP @chabulhwi'
 data.string.Lemmas: 'ad hoc port exists'
 data.uint: 'ad hoc port exists'
 data.union_find: 'ad hoc port exists'
@@ -47,9 +45,5 @@ linear_algebra.matrix.schur_complement: >
   Please wait for mathlib3#18843
 logic.equiv.array:
   message: 'port, but rewrite in terms of the new array'
-set_theory.game.pgame: 'Contains a local tactic `pgame_wf_tac`'
-topology.tactic:
-  message: Contains the `continuity` tactic, which is now in `Tactic.Continuity`
-  should_port: false
 analysis.convex.cone.proper: 'Please wait for mathlib3#19008'
 ```
