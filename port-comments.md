@@ -17,12 +17,8 @@ data.array.defs: 'ad hoc port exists, we should port completely in terms of the 
 data.array.lemmas:
   message: 'port (perhaps already in Std), but in terms of the new Array'
 data.buffer.basic: 'not needed'
-data.equiv.functor: 'ad hoc port exists'
 data.fintype.array:
   message: 'port, but completely rewrite in terms of the new array'
-data.list.card: 'ad hoc port exists'
-data.polynomial.cancel_leads: 'Relies on `compute_degree_le` tactic which is not yet implemented'
-init.data.bool.basic: 'ad hoc port exists'
 linear_algebra.matrix.schur_complement: >
   Please wait for mathlib3#18843
 logic.equiv.array:
