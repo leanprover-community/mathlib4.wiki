@@ -48,8 +48,6 @@ algebra.module.default:
 algebra.ring.default:
   message: do not port default files
   should_port: false
-algebra.order.to_interval_mod: >
-  mathlib4#3388 can be used to help (re-)port the file.
 algebraic_geometry.open_immersion: >
   please wait for mathlib3#19149
 category_theory.adjunction.default:
@@ -79,7 +77,6 @@ category_theory.subobject.default:
 category_theory.sums.default:
   message: do not port default files
   should_port: false
-control.random: 'ad hoc port exists'
 control.simp_set: 'ad hoc port exists'
 control.traversable.default:
   message: do not port default files
@@ -122,12 +119,9 @@ data.multiset.default:
 data.mv_polynomial.default:
   message: do not port default files
   should_port: false
-data.nat.choose.central: depends on the decide! tactic
 data.nat.choose.default:
   message: do not port default files
   should_port: false
-data.nat.prime_norm_num: 'meta code, do not port directly, instead rewrite the tactic'
-data.nat.sqrt_norm_num: 'meta code, do not port directly, instead rewrite the tactic'
 data.pfunctor.univariate.default:
   message: do not port default files
   should_port: false
@@ -231,14 +225,12 @@ order.default:
 order.filter.default:
   message: do not port default files
   should_port: false
-order.hom.bounded: Blocked by type class issue. Impossible to satisfy the linter
 ring_theory.adjoin.default:
   message: do not port default files
   should_port: false
 ring_theory.polynomial.default:
   message: do not port default files
   should_port: false
-ring_theory.polynomial.hermite.basic: 'Do not port without pinging @lukemantle who is actively developing this new file'
 set_theory.game.pgame: 'Contains a local tactic `pgame_wf_tac`'
 tactic.default:
   message: do not port default files
@@ -268,13 +260,4 @@ topology.tactic:
   message: Contains the `continuity` tactic, which is now in `Tactic.Continuity`
   should_port: false
 analysis.convex.cone.proper: 'Please wait for mathlib3#19008'
-analysis.calculus.fderiv.basic: 'Please do not port without pinging @urkud'
-topology.vector_bundle.basic: >
-  21 May @hrmacbeth is thinking about a definition that may need to be changed, please wait 1 week
-linear_algebra.clifford_algebra.basic: >
-  If porting is challenging, consider whether mathlib3#18179 will help.
-  If everything is easy, then the mathlib3 PR is probably not needed.
-testing.slim_check.gen: already manually ported
-testing.slim_check.sampleable: already manually ported
-testing.slim_check.testable: already manually ported
 ```
