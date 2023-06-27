@@ -28,7 +28,6 @@ data.json:
   should_port: false
 data.kvmap: 'ad hoc port exists'
 data.list.card: 'ad hoc port exists'
-data.mllist: 'probably not needed'
 data.polynomial.cancel_leads: 'Relies on `compute_degree_le` tactic which is not yet implemented'
 data.set.pointwise.smul: Only minor fixes to to_additive required
 data.string.defs: 'ad hoc port exists, WIP @chabulhwi'
