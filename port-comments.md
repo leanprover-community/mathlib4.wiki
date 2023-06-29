@@ -17,8 +17,7 @@ data.array.lemmas:
 data.buffer.basic: 'not needed'
 data.fintype.array:
   message: 'port, but completely rewrite in terms of the new array'
-linear_algebra.matrix.schur_complement: >
-  Please wait for mathlib3#19156
+linear_algebra.matrix.schur_complement: 'Please wait for mathlib3#19156'
 logic.equiv.array:
   message: 'port, but rewrite in terms of the new array'
 ```
