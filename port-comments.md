@@ -7,8 +7,6 @@
 ```
 
 ```
-algebra.big_operators.norm_num: >
-  @Vierkantor work in progress on `norm_num-bigop` branch
 algebraic_geometry.open_immersion: >
   please wait for mathlib3#19149
 analysis.convex.cone.proper: 'Please wait for mathlib3#19008'
