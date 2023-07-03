@@ -7,8 +7,6 @@
 ```
 
 ```
-algebraic_geometry.open_immersion: >
-  please wait for mathlib3#19149
 data.array.basic: 'ad hoc port exists, we should port completely in terms of the new Array'
 data.array.defs: 'ad hoc port exists, we should port completely in terms of the new Array'
 data.array.lemmas:
