@@ -14,6 +14,9 @@ data.array.lemmas:
 data.buffer.basic: 'not needed'
 data.fintype.array:
   message: 'port, but completely rewrite in terms of the new array'
+lean_core.init.data.list.instances:
+  message: 'already ported'
+  should_port: false
 linear_algebra.matrix.schur_complement: 'Please wait for mathlib3#19156'
 logic.equiv.array:
   message: 'port, but rewrite in terms of the new array'
