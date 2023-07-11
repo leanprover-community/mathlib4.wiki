@@ -7,17 +7,7 @@
 ```
 
 ```
-data.array.basic: 'ad hoc port exists, we should port completely in terms of the new Array'
-data.array.defs: 'ad hoc port exists, we should port completely in terms of the new Array'
 data.array.lemmas:
   message: 'port (perhaps already in Std), but in terms of the new Array'
 data.buffer.basic: 'not needed'
-data.fintype.array:
-  message: 'port, but completely rewrite in terms of the new array'
-init.data.list.instances:
-  message: 'already ported'
-  should_port: false
-linear_algebra.matrix.schur_complement: 'Please wait for mathlib3#19156'
-logic.equiv.array:
-  message: 'port, but rewrite in terms of the new array'
 ```
