@@ -7,8 +7,6 @@
 ```
 
 ```
-data.array.lemmas:
-  message: 'port (perhaps already in Std), but in terms of the new Array'
 data.buffer.basic:
   message: 'not needed'
   should_port: false
