@@ -5,7 +5,7 @@ The current state of play:
     * Lots of warts, but it gives an output that is much easier to clean up than to translate from scratch.
     * Please report errors in the output of `mathport`. We would like to make it better, but some things are hard!
 2. many tactics have been ported to mathlib4 (e.g. `ring`, `linarith`, `norm_num`) but many are still missing.
-3. porting of theory files to `mathlib4` is proceeding now at a good pace, but there is a long way to go! 
+3. **Every file has been ported.**
 4. We need lots of people helping on the port!
 
 This document explains how to get involved with the porting process.
