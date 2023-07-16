@@ -7,7 +7,4 @@
 ```
 
 ```
-data.buffer.basic:
-  message: 'not needed'
-  should_port: false
 ```
