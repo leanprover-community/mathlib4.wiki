@@ -11,7 +11,7 @@ are largely `noncomputable`.
 Possible designs include:
 
 * De-classicalized `Finsupp`: promote any `Classical.decEq` terms to typeclass parameters. As a reminder, this stores the exact `Finset` of non-zero values.
-* `DFinsupp`: we already have a working model here. This stores a `Multiset` that is a superset of all the non-zero values
+* `DFinsupp`: we already have a working model here. This stores a `Multiset` that is a superset of all the non-zero values.
 * Quotient of generators: an approach similar to `FreeAlgebra`. This could represent `1 + 3x^2` as `add (monomial 0 1) (monomial 2 3)` and quotient by algebraic rules.
 
 The following outlines the computational behavior that `ι →₀ R` could have under these strategies
@@ -23,6 +23,8 @@ The following outlines the computational behavior that `ι →₀ R` could have 
 | `support` | ✓ | `DecidableEq R` | `DecidableEq ι` `DecidableEq R` |
 | `+` | `DecidableEq ι` `DecidableEq R` | ✓ | ✓ |
 
+`DFinsupp` has the nice property of matching the computation model of `Pi.single` and `Function.support`.
+Algorithmically though it is inefficient as the `preSupport` set grows with each operation.
 
 ## List of prior Zulip discussions
 
