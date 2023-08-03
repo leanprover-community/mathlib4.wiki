@@ -15,7 +15,7 @@ Possible designs include:
 * `DFinsupp`: we already have a working model here. This stores a `Multiset` that is a superset of all the non-zero values.
 * Quotient of generators: an approach similar to `FreeAlgebra`. This could represent `1 + 3x^2` as `add (monomial 0 1) (monomial 2 3)` and quotient by algebraic rules.
 
-The following outlines the computational behavior that `ι →₀ R` could have under these strategies
+The following table outlines the computational behavior that `ι →₀ R` could have under these strategies.
 
 | Operation | De-classicalized `Finsupp` | `DFinsupp` | Quotient of inductive type |
 |--|--|--|--|
@@ -23,6 +23,9 @@ The following outlines the computational behavior that `ι →₀ R` could have 
 | `single i r` (aka `X`) | `DecidableEq ι` `DecidableEq R` | `DecidableEq ι` | ✓ |
 | `support` | ✓ | `DecidableEq R` | `DecidableEq ι` `DecidableEq R` |
 | `+` | `DecidableEq ι` `DecidableEq R` | ✓ | ✓ |
+
+Recall that `Polynomial`s are `ℕ →₀ R` with `ι = ℕ`, so `DecidableEq ι` is not at all a burden here.
+`MvPolynomial`s are `(σ →₀ ℕ) →₀ R` with `ι = σ →₀ ℕ`, so `DecidableEq ι` amounts to `DecidableEq σ`.
 
 `DFinsupp` has the nice property of matching the computation model of `Pi` (via `Pi.single`, `Function.support`, and the usual arithmetic).
 Algorithmically though it is inefficient as the `preSupport` set grows with each operation.
