@@ -12,7 +12,7 @@ Possible designs include:
 
 * De-classicalized `Finsupp`: promote any `Classical.decEq` terms to typeclass parameters. As a reminder, this stores the exact `Finset` of non-zero values.
 * `DFinsupp`: we already have a working model here. This stores a `Multiset` that is a superset of all the non-zero values
-* Quotient of generators: an approach similar to `FreeAlgebra`. This could represent `1 + 3x^2` as `add (monomial 0 1) (monomial 2 3)` and quotient by algebraic rules (which is what `FreeAlgebra` does)
+* Quotient of generators: an approach similar to `FreeAlgebra`. This could represent `1 + 3x^2` as `add (monomial 0 1) (monomial 2 3)` and quotient by algebraic rules.
 
 The following outlines the computational behavior that `ι →₀ R` could have under these strategies
 
