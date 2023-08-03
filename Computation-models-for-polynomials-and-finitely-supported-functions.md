@@ -3,6 +3,7 @@ Today, `MvPolynomial` and `Polynomial` are both implemented in terms of `Finsupp
 * `Finsupp`
 * `Polynomial`
 * `MvPolynomial`
+* `Basis`
 
 are largely `noncomputable`.
 
