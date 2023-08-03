@@ -29,6 +29,7 @@ Algorithmically though it is inefficient as the `preSupport` set grows with each
 ## List of prior Zulip discussions
 
 * 2019-08-14 [timeout when working with ideal of polynomial ring](https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/timeout.20when.20working.20with.20ideal.20of.20polynomial.20ring): this thread mentions the main attempt to remove `decidable_eq`, but doesn't really justify the reason to.
+* 2022-08-14 [nonconstructive polynomials](https://leanprover.zulipchat.com/#narrow/stream/116395-maths/topic/nonconstructive.20polynomials)
 * [#5942 Add a DecidableEq instance for Polynomial](https://leanprover.zulipchat.com/#narrow/stream/144837-PR-reviews/topic/.235942.20Add.20a.20DecidableEq.20instance.20for.20Polynomial)
 
 ## List of relevant PRS
