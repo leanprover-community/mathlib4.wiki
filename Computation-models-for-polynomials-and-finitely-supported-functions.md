@@ -28,6 +28,7 @@ Algorithmically though it is inefficient as the `preSupport` set grows with each
 
 ## List of prior Zulip discussions
 
+* 2019-02-24 [free_comm_ring](https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/free_comm_ring/near/159268701): "I agree that `mv_polynomial` should have decidable_eq removed, but this isn't the only way to achieve that". This talks about the quotient approach a little.
 * 2019-08-14 [timeout when working with ideal of polynomial ring](https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/timeout.20when.20working.20with.20ideal.20of.20polynomial.20ring): this thread mentions the main attempt to remove `decidable_eq`, but doesn't really justify the reason to.
 * 2022-08-14 [nonconstructive polynomials](https://leanprover.zulipchat.com/#narrow/stream/116395-maths/topic/nonconstructive.20polynomials)
 * 2023-06-04 [Making a computable version of MvPolynomial.monomial](https://leanprover.zulipchat.com/#narrow/stream/217875-Is-there-code-for-X.3F/topic/Making.20a.20computable.20version.20of.20MvPolynomial.2Emonomial)
