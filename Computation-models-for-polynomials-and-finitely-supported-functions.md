@@ -29,3 +29,8 @@ Algorithmically though it is inefficient as the `preSupport` set grows with each
 ## List of prior Zulip discussions
 
 * [#5942 Add a DecidableEq instance for Polynomial](https://leanprover.zulipchat.com/#narrow/stream/144837-PR-reviews/topic/.235942.20Add.20a.20DecidableEq.20instance.20for.20Polynomial)
+
+## List of relevant PRS
+
+* [chore(data/mv_polynomial): use classical logic](https://github.com/leanprover-community/mathlib/pull/1391)
+* https://github.com/leanprover-community/mathlib/pull/1890
