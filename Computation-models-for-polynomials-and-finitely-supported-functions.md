@@ -23,7 +23,7 @@ The following outlines the computational behavior that `ι →₀ R` could have 
 | `support` | ✓ | `DecidableEq R` | `DecidableEq ι` `DecidableEq R` |
 | `+` | `DecidableEq ι` `DecidableEq R` | ✓ | ✓ |
 
-`DFinsupp` has the nice property of matching the computation model of `Pi.single` and `Function.support`.
+`DFinsupp` has the nice property of matching the computation model of `Pi` (via `Pi.single`, `Function.support`, and the usual arithmetic).
 Algorithmically though it is inefficient as the `preSupport` set grows with each operation.
 
 ## List of prior Zulip discussions
