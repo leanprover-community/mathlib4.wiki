@@ -30,6 +30,10 @@ Recall that `Polynomial`s are `ℕ →₀ R` with `ι = ℕ`, so `DecidableEq ι
 `DFinsupp` has the nice property of matching the computation model of `Pi` (via `Pi.single`, `Function.support`, and the usual arithmetic).
 Algorithmically though it is inefficient as the `preSupport` set grows with each operation.
 
+## Alternatives to computational models
+
+TODO: describe `norm_num`-style computation.
+
 ## List of prior Zulip discussions
 
 * 2019-02-24 [free_comm_ring](https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/free_comm_ring/near/159268701): "I agree that `mv_polynomial` should have decidable_eq removed, but this isn't the only way to achieve that". This talks about the quotient approach a little.
