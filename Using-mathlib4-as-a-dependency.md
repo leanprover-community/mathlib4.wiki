@@ -41,8 +41,8 @@ This should take insignificant time and not rebuild any mathlib files.
 
 Run these commands in sequence:
 ```
-lake update
 curl -L https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain -o lean-toolchain
+lake update
 lake exe cache get
 ```
 
