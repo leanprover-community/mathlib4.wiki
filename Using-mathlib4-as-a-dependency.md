@@ -4,10 +4,9 @@
 
 To start a new project that uses mathlib4 as a dependency, run
 ```
-lake +leanprover/lean4:nightly-2023-02-04 new <your_project_name> math
+lake +leanprover-community/mathlib4:lean-toolchain new <your_project_name> math
 ```
-(Despite the `+leanprover/lean4:nightly-2023-02-04` argument apparently referencing an old version of Lean,
-this will set the Lean version in your new project to match the current version used by mathlib4.)
+(note: this command requires `elan` 2.0.0 or newer)
 
 You now have a folder named `your_project_name` that contains a new Lake project.
 The `lakefile.lean` file is configured with the `mathlib4` dependency.
