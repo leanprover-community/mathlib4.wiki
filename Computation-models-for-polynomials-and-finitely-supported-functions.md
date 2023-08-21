@@ -22,7 +22,7 @@ The following table outlines the computational behavior that `ι →₀ R` could
 |--|--|--|--|--|
 | `f i` (aka `p.coeff i`) | ✓ | ✓ | ✓ | `DecidableEq ι` |
 | `single i r` (aka `X`) | `DecidableEq ι` `DecidableEq R` | `DecidableEq ι` | `DecidableEq ι` | ✓ |
-| `support` | ✓ | `DecidableEq ι` `DecidableEq R` | `DecidableEq R` | _ |
+| `support` | ✓ | `DecidableEq ι` `DecidableEq R` | `DecidableEq R` | `DecidableEq ι` `DecidableEq R` |
 | `+` | `DecidableEq ι` `DecidableEq R` | ✓ | `DecidableEq ι` | ✓ |
 
 Recall that `Polynomial`s are `ℕ →₀ R` with `ι = ℕ`, so `DecidableEq ι` is not at all a burden here.
