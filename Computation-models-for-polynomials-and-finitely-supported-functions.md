@@ -28,7 +28,7 @@ The following table outlines the computational behavior that `ι →₀ R` could
 Recall that `Polynomial`s are `ℕ →₀ R` with `ι = ℕ`, so `DecidableEq ι` is not at all a burden here.
 `MvPolynomial`s are `(σ →₀ ℕ) →₀ R` with `ι = σ →₀ ℕ`, so `DecidableEq ι` amounts to `DecidableEq σ`.
 
-`DFinsupp'` has the nice property of matching the computation model of `Pi` (via `Pi.single`, `Function.support`, and the usual arithmetic).
+`DFinsupp` has the nice property of matching the computation model of `Pi` (via `Pi.single`, `Function.support`, and the usual arithmetic).
 Algorithmically though it is inefficient as the `preSupport` set grows with each operation.
 
 ## Alternatives to computational models
