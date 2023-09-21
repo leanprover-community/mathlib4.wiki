@@ -42,6 +42,8 @@ TODO: describe `norm_num`-style computation.
 * 2022-08-14 [nonconstructive polynomials](https://leanprover.zulipchat.com/#narrow/stream/116395-maths/topic/nonconstructive.20polynomials)
 * 2023-06-04 [Making a computable version of MvPolynomial.monomial](https://leanprover.zulipchat.com/#narrow/stream/217875-Is-there-code-for-X.3F/topic/Making.20a.20computable.20version.20of.20MvPolynomial.2Emonomial)
 * [#5942 Add a DecidableEq instance for Polynomial](https://leanprover.zulipchat.com/#narrow/stream/144837-PR-reviews/topic/.235942.20Add.20a.20DecidableEq.20instance.20for.20Polynomial)
+* 2023-09-21
+[Computable degree-bound polynomials](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Computable.20degree-bound.20polynomials/near/392266572)
 
 ## List of relevant PRS
 
