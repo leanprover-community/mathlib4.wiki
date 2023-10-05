@@ -74,9 +74,9 @@ example : (True → p) → q → p ∧ q := by
 ## Specific tactic changes
 * Here is a list of [tactic translations from Lean 3 to Lean 4](https://github.com/madvorak/lean3-tactic-lean4)
 * Lean 3's `refine` is Lean 4's `refine'`.
-* Lean 3's `cases` is Lean 4's `cases'`
-* Lean 3's `induction` is Lean 4's `induction'`
-* The square brackets in `rw [h]` are mandatory
+* Lean 3's `cases` is Lean 4's `cases'`.
+* Lean 3's `induction` is Lean 4's `induction'`.
+* The square brackets in `rw [h]` are mandatory.
 * `split` has been removed. Use `constructor`.
 
 # Misc changes
