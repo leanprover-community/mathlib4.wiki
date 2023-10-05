@@ -30,7 +30,7 @@ def Option.str3 : Option Nat → String :=
     | none   => "none"
 ```
 * For infix notation like `+` you cannot use `(+)` or `(+ n)` anymore, instead use `(· + ·)` or `(· + n)`. The `·` (entered with `\.`, *not* `\cdot`) is an implicit lambda expression. The lambda expression will be inserted at the nearest enclosing parentheses (see [manual]).
-* `f $ x` has a new notation `f <| x` (although the old notation still works)
+* `f $ x` has a new notation `f <| x` (although the old notation still works).
 * Lean is whitespace sensitive. This generally means that you end a multi-line command (like `by`, `do`, `match`, the tactic mode `·`, ...) by unindenting the first line after the command. 
 ```lean
 example : (True → p) → q → p ∧ q := by
@@ -84,7 +84,7 @@ example : (True → p) → q → p ∧ q := by
 * `open_locale foo` is (roughly) replaced by `open scoped Foo`
 
 # Naming Conventions
-(This list is taken from [the porting wiki](https://github.com/leanprover-community/mathlib4/wiki/Porting-wiki#naming-convention). The instructions there might be more up to date in certain edge cases. There are also some examples on that page)
+(This list is taken from [the porting wiki](https://github.com/leanprover-community/mathlib4/wiki/Porting-wiki#naming-convention). The instructions there might be more up to date in certain edge cases. There are also some examples on that page.)
 
 1. Terms of `Prop`s (e.g. proofs, theorem names) are in `snake_case`.
 2. `Prop`s and `Type`s (or `Sort`) (inductive types, structures, classes) are in `UpperCamelCase`.
