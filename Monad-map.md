@@ -1,3 +1,6 @@
+A solid arrow from `A` to `B` means "when in the `A` Monad, anything in `B` can be called directly", i.e. there is a lift from B to A.
+A dotted arrow means that a function must be called to do so.
+ 
 ```mermaid
 graph TB
   TacticM["<a href='https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Elab.Tactic.TacticM'>TacticM</a>"]
