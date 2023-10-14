@@ -21,7 +21,7 @@ require mathlib from git
 ```
 Then run
 ```
-curl -L https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain -o lean-toolchain
+curl https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain -o lean-toolchain
 ```
 in order to set your project's Lean 4 version to the one used by mathlib4.
 
@@ -40,7 +40,7 @@ This should take insignificant time and not rebuild any mathlib files.
 
 Run these commands in sequence:
 ```
-curl -L https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain -o lean-toolchain
+curl https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain -o lean-toolchain
 lake update
 lake exe cache get
 ```
