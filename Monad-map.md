@@ -31,7 +31,9 @@ graph BT
   MetaM -. Lean.PrettyPrinter.delab .- DelabM;
   MetaM --> SimpM --> Simp.M;
   IO -. TermElabM.toIO .- TermElabM;
-  BaseIO --> IO & EIO;
+  BaseIO --> IO;
+  BaseIO -. EIO.toBaseIO .- EIO;
+  BaseIO --> EIO;
   IO -. IO.toEIO .-> EIO
   EIO -. EIO.toIO .-> IO
   IO --> CoreM;
