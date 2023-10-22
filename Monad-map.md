@@ -34,7 +34,7 @@ graph BT
   BaseIO --> IO;
   BaseIO -. EIO.toBaseIO .- EIO;
   BaseIO --> EIO;
-  IO -. IO.toEIO .-> EIO
+  EIO -. IO.toEIO .- IO
   EIO -. EIO.toIO .-> IO
   IO --> CoreM;
   IO -. CoreM.toIO .- CoreM;
