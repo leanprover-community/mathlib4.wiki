@@ -49,6 +49,14 @@ calc
 ```
 Note that this is whitespace-sensitive!
 
+* To define a term `my_term` of a structure `Struc` that expands other structures, say `preStruct_1`, `preStruct_2` and `preStruct_3` each with the corresponding constructors `preStruct_i.mk`, VSCode still proposes to build a skeleton of the structure under consideration. This gets totally unfolded, so if `preStruc_1` was itself extending several other structures, each with constructors `mk_11`, `mk_12`, ... `mk_13`, all the fields `mk_1i` appear and need to be filled. In order to directly pass a term of type `preStruct_1`, the new equivalent of the old syntax `{Struct:= _, ..preStruct_1}` is now
+```lean
+my_term : Struct A where
+   preStruct_2.mk := proof1
+   preStruct_3.mk := proof2
+   __ : preStruct_1 := proof3
+```
+The final line starts with two underscores (and no space between them) and if the type `preStruct_1` can be inferred by `proof3`, then the type-specification can be omitted.
 # Tactic changes
 
 ## Tactic block changes
