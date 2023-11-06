@@ -38,7 +38,17 @@ This should take insignificant time and not rebuild any mathlib files.
 
 ### Updating `mathlib4`
 
-Run these commands in sequence:
+#### In VS Code
+
+You can use the VS Code menu ∀ → Project Actions → Project: Update Dependency...:
+
+![](https://leanprover.zulipchat.com/user_uploads/3121/8AAn92qEkFd3aKWGKShNjmuV/image.png)
+
+and then click the "Update Lean Version" button if prompted.
+
+#### From the command line
+
+Run **all of these commands in sequence**:
 ```
 curl https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain -o lean-toolchain
 lake update
