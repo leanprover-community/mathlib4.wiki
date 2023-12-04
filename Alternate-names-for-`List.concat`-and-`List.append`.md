@@ -11,3 +11,4 @@ This follows on from ideas in:
 |--|--|--|--|--|
 | Lean | `List` | `cons x xs` | `concat xs x` | `append xs ys`
 | Python | `list` | `xs.insert(0, x)` (m) | `xs.append(x)` (m) | `operator.concat(xs, ys)`
+| Python | `deque` | `xs.appendleft(x)` (m) | `xs.appendright(x)` (m) | `operator.concat(xs, ys)`
