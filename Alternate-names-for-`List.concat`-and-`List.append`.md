@@ -16,6 +16,7 @@ Note that Lean's documentation is often inconsistent with its naming: e.g. a fun
 | Python | `deque` | `xs.appendleft(x)` (m) | `xs.appendright(x)` (m) | `operator.concat(xs, ys)`
 | PHP | `Array` | `array_unshift()` | `array_push()` | `array_merge($xs, $ys)` | `array_merge(...$xss)`
 | Cryptol | `Sequence` (size-dependent) | `[x] # xs` | `xs # [x]` | `(#)` (doc: "append"). | `join xss`
-| Haskell | List | `(:)` | `snoc` | `(++)` (doc: "append") | `concat`
-| Scala | List | `(::)` or, more generically, `(+:)` | `(:+)` | `(++)` or `(:::)` or `List.concat` | `List.flatten`
-| Scala | Array | `(+:)`, or `(+:=)` for (m) | `(:+)`, or `(:+=)` for (m) | `(++)` or `Array.concat` | `Array.flatten`
+| Haskell | `List` | `(:)` | `snoc` | `(++)` (doc: "append") | `concat`
+| Scala | `List` | `(::)` or, more generically, `(+:)` | `(:+)` | `(++)` or `(:::)` or `List.concat` | `List.flatten`
+| Scala | `Array` | `(+:)`, or `(+:=)` for (m) | `(:+)`, or `(:+=)` for (m) | `(++)` or `Array.concat` | `Array.flatten`
+| Rust | `Vec<n>` |`Vec::insert`, with argument `index` as 0  | `Vec::push`, docs describe as append. | `Vec::append` | `Vec::concat`
