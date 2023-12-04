@@ -14,4 +14,5 @@ This follows on from ideas in:
 | Python | `list` | `xs.insert(0, x)` (m) | `xs.append(x)` (m) | `operator.concat(xs, ys)`
 | Python | `deque` | `xs.appendleft(x)` (m) | `xs.appendright(x)` (m) | `operator.concat(xs, ys)`
 | PHP | `Array` | `array_unshift()` | `array_push()` | `array_merge()`
-| Cryptol | `Sequence` (size-dependent) | [x] # xs | xs # [x] | `(#)`, called "append" in documentation. | `join`
+| Cryptol | `Sequence` (size-dependent) | `[x] # xs` | `xs # [x]` | `(#)`, called "append" in documentation. | `join`
+| Haskell | List | `(:)` | `snoc` | `(++)` | `concat`
