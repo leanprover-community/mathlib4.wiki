@@ -11,7 +11,7 @@ Note that Lean's documentation is often inconsistent with its naming: e.g. a fun
 | Language | Type | `x :: xs` | `xs ++ [x]` | `xs ++ ys` | `xss[0] ++ xss[1] ++ ...`
 |--|--|--|--|--|--|
 | Lean | `List` | `cons x xs` | `concat xs x` | `append xs ys` | `join xss`
-| Lean | `Fin n -> X` | `cons x xs` | `snoc xs x` | `append xs ys`
+| Lean | `Fin n -> X` | `cons x xs` | `snoc xs x` | `append xs ys` | We don't seem to have this. See below.\*
 | Python | `list` | `xs.insert(0, x)` (m) | `xs.append(x)` (m) | `operator.concat(xs, ys)` (though `append` and `extend` also work)
 | Python | `deque` | `xs.appendleft(x)` (m) | `xs.appendright(x)` (m) | `operator.concat(xs, ys)`
 | PHP | `Array` | `array_unshift()` | `array_push()` | `array_merge($xs, $ys)` | `array_merge(...$xss)`
@@ -20,3 +20,8 @@ Note that Lean's documentation is often inconsistent with its naming: e.g. a fun
 | Scala | `List` | `(::)` or, more generically, `(+:)` | `(:+)` | `(++)` or `(:::)` or `List.concat` | `List.flatten`
 | Scala | `Array` | `(+:)`, or `(+:=)` for (m) | `(:+)`, or `(:+=)` for (m) | `(++)` or `Array.concat` | `Array.flatten`
 | Rust | `Vec<n>` |`Vec::insert`, with argument `index` as 0  | `Vec::push`, docs describe as append. | `Vec::append` | `Vec::concat`
+
+\*
+```def finJoin : (Fin n → Fin m → α) ≃ (Fin (n * m) → α) :=
+(Equiv.curry _ _ _).symm.trans ((finProdFinEquiv).arrowCongr (Equiv.refl _))
+```
