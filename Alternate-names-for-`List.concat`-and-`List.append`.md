@@ -21,7 +21,7 @@ Note that Lean's documentation is often inconsistent with its naming: e.g. a fun
 | Scala | `Array` | `(+:)`, or `(+:=)` for (m) | `(:+)`, or `(:+=)` for (m) | `(++)` or `Array.concat` | `Array.flatten`
 | Rust | `Vec<n>` |`Vec::insert`, with argument `index` as 0  | `Vec::push`, docs describe as append. | `Vec::append` | `Vec::concat`
 
-\*
-```def finJoin : (Fin n → Fin m → α) ≃ (Fin (n * m) → α) :=
+\*```
+def finJoin : (Fin n → Fin m → α) ≃ (Fin (n * m) → α) :=
 (Equiv.curry _ _ _).symm.trans ((finProdFinEquiv).arrowCongr (Equiv.refl _))
 ```
