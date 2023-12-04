@@ -1,0 +1,13 @@
+This follows on from ideas in:
+* https://leanprover.zulipchat.com/#narrow/stream/270676-lean4/topic/List.2Econcat.20and.20List.2Eappend/near/405811812
+* https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/append.20and.20concat/near/299602232
+
+
+## Comparison across languages
+
+(m) means "mutates in place"
+
+| Language | `x :: xs` | `xs ++ [x]` | `xs ++ ys`
+|--|--|--|
+| Lean `List` | `cons x xs` | `concat x xs` | `append xs ys`
+| Python | `xs.insert(0, x)` | `xs.append(x)` (m) | `operator.concat`
