@@ -7,12 +7,12 @@ This follows on from ideas in:
 
 (m) means "mutates in place"
 
-| Language | Type | `x :: xs` | `xs ++ [x]` | `xs ++ ys` | [xs] -> xss 
+| Language | Type | `x :: xs` | `xs ++ [x]` | `xs ++ ys` | `xss[0] ++ xss[1] ++ ...`
 |--|--|--|--|--|--|
-| Lean | `List` | `cons x xs` | `concat xs x` | `append xs ys` | `Lean.join`
+| Lean | `List` | `cons x xs` | `concat xs x` | `append xs ys` | `join xss`
 | Lean | `Fin n -> X` | `cons x xs` | `snoc xs x` | `append xs ys`
 | Python | `list` | `xs.insert(0, x)` (m) | `xs.append(x)` (m) | `operator.concat(xs, ys)` (though `append` and `extend` also work)
 | Python | `deque` | `xs.appendleft(x)` (m) | `xs.appendright(x)` (m) | `operator.concat(xs, ys)`
-| PHP | `Array` | `array_unshift()` | `array_push()` | `array_merge()`
-| Cryptol | `Sequence` (size-dependent) | `[x] # xs` | `xs # [x]` | `(#)` (doc: "append"). | `join`
+| PHP | `Array` | `array_unshift()` | `array_push()` | `array_merge($xs, $ys)` | `array_merge(...$xss)`
+| Cryptol | `Sequence` (size-dependent) | `[x] # xs` | `xs # [x]` | `(#)` (doc: "append"). | `join xss`
 | Haskell | List | `(:)` | `snoc` | `(++)` (doc: "append") | `concat`
