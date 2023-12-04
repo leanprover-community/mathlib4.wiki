@@ -7,7 +7,7 @@ This follows on from ideas in:
 
 (m) means "mutates in place"
 
-| Language | `x :: xs` | `xs ++ [x]` | `xs ++ ys`
-|--|--|--|
-| Lean `List` | `cons x xs` | `concat x xs` | `append xs ys`
-| Python | `xs.insert(0, x)` | `xs.append(x)` (m) | `operator.concat`
+| Language | Type | `x :: xs` | `xs ++ [x]` | `xs ++ ys`
+|--|--|--|--|--|
+| Lean | `List` `cons x xs` | `concat x xs` | `append xs ys`
+| Python | `list` | `xs.insert(0, x)` | `xs.append(x)` (m) | `operator.concat`
