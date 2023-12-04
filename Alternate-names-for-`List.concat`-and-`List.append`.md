@@ -10,17 +10,19 @@ Note that Lean's documentation is often inconsistent with its naming: e.g. a fun
 
 | Language | Type | `x :: xs` | `xs ++ [x]` | `xs ++ ys` | `xss[0] ++ xss[1] ++ ...`
 |--|--|--|--|--|--|
-| Lean | `List` | `cons x xs` | `concat xs x` | `append xs ys` | `join xss`
-| Lean | `Fin n -> X` | `cons x xs` | `snoc xs x` | `append xs ys` | We don't seem to have this. See below.\*
-| Python | `list` | `xs.insert(0, x)` (m) | `xs.append(x)` (m) | `operator.concat(xs, ys)` (though `append` and `extend` also work) | Various Pythonic ways to do this, no named function.
-| Python | `deque` | `xs.appendleft(x)` (m) | `xs.appendright(x)` (m) | `operator.concat(xs, ys)` | Various Pythonic ways to do this, no named function.
-| PHP | `Array` | `array_unshift()` | `array_push()` | `array_merge($xs, $ys)` | `array_merge(...$xss)`
-| Cryptol | `Sequence` (size-dependent) | `[x] # xs` | `xs # [x]` | `(#)` (doc: "append"). | `join xss`
-| Haskell | `List` | `(:)` | `snoc` | `(++)` (doc: "append") | `concat`
-| Scala | `List` | `(::)` or, more generically, `(+:)` | `(:+)` | `(++)` or `(:::)` or `List.concat` | `List.flatten`
-| Scala | `Array` | `(+:)`, or `(+:=)` for (m) | `(:+)`, or `(:+=)` for (m) | `(++)` or `Array.concat` | `Array.flatten`
-| Rust | `Vec<n>` |`Vec::insert`, with argument `index` as 0  | `Vec::push`, docs describe as append. | `Vec::append` | `Vec::concat`
-| F# | `List` | `List.insertAt 0` | `List.insertAt (List.length)` | `List.append` | `List.concat`
+| Lean | `List` | `cons x xs` | `concat xs x` | `append xs ys` | `join xss`|
+| Lean | `Fin n -> X` | `cons x xs` | `snoc xs x` | `append xs ys` | We don't seem to have this. See below.\*|
+| Python | `list` | `xs.insert(0, x)` (m) | `xs.append(x)` (m) | `operator.concat(xs, ys)` (though `append` and `extend` also work) | Various Pythonic ways to do this, no named function.|
+| Python | `deque` | `xs.appendleft(x)` (m) | `xs.appendright(x)` (m) | `operator.concat(xs, ys)` | Various Pythonic ways to do this, no named function.|
+| PHP | `Array` | `array_unshift()` | `array_push()` | `array_merge($xs, $ys)` | `array_merge(...$xss)`|
+| Cryptol | `Sequence` (size-dependent) | `[x] # xs` | `xs # [x]` | `(#)` (doc: "append"). | `join xss`|
+| Haskell | `List` | `(:)` | `snoc` | `(++)` (doc: "append") | `concat`|
+| Scala | `List` | `(::)` or, more generically, `(+:)` | `(:+)` | `(++)` or `(:::)` or `List.concat` | `List.flatten`|
+| Scala | `Array` | `(+:)`, or `(+:=)` for (m) | `(:+)`, or `(:+=)` for (m) | `(++)` or `Array.concat` | `Array.flatten`|
+| Rust | `Vec<n>` |`Vec::insert`, with argument `index` as 0  | `Vec::push`, docs describe as append. | `Vec::append` | `Vec::concat`|
+| F# | `List` | `List.insertAt 0` | `List.insertAt (List.length)` | `List.append` | `List.concat`|
+
+
 
 \* This is how we could do join for tuples. But I don't believe we have it currently.
 ```
