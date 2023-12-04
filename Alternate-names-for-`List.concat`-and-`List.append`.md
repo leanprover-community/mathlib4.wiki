@@ -9,5 +9,5 @@ This follows on from ideas in:
 
 | Language | Type | `x :: xs` | `xs ++ [x]` | `xs ++ ys`
 |--|--|--|--|--|
-| Lean | `List` | `cons x xs` | `concat x xs` | `append xs ys`
-| Python | `list` | `xs.insert(0, x)` | `xs.append(x)` (m) | `operator.concat`
+| Lean | `List` | `cons x xs` | `concat xs x` | `append xs ys`
+| Python | `list` | `xs.insert(0, x)` (m) | `xs.append(x)` (m) | `operator.concat(xs, ys)`
