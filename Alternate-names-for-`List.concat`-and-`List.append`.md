@@ -2,7 +2,7 @@ This follows on from ideas in:
 * https://leanprover.zulipchat.com/#narrow/stream/270676-lean4/topic/List.2Econcat.20and.20List.2Eappend/near/405811812
 * https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/append.20and.20concat/near/299602232
 
-Note that Lean's documentation is often inconsistent with its naming: e.g. a function called `concat` is said to append, a function called `append` is said to perform concaternation.
+Note that Lean's documentation is often inconsistent with its naming: e.g. a function called `concat` is said to append, a function called `append` is said to perform concatenation.
 
 ## Comparison across languages
 
