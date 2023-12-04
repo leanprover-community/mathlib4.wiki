@@ -17,4 +17,4 @@ This follows on from ideas in:
 | Cryptol | `Sequence` (size-dependent) | `[x] # xs` | `xs # [x]` | `(#)` (doc: "append"). | `join xss`
 | Haskell | List | `(:)` | `snoc` | `(++)` (doc: "append") | `concat`
 | Scala | List | `(::)` or, more generically, `(+:)` | `(:+)` | `(++)` or `(:::)` or `List.concat` | `List.flatten`
-| Scala | Array | `(+:)`, or `(+:=)` mutably | `(:+)`, or `(:+=)` mutably | `(++)` or Array.concat | `Array.flatten`
+| Scala | Array | `(+:)`, or `(+:=)` for (m) | `(:+)`, or `(:+=)` for (m) | `(++)` or `Array.concat` | `Array.flatten`
