@@ -21,7 +21,7 @@ Note that Lean's documentation is often inconsistent with its naming: e.g. a fun
 | Scala | `Array` | `(+:)`, or `(+:=)` for (m) | `(:+)`, or `(:+=)` for (m) | `(++)` or `Array.concat` | `Array.flatten`|
 | Rust | `Vec<n>` |`Vec::insert`, with argument `index` as 0  | `Vec::push`, docs describe as append. | `Vec::append` | `Vec::concat`|
 | F# | `List` | `List.insertAt 0` | `List.insertAt (List.length)` | `List.append` | `List.concat`|
-
+| Common Lisp | `List` | `cons` | ? | `append`, `nconc` (m) | `(reduce #'append xss)`|
 
 
 \* This is how we could do join for tuples. But I don't believe we have it currently.
