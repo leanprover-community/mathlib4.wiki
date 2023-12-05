@@ -12,7 +12,7 @@ Note that Lean's documentation is often inconsistent with its naming: e.g. a fun
 |--|--|--|--|--|--|
 | Lean | `List` | `cons x xs` | `concat xs x` | `append xs ys` | `join xss`|
 | Lean | `Fin n -> X` | `cons x xs` | `snoc xs x` | `append xs ys` | We don't seem to have this. See below.\*|
-| Lean | `Array` | `xs.insertAt! 0 x | `xs.push x` | `append xs ys` | `xss.flatten` and `xss.join` (duplication) |
+| Lean | `Array` | `xs.insertAt! 0 x` | `xs.push x` | `append xs ys` | `xss.flatten` and `xss.join` (duplication) |
 | Python | `list` | `xs.insert(0, x)` (m) | `xs.append(x)` (m) | `operator.concat(xs, ys)` (though `append` and `extend` also work) | Various Pythonic ways to do this, no named function.|
 | Python | `deque` | `xs.appendleft(x)` (m) | `xs.appendright(x)` (m) | `operator.concat(xs, ys)` | Various Pythonic ways to do this, no named function.|
 | PHP | `Array` | `array_unshift()` | `array_push()` | `array_merge($xs, $ys)` | `array_merge(...$xss)`|
