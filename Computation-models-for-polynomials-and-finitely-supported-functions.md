@@ -44,6 +44,7 @@ TODO: describe `norm_num`-style computation.
 * [#5942 Add a DecidableEq instance for Polynomial](https://leanprover.zulipchat.com/#narrow/stream/144837-PR-reviews/topic/.235942.20Add.20a.20DecidableEq.20instance.20for.20Polynomial)
 * 2023-09-21
 [Computable degree-bound polynomials](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Computable.20degree-bound.20polynomials/near/392266572)
+* 2023-12-09 [Removing classicality from `single` and `update` for `#eval`ing `fun₀` notation](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Removing.20classicality.20from.20.60Finsupp.2Esingle.60.20and.20.60Finsupp.2E.2E.2E.2E)
 
 ## List of relevant PRS
 
