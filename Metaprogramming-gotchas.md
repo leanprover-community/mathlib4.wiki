@@ -43,3 +43,9 @@ Tactics that fail to do this end up with crazy tactic states containing metavari
 # Forgetting to revert the mvar state on error when recovering
 
 This is a more subtle error. Tactics generally have side effects, for example through `isDefEq`, which can set mvars, but if the tactic forgets to revert the mvar state on error, then it can't safely recover from that error itself. Use tools like `observing?`.
+
+# `assign`ing a metavariable without `isDefEq` on the metavariable's type
+
+Let's say you have a metavariable `m : MVarId` and you know that `x : Expr` is an expression that would unify with `m`. Is it safe to just do `m.assign x` and skip the `isDefEq` check? No, it's not. You *must* be sure there has been code equivalent to `isDefEq (← m.getType) (← inferType x)` already. Metavariables have types that can themselves be metavariables (or otherwise contain metavariables), and this is an essential step to ensure that these metavariables are assigned. The `Lean.MVarId.assign` function is very low level: it merely assigns the metavariable.
+
+A safer alternative to `Lean.MVarId.assign` is from std, the `Lean.MVarId.assignIfDefeq` function, which does this `isDefEq` check. It is also fine using `Lean.MVarId.assign` after functions such as `elabTermEnsuringType`, if the provided expected type is the metavariable, since such functions do the `isDefEq` check.
