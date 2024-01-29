@@ -80,7 +80,7 @@ example : (True → p) → q → p ∧ q := by
 * Certain new Lean 4 tactics (like `refine` and `calc`) treat `_` and `?_` differently. `_` should be used for implicit arguments that can be figured out by the elaborator. `?_` should be used for underscores that produce a new subgoal. You can name these subgoals using `?myName` instead of `?_`.
 
 ## Specific tactic changes
-* Here is a list of [tactic translations from Lean 3 to Lean 4](https://github.com/madvorak/lean3-tactic-lean4)
+Here is a list of [tactic translations from Lean 3 to Lean 4](https://github.com/madvorak/lean3-tactic-lean4).
 * Lean 3's `refine` is Lean 4's `refine'`.
 * Lean 3's `cases` is Lean 4's `cases'`.
 * Lean 3's `induction` is Lean 4's `induction'`.
