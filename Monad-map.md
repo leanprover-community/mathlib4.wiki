@@ -6,21 +6,20 @@ This diagram is ordered from bottom to top, with simpler monads at the bottom an
  
 ```mermaid
 graph BT
-  TacticM["<a href='https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Elab.Tactic.TacticM'>TacticM</a>"]
-  TermElabM["<a href='https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Elab.Term.TermElabM'>TermElabM</a>"]
-  MetaM["<a href='https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Meta.MetaM'>MetaM</a>"]
-  CoreM["<a href='https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Core.CoreM'>CoreM</a>"]
-  EIO["<a href='https://leanprover-community.github.io/mathlib4_docs/search?q=EIO'>EIO</a>"]
-  IO["<a href='https://leanprover-community.github.io/mathlib4_docs/search?q=IO'>IO</a>"]
-  RequestM["<a href='https://leanprover-community.github.io/mathlib4_docs/search?q=RequestM'>RequestM</a>"]
-  DelabM["<a href='https://leanprover-community.github.io/mathlib4_docs/search?q=DelabM'>DelabM</a>"]
-  IO["<a href='https://leanprover-community.github.io/mathlib4_docs/search?q=IO'>IO</a>"]
-  BaseIO["<a href='https://leanprover-community.github.io/mathlib4_docs/search?q=BaseIO'>BaseIO</a>"]
-  CommandElabM["<a href='https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Elab.Command.CommandElabM'>CommandElabM</a>"]
-  SimpM["<a href='https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Meta.Simp.SimpM'>SimpM</a>"]
-  Simp.M["<a href='https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Meta.Simp.Simp.M'>Simp.M</a>"]
-  FrontendM["<a href='https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Elab.Frontend.FrontendM'>FrontendM</a>"]
-
+  TacticM
+  TermElabM
+  MetaM
+  CoreM
+  EIO
+  IO
+  RequestM
+  DelabM
+  IO
+  BaseIO
+  CommandElabM
+  SimpM
+  Simp.M
+  FrontendM
 
   TermElabM --> TacticM;
   CoreM --> MetaM;
@@ -49,6 +48,21 @@ graph BT
   FrontendM -. runCommandElabM .- CommandElabM;
   RequestM -. runCoreM .- CoreM;
   CommandElabM -. liftCoreM .- CoreM;
+
+  click TacticM href "https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Elab.Tactic.TacticM" _blank
+  click TermElabM href "https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Elab.Term.TermElabM" _blank
+  click MetaM href "https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Meta.MetaM" _blank
+  click CoreM href "https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Core.CoreM" _blank
+  click EIO href "https://leanprover-community.github.io/mathlib4_docs/search?q=EIO" _blank
+  click IO href "https://leanprover-community.github.io/mathlib4_docs/search?q=IO" _blank
+  click RequestM href "https://leanprover-community.github.io/mathlib4_docs/search?q=RequestM" _blank
+  click DelabM href "https://leanprover-community.github.io/mathlib4_docs/search?q=DelabM" _blank
+  click IO href "https://leanprover-community.github.io/mathlib4_docs/search?q=IO" _blank
+  click BaseIO href "https://leanprover-community.github.io/mathlib4_docs/search?q=BaseIO" _blank
+  click CommandElabM href "https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Elab.Command.CommandElabM" _blank
+  click SimpM href "https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Meta.Simp.SimpM" _blank
+  click Simp.M href "https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Meta.Simp.Simp.M" _blank
+  click FrontendM href "https://leanprover-community.github.io/mathlib4_docs/search?q=Lean.Elab.Frontend.FrontendM" _blank
 ```
  
 Note that `IO` and `EIO` are taken to each other by the functions `IO.toEIO` and `EIO.toIO`, neither of which is a lift, so in this case, the top-to-bottom directionality of dotted lines isn't meaningful.
