@@ -24,24 +24,24 @@ graph BT
   TermElabM --> TacticM;
   CoreM --> MetaM;
   IO --> FrontendM & CommandElabM & RequestM;
-  MetaM -. TermElabM.run ..- TermElabM;
+  MetaM -. "TermElabM.run" ..- TermElabM;
   MetaM --> TermElabM;
   MetaM --> DelabM;
-  MetaM -. Lean.PrettyPrinter.delab .- DelabM;
+  MetaM -. "Lean.PrettyPrinter.delab" .- DelabM;
   MetaM --> SimpM --> Simp.M;
-  IO -. TermElabM.toIO .- TermElabM;
+  IO -. "TermElabM.toIO" .- TermElabM;
   BaseIO --> IO;
-  BaseIO -. EIO.toBaseIO .- EIO;
+  BaseIO -. "EIO.toBaseIO" .- EIO;
   BaseIO --> EIO;
-  EIO -. IO.toEIO .- IO
-  EIO -. EIO.toIO .-> IO
+  EIO -. "IO.toEIO" .- IO
+  EIO -. "EIO.toIO" .-> IO
   IO --> CoreM;
-  IO -. CoreM.toIO .- CoreM;
-  IO -. MetaM.toIO .- MetaM;
-  EIO -. CoreM.run .- CoreM;
-  MetaM -. StateRefT'.run .- Simp.M;
-  TermElabM -. Lean.Elab.Tactic.run .- TacticM;
-  CoreM -. MetaM.run .- MetaM;
+  IO -. "CoreM.toIO" .- CoreM;
+  IO -. "MetaM.toIO" .- MetaM;
+  EIO -. "CoreM.run" .- CoreM;
+  MetaM -. "StateRefT'.run" .- Simp.M;
+  TermElabM -. "Lean.Elab.Tactic.run" .- TacticM;
+  CoreM -. "MetaM.run" .- MetaM;
   RequestM -. runCommandElabM .- CommandElabM;
   RequestM -. runTermElabM .- TermElabM;
   CommandElabM -.-|runTermElabM, liftTermElabM| TermElabM;
