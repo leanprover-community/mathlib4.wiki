@@ -6,48 +6,48 @@ This diagram is ordered from bottom to top, with simpler monads at the bottom an
  
 ```mermaid
 graph BT
-  TacticM["<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Elab.Tactic.TacticM#doc'>TacticM</a>"]
-  TermElabM["<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Elab.Term.TermElabM#doc'>TermElabM</a>"]
-  MetaM["<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Meta.MetaM#doc'>MetaM</a>
+  TacticM["<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Tactic/Basic.html#Lean.Elab.Tactic.TacticM'>TacticM</a>"]
+  TermElabM["<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Term.html#Lean.Elab.Term.TermElabM'>TermElabM</a>"]
+  MetaM["<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Meta/Basic.html#Lean.Meta.MetaM'>MetaM</a>
 "]
-  CoreM["<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Core.CoreM#doc'>CoreM</a>
+  CoreM["<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/CoreM.html#Lean.Core.CoreM'>CoreM</a>
 "]
-  EIO["<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=EIO#doc'>EIO</a>"]
-  IO["<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IO#doc'>IO</a>"]
-  RequestM["<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Server.RequestM#doc'>RequestM</a>"]
-  DelabM["<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.PrettyPrinter.Delaborator.DelabM#doc'>DelabM</a>"]
-  BaseIO["<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=BaseIO#doc'>BaseIO</a>"]
-  CommandElabM["<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Elab.Command.CommandElabM#doc'>CommandElabM</a>"]
-  SimpM["<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Meta.Simp.SimpM#doc'>SimpM</a>"]
-  FrontendM["<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Elab.Frontend.FrontendM#doc'>FrontendM</a>"]
+  EIO["<a href='https://leanprover-community.github.io/mathlib4_docs/Init/System/IO.html#EIO'>EIO</a>"]
+  IO["<a href='https://leanprover-community.github.io/mathlib4_docs/Init/System/IO.html#IO'>IO</a>"]
+  RequestM["<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Server/Requests.html#Lean.Server.RequestM'>RequestM</a>"]
+  DelabM["<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/PrettyPrinter/Delaborator/Basic.html#Lean.PrettyPrinter.Delaborator.DelabM'>DelabM</a>"]
+  BaseIO["<a href='https://leanprover-community.github.io/mathlib4_docs/Init/System/IO.html#BaseIO'>BaseIO</a>"]
+  CommandElabM["<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Command.html#Lean.Elab.Command.CommandElabM'>CommandElabM</a>"]
+  SimpM["<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Meta/Tactic/Simp/Types.html#Lean.Meta.Simp.SimpM'>SimpM</a>"]
+  FrontendM["<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Frontend.html#Lean.Elab.Frontend.FrontendM'>FrontendM</a>"]
 
   TermElabM --> TacticM;
   CoreM --> MetaM;
   IO --> FrontendM & CommandElabM & RequestM;
-  MetaM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Elab.Term.TermElabM.run#doc'>TermElabM.run</a>" ..- TermElabM;
+  MetaM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Term.html#Lean.Elab.Term.TermElabM.run'>TermElabM.run</a>" ..- TermElabM;
   MetaM --> TermElabM;
   MetaM --> DelabM;
-  MetaM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.PrettyPrinter.delab#doc'>PrettyPrinter.delab</a>" .- DelabM;
+  MetaM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/PrettyPrinter/Delaborator/Basic.html#Lean.PrettyPrinter.delab'>PrettyPrinter.delab</a>" .- DelabM;
   MetaM --> SimpM;
-  IO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Elab.Term.TermElabM.toIO#doc'>TermElabM.toIO</a>" .- TermElabM;
+  IO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Term.html#Lean.Elab.Term.TermElabM.toIO'>TermElabM.toIO</a>" .- TermElabM;
   BaseIO --> IO;
-  BaseIO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=EIO.toBaseIO#doc'>EIO.toBaseIO</a>" .- EIO;
+  BaseIO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Init/System/IO.html#EIO.toBaseIO'>EIO.toBaseIO</a>" .- EIO;
   BaseIO --> EIO;
-  EIO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IO.toEIO#doc'>IO.toEIO</a>" .- IO
-  EIO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=EIO.toIO#doc'>EIO.toIO</a>" .-> IO
+  EIO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Init/System/IO.html#IO.toEIO'>IO.toEIO</a>" .- IO
+  EIO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Init/System/IO.html#EIO.toIO'>EIO.toIO</a>" .-> IO
   IO --> CoreM;
-  IO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Core.CoreM.toIO#doc'>CoreM.toIO</a>" .- CoreM;
-  IO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Meta.MetaM.toIO#doc'>MetaM.toIO</a>" .- MetaM;
-  EIO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Core.CoreM.run#doc'>CoreM.run</a>" .- CoreM;
-  MetaM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=StateRefT'.run'>StateRefT#doc'.run</a>" .- SimpM;
-  TermElabM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Elab.Tactic.run#doc'>Tactic.run</a>" .- TacticM;
-  CoreM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Meta.MetaM.run#doc'>MetaM.run</a>" .- MetaM;
-  RequestM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Server.RequestM.runCommandElabM#doc'>RequestM.runCommandElabM</a>" .- CommandElabM;
-  RequestM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Server.RequestM.runTermElabM#doc'>RequestM.runTermElabM</a>" .- TermElabM;
-  CommandElabM -.-|"<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Elab.Command.liftTermElabM#doc'>liftTermElabM</a>"| TermElabM;
-  FrontendM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Elab.Frontend.runCommandElabM#doc'>Frontend.runCommandElabM</a>" .- CommandElabM;
-  RequestM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Server.RequestM.runCoreM#doc'>RequestM.runCoreM</a>" .- CoreM;
-  CommandElabM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Lean.Elab.Command.liftCoreM#doc'>liftCoreM</a>" .- CoreM;
+  IO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/CoreM.html#Lean.Core.CoreM.toIO'>CoreM.toIO</a>" .- CoreM;
+  IO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Meta/Basic.html#Lean.Meta.MetaM.toIO'>MetaM.toIO</a>" .- MetaM;
+  EIO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/CoreM.html#Lean.Core.CoreM.run'>CoreM.run</a>" .- CoreM;
+  MetaM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Init/Control/StateRef.html#StateRefT'.run'>StateRefT'.run</a>" .- SimpM;
+  TermElabM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Tactic/Basic.html#Lean.Elab.Tactic.run'>Tactic.run</a>" .- TacticM;
+  CoreM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Meta/Basic.html#Lean.Meta.MetaM.run'>MetaM.run</a>" .- MetaM;
+  RequestM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Server/Requests.html#Lean.Server.RequestM.runCommandElabM'>RequestM.runCommandElabM</a>" .- CommandElabM;
+  RequestM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Server/Requests.html#Lean.Server.RequestM.runTermElabM'>RequestM.runTermElabM</a>" .- TermElabM;
+  CommandElabM -.-|"<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Command.html#Lean.Elab.Command.runTermElabM'>runTermElabM</a>, <a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Command.html#Lean.Elab.Command.liftTermElabM'>liftTermElabM</a>"| TermElabM;
+  FrontendM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Frontend.html#Lean.Elab.Frontend.runCommandElabM'>Frontend.runCommandElabM</a>" .- CommandElabM;
+  RequestM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Server/Requests.html#Lean.Server.RequestM.runCoreM'>RequestM.runCoreM</a>" .- CoreM;
+  CommandElabM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Command.html#Lean.Elab.Command.liftCoreM'>liftCoreM</a>" .- CoreM;
 ```
 
 Note that `IO` and `EIO` are taken to each other by the functions `IO.toEIO` and `EIO.toIO`, neither of which is a lift, so in this case, the top-to-bottom directionality of dotted lines isn't meaningful.
