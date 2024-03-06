@@ -52,4 +52,4 @@ graph BT
 
 Note that `IO` and `EIO` are taken to each other by the functions `IO.toEIO` and `EIO.toIO`, neither of which is a lift, so in this case, the top-to-bottom directionality of dotted lines isn't meaningful.
 
-Many application-specific monads are defined in terms of monad transformers on top of typical metaprogramming monads; for example, in addition to `Simp.M`, we have `SimpAll.M`, and many others. Instead of having dedicated functions to return to the monad they're defined on top of, many of these simply use the function given by the monad transformer, e.g. `StateRefT'.run` for `Simp.M` to return to the `MetaM` monad it is built on top of. `Simp.M` is given here as an example.
+Many application-specific monads are defined in terms of monad transformers on top of typical metaprogramming monads; for example, in addition to `SimpM`, we have `SimpAll.M`, and many others. Instead of having dedicated functions to `run` in the monad they're defined on top of, many of these simply use the function given by the monad transformer, e.g. `StateRefT'.run` for `SimpM` to return to the `MetaM` monad. `SimpM` is given here as an example.
