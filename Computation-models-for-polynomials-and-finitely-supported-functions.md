@@ -46,6 +46,7 @@ TODO: describe `norm_num`-style computation.
 [Computable degree-bound polynomials](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Computable.20degree-bound.20polynomials/near/392266572)
 * 2023-12-09 [Removing classicality from `single` and `update` for `#eval`ing `fun₀` notation](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Removing.20classicality.20from.20.60Finsupp.2Esingle.60.20and.20.60Finsupp.2E.2E.2E.2E)
 * 2024-02-20 [Why is `Polynomial` noncomputable?](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Why.20is.20.60Polynomial.60.20noncomputable.3F/near/422258586)
+* 2024-04-26 [rfl for finite sets](https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/rfl.20for.20finite.20sets/near/435658306) (of `Polynomial`s)
 
 ## List of relevant PRS
 
