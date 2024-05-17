@@ -30,7 +30,7 @@ Often tactics actually want to do pattern matching up to reducible defeq. What `
 
 # Forgetting to wrap the tactic in `withMainContext`
 
-Part of the metaprogramming state is the current local context. This is used for anything that needs to evaluate an fvar, for example `inferType`, `isDefEq`, etc. Tactics that fail to set the local context (for example with `withMainContext`) will have errors such as *insert error here*
+Part of the metaprogramming state is the current local context. This is used for anything that needs to evaluate an fvar, for example `inferType`, `isDefEq`, etc. Tactics that fail to set the local context (for example with `withMainContext`) will have errors such as `unknown free variable '_fvar.1286'`.
 
 # Forgetting to complete elaboration by synthesizing pending synthetic metavariables
 
