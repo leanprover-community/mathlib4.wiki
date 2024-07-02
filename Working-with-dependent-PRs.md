@@ -70,6 +70,8 @@ gitGraph
 
 ## Approach 1: merge<sup>2</sup>
 
+TODO: recover from https://leanprover.zulipchat.com/#narrow/stream/113489-new-members/topic/Dependent.20PR.20-.20merge.20conflict/near/277015458
+
 Recreate the deleted branch, and `git merge the-copy-of-feature1`.  This merge should go through cleanly, but if it doesn't you should choose all the changes from master (TODO: what's the command for this?).
 
 ```mermaid
