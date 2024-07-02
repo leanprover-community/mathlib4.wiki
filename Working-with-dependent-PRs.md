@@ -70,8 +70,7 @@ gitGraph
 
 ## Approach 1: merge<sup>2</sup>
 
-Recreate the deleted branch, and `git merge master`.  This merge should go through cleanly, but if it doesn't you should choose all the changes from master (TODO: what's the command for this?).
-
+Recreate the deleted branch, and `git merge the-copy-of-feature1`.  This merge should go through cleanly, but if it doesn't you should choose all the changes from master (TODO: what's the command for this?).
 
 ```mermaid
 %%{init: { 'logLevel': 'debug', 'theme': 'base', 'gitGraph': {'showBranches': true, 'showCommitLabel':true,'mainBranchName': 'master'}} }%%
@@ -88,9 +87,10 @@ gitGraph
    commit
    commit id: "someone-elses-feature1"
    commit id: "feature-1" type: HIGHLIGHT
-   commit id: "someone-elses-feature2"
    checkout feature-1
    merge master
+   checkout master
+   commit id: "someone-elses-feature2"
 ```
 
 Checkout your `feature-2` branch, and `git merge feature-1`. This merge will contain only the actual conflicts
@@ -110,9 +110,10 @@ gitGraph
    commit
    commit id: "someone-elses-feature1"
    commit id: "feature-1" type: HIGHLIGHT
-   commit id: "someone-elses-feature2"
    checkout feature-1
    merge master
+   checkout master
+   commit id: "someone-elses-feature2"
    checkout feature-2
    merge feature-1
 ```
