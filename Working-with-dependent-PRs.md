@@ -26,6 +26,25 @@ gitGraph
    commit
 ```
 
+Then your first PR gets some changes in review
+
+```mermaid
+%%{init: { 'logLevel': 'debug', 'theme': 'base', 'gitGraph': {'showBranches': true, 'showCommitLabel':true,'mainBranchName': 'master'}} }%%
+gitGraph
+   commit
+   branch feature-1
+   commit
+   commit
+   commit
+   branch feature-2
+   commit
+   commit
+   checkout feature-1
+   commit
+   commit
+```
+
+
 Then your first PR gets `bors merge`d and squashed into a commit on `staging`
 
 ```mermaid
@@ -35,10 +54,13 @@ gitGraph
    branch feature-1
    commit
    commit
-   commit type: HIGHLIGHT
+   commit
    branch feature-2
    commit
    commit
+   checkout feature-1
+   commit
+   commit type: HIGHLIGHT
    checkout master
    commit
    branch staging
@@ -57,10 +79,13 @@ gitGraph
    branch "feature-1 (deleted)"
    commit
    commit
-   commit type: HIGHLIGHT
+   commit
    branch feature-2
    commit
    commit
+   checkout "feature-1 (deleted)"
+   commit
+   commit type: HIGHLIGHT
    checkout master
    commit
    commit id: "someone-elses-feature1"
@@ -85,6 +110,9 @@ gitGraph
    branch feature-2
    commit
    commit
+   checkout feature-1
+   commit
+   commit type: HIGHLIGHT
    checkout master
    commit
    commit id: "someone-elses-feature1"
@@ -108,6 +136,9 @@ gitGraph
    branch feature-2
    commit
    commit
+   checkout feature-1
+   commit
+   commit type: HIGHLIGHT
    checkout master
    commit
    commit id: "someone-elses-feature1"
@@ -132,6 +163,8 @@ gitGraph
    commit
    commit
    commit type: HIGHLIGHT
+   commit
+   commit
    checkout master
    commit
    commit id: "someone-elses-feature1"
