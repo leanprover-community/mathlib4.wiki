@@ -7,7 +7,7 @@ The standard references are [Lean 4 Metaprogramming book](https://github.com/art
 ## General monadology
 
 The abstract [Monad](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Monad) `m` is built out of two operations, `(>>=)` (also known as `bind`) and `pure`.
-These have the signature `(>>=) : m α → (α → m β) → m β` and `return : α → m α`.
+These have the signature `(>>=) : m α → (α → m β) → m β` and `pure : α → m α`.
 Thinking about monads as types carrying around state, the bind operation takes a stateful variable `a : m α` function `f : α → m β`,
 'unpacks' `a`, inserts it into `f` and combines the state and `pure` just takes a value and 'packs' it into the monad.
 
