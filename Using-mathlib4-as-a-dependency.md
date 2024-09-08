@@ -36,7 +36,7 @@ in order to set your project's Lean 4 version to the one used by mathlib4.
 In order to save time compiling all of mathlib and its dependencies, run `lake exe cache get`.
 This should output a line like
 ```
-Decompressing 2342 file(s)
+Decompressing 5000 file(s)
 ```
 with a similar or larger number.
 Now try adding `import Mathlib` or a more specific import to a project file.
