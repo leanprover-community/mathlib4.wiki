@@ -4,9 +4,11 @@ There are many latent bugs in mathlib's tactic implementations. Tactics have bee
 
 # Forgetting `instantiateMVars`
 
-Lean expressions can contain mvars ("metavariables"), which contain an id that points to a table containing what the mvar can be replaced with (if anything). The `instantiateMVars` function takes an expression and recursively replaces mvars with what they stand for.
+Lean expressions can contain mvars ("metavariables"), which are IDs that points into a table containing what the mvar has been assigned to and can be replaced with (if anything). The `instantiateMVars` function takes an expression and recursively replaces mvars with what they stand for.
 
-Generally, you cannot assume an Expr handed to you has its mvars fully instantiated. Meta code that does pattern matching on mvars either needs to use Qq (which uses defeq checks during pattern matching) or otherwise `instantiateMVars` before matching. This is because the `match` expression just sees an mvar -- it won't instantiate them automatically.
+Generally, you cannot assume an Expr handed to you has its mvars fully instantiated. Meta code that does pattern matching on mvars either needs to use Qq (which uses defeq checks during pattern matching) or otherwise `instantiateMVars` before matching. For example, when `match`ing expressions for certain patterns, the pattern might not match becausee the `match` expression just sees an mvar -- it won't instantiate them automatically.
+
+For tactics that want to instantiate all metavariables for a given goal, they can use `instantiateMVarDeclMVars`.
 
 # Forgetting to clean up metadata or annotations
 
