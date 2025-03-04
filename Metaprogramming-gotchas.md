@@ -55,3 +55,9 @@ The `Lean.MVarId.assignIfDefeq` function from std is a safer alternative to `Lea
 # Using `withLocalDecl` instead of `forallBoundedTelescope e (some 1)` for instances
 
 The fundamental pattern for handling the locally nameless lambda calculus is that, given `.forallE n t b i`, you do `withLocalDecl n t b fun v => ... b.instantiate1 v ...` to turn the bvar into an fvar in the body. However, if `t` is a class, this does not add an instance to the local instance cache. If you are relying on instances, then you should do `forallBoundedTelescope e (some 1) fun vs b => let v := vs[0]!; ...` since this function (like all telescope functions) is responsible for maintaining the local instance cache.
+
+# Forgetting `withoutRecover` when using `evalTactic`
+
+Tactics might use the high-level `evalTactic` interface to evaluate tactic scripts, rather than use the lower-level tactic interface. Often, these tactic scripts do not include any user input. They are written in a way where the tactic expects the script to succeed. Or, at least, if there are errors, the entire tactic should fail rather than leave things in some intermediate state.
+
+To this end, it's important to wrap these tactic scripts in `withoutRecover`. This disables error correction features that are useful to users who are writing tactic proofs (like for example inserting `sorry` when there is some elaboration error). Roughly speaking, it switches tactics from a mode where they log errors to a mode where they throw exceptions.
