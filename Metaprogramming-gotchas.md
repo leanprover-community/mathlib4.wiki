@@ -52,9 +52,6 @@ Let's say you have a metavariable `m : MVarId` and you know that `x : Expr` is a
 
 The `Lean.MVarId.assignIfDefeq` function from std is a safer alternative to `Lean.MVarId.assign`, and it does this `isDefEq` check for you. It is also fine using `Lean.MVarId.assign` after functions such as `elabTermEnsuringType`, if the provided expected type is the metavariable, since such functions do the `isDefEq` check.
 
-# Using `withLocalDecl` instead of `forallBoundedTelescope e (some 1)` for instances
-
-The fundamental pattern for handling the locally nameless lambda calculus is that, given `.forallE n t b i`, you do `withLocalDecl n t b fun v => ... b.instantiate1 v ...` to turn the bvar into an fvar in the body. However, if `t` is a class, this does not add an instance to the local instance cache. If you are relying on instances, then you should do `forallBoundedTelescope e (some 1) fun vs b => let v := vs[0]!; ...` since this function (like all telescope functions) is responsible for maintaining the local instance cache.
 
 # Forgetting `withoutRecover` when using `evalTactic`
 
