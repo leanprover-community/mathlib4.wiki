@@ -11,7 +11,7 @@ which is used to compute `((n ! : ℕ) : 𝕂)⁻¹ • x ^ n`.
 
 # Goals
 
-We want to merge these three definitions into one.
+We want to merge these three definitions into one ([leanprover-community/mathlib4#8372](https://github.com/leanprover-community/mathlib4/issues/8372)).
 The new definition must work at least for Banach algebras over rational, real, complex, and p-adic numbers.
 
 We also want to avoid increasing (or preferably even reduce) the imports necessary for `Real.exp`.
