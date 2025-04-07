@@ -14,6 +14,8 @@ which is used to compute `((n ! : ℕ) : 𝕂)⁻¹ • x ^ n`.
 We want to merge these three definitions into one.
 The new definition must work at least for Banach algebras over rational, real, complex, and p-adic numbers.
 
+We also want to avoid increasing (or preferably even reduce) the imports necessary for `Real.exp`.
+
 # Approaches
 
 ## Fix `𝕂 = ℚ` in the definition
@@ -33,7 +35,7 @@ We can leave `NormedSpace.exp` as is, but merge `Real.exp` with `Complex.exp` in
 
 ## Use [DividedPowers](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/DividedPowers/Basic.html#DividedPowers)
 
-... or a similar typeclass/structure. This approach has the same downsides as fixing the base field to be rational numbers.
+... or a similar typeclass/structure. This approach has the same downsides as fixing the base field to be rational numbers. In addition, using `DividedPowers` specifically add unnecessary imports to the definition of `Real.exp`.
 
 # References
 
