@@ -24,8 +24,12 @@ Leo is working on `grind` and Groebner bases, and he uses `[∀ n, OfNat α n]` 
 
 # Proposal 1
 
-Drop `[Nat.AtLeastTwo]` and `simp`lify one `ofNat _ 0` to another. Downside: it's easy to arrive at a situation when a lemma seems to apply but it doesn't, because it uses a wrong zero or one. While we can ensure defeq for each concrete type (e.g., `Real`), we can't make it work for `{M : Type*} [AddMonoidWithOne M]` without rewriting the definition of `AddMonoidWithOne` (or modifying some other part of the system).
+Drop `[Nat.AtLeastTwo]` and `simp`lify one `ofNat _ 0` to another.
+
+Downside: it's easy to arrive at a situation when a lemma seems to apply but it doesn't, because it uses a wrong zero or one. This manifest as `1 = 1` not being solved by `rfl`. While we can ensure defeq for each concrete type (e.g., `Real`, by removing `irreducible_def`), we can't make it work for `{M : Type*} [AddMonoidWithOne M]` without rewriting the definition of `AddMonoidWithOne` (or modifying some other part of the system).
 
 # Proposal 2
 
-Drop `[Nat.AtLeastTwo _]` and rewrite `AddMonoidWithOne` so that it no longer extends `AddMonoid`, but repeats its axioms using zero coming from `∀ n, OfNat M n`. We should write a linter that verifies that no instance of `AddMonoidWithOne` (or another class down the road) conflicts with `Zero`/`One` instance coming from other source.
+Drop `[Nat.AtLeastTwo _]` and rewrite `AddMonoidWithOne` so that it no longer extends `Zero` (via `AddMonoid`) or `One`, and repeats the `AddMonoid` axioms using zero and one coming from `∀ n, OfNat M n`.
+
+We should write a linter that verifies that no instance of `AddMonoidWithOne` (or another class down the road) conflicts with `Zero`/`One` instance coming from other source.
