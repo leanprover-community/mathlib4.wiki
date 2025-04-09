@@ -1,9 +1,3 @@
-A solid arrow left from `A` to `B` means "when in the `A` Monad, anything in `B` can be called directly", i.e. there is a lift from `B` to `A`. (If this arrow is labeled, you must call that function to do so.)
-
-A dotted line right from `B` to `A` means that you can call a function (possibly with some extra arguments, such as initial state) to run `B` inside `A`. Note that many of these functions have apostrophe variants (e.g. `TermElabM.run` and `TermElabM.run'`): `run` typically returns the final state of the monad that we're running inside the other monad along with the actual return value, whereas `run'` simply discards it.
-
-This diagram is ordered from left to right, with simpler monads at the left and more complex ones at the right. As such, lifts go right, and `run`-like functions go left.
- 
 ```mermaid
 graph LR
   TacticM["<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Tactic/Basic.html#Lean.Elab.Tactic.TacticM'>TacticM</a>"]
@@ -21,21 +15,21 @@ graph LR
   SimpM["<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Meta/Tactic/Simp/Types.html#Lean.Meta.Simp.SimpM'>SimpM</a>"]
   FrontendM["<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Frontend.html#Lean.Elab.Frontend.FrontendM'>FrontendM</a>"]
 
-  TermElabM --> TacticM;
-  CoreM --> MetaM;
-  IO --> FrontendM & CommandElabM & RequestM;
+  TermElabM ==> TacticM;
+  CoreM ==> MetaM;
+  IO ==> FrontendM & CommandElabM & RequestM;
   MetaM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Term.html#Lean.Elab.Term.TermElabM.run'>TermElabM.run</a>" ..- TermElabM;
-  MetaM --> TermElabM;
-  MetaM --> DelabM;
+  MetaM ==> TermElabM;
+  MetaM ==> DelabM;
   MetaM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/PrettyPrinter/Delaborator/Basic.html#Lean.PrettyPrinter.delab'>PrettyPrinter.delab</a>" .- DelabM;
-  MetaM --> SimpM;
+  MetaM ==> SimpM;
   IO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Term.html#Lean.Elab.Term.TermElabM.toIO'>TermElabM.toIO</a>" .- TermElabM;
-  BaseIO --> IO;
+  BaseIO ==> IO;
   BaseIO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Init/System/IO.html#EIO.toBaseIO'>EIO.toBaseIO</a>" .- EIO;
-  BaseIO --> EIO;
-  EIO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Init/System/IO.html#IO.toEIO'>IO.toEIO</a>" .- IO
-  EIO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Init/System/IO.html#EIO.toIO'>EIO.toIO</a>" .-> IO
-  IO --> CoreM;
+  BaseIO ==> EIO;
+  IO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Init/System/IO.html#IO.toEIO'>IO.toEIO</a>" .- EIO
+  EIO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Init/System/IO.html#EIO.toIO'>EIO.toIO</a>" .- IO
+  IO ==> CoreM;
   IO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/CoreM.html#Lean.Core.CoreM.toIO'>CoreM.toIO</a>" .- CoreM;
   IO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Meta/Basic.html#Lean.Meta.MetaM.toIO'>MetaM.toIO</a>" .- MetaM;
   EIO -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/CoreM.html#Lean.Core.CoreM.run'>CoreM.run</a>" .- CoreM;
@@ -51,7 +45,14 @@ graph LR
   CoreM -. "<a href='https://leanprover-community.github.io/mathlib4_docs/Lean/Elab/Command.html#Lean.liftCommandElabM'>liftCommandElabM</a>" .- CommandElabM;
 ```
 
-Note that `IO` and `EIO` are taken to each other by the functions `IO.toEIO` and `EIO.toIO`, neither of which is a lift, so in this case, the top-to-bottom directionality of dotted lines isn't meaningful.
+This diagram is ordered from left to right, with simpler monads on the left, and more complex monads on the right.
+
+In this diagram, you see **bold** lines and **dotted** lines. The direction of the **dotted** lines is correct, however you should mentally reverse the direction of the **bold** lines (we cannot easily reverse them in the diagram because of the mermaid graph limitations!).
+- A **bold** arrow between `LEFT` and `RIGHT` means "when in the `RIGHT` monad, anything in `LEFT` can be called directly", i.e. there is a lift from `LEFT` to `RIGHT`.
+- A **dotted** line from `LEFT` to `RIGHT` means you can call a function (possibly with some extra arguments, such as initial state) to run `RIGHT` inside of `LEFT`.
+  Note that many of these functions have apostrophe variants (e.g. `TermElabM.run` and `TermElabM.run'`): `run` typically returns the final state of the monad that we're running inside the other monad along with the actual return value, whereas `run'` simply discards it.
+
+___
 
 Many application-specific monads are defined in terms of monad transformers on top of typical metaprogramming monads; for example, in addition to `SimpM`, we have `SimpAll.M`, and many others. Instead of having dedicated functions to `run` in the monad they're defined on top of, many of these simply use the function given by the monad transformer, e.g. `StateRefT'.run` for `SimpM` to return to the `MetaM` monad. `SimpM` is given here as an example.
 
