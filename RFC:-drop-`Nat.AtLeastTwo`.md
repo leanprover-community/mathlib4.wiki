@@ -20,7 +20,21 @@ If we just drop `[n.AtLeastTwo]` in the `[NatCast R] : OfNat R n` instance, then
 
 ## Why change?
 
-Leo is working on `grind` and Groebner bases, and he uses `[∀ n, OfNat α n]` everywhere. If we want his code to work for Mathlib type, then we need to ensure `[∀ n, OfNat α n]` for our types or negotiate another approach.
+* Leo is working on `grind` and Groebner bases, and he uses `[∀ n, OfNat α n]` everywhere. If we want his code to work for Mathlib type, then we need to ensure `[∀ n, OfNat α n]` for our types or negotiate another approach.
+
+*
+  ```
+  set_option pp.all true in
+  #check (10 : ℝ)
+  ```
+  gives
+  ```
+  @OfNat.ofNat.{0} Real 10
+    (@instOfNatAtLeastTwo.{0} Real 10 Real.instNatCast
+      (@instNatAtLeastTwo (@OfNat.ofNat.{0} Nat 8 (instOfNatNat 8)))) : Real
+  ```
+
+* `def thirtySeven : ℝ := 30 + 7` generates auxiliary declarations `thirtySeven._proof_1 : (28 + 2).AtLeastTwo` etc
 
 # Proposal 1
 
