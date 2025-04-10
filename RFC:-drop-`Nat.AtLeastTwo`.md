@@ -53,7 +53,7 @@ TODO: probably, no changes are required here.
 
 Instead of extending `NatCast M` and `AddMonoid M`, we use something like
 
-```
+```lean
 class AddMonoidWithOne (M : Type*) extends AddSemigroup M where
   [toOfNat : ∀ n, OfNat M n]
   zero_add : ∀ x : M, 0 + x = x
@@ -63,7 +63,7 @@ class AddMonoidWithOne (M : Type*) extends AddSemigroup M where
 
 When creating an instance `[AddMonoidWithOne M]`, if either of `[Zero M]` or `[One M]` already exists,
 then we use something like
-```
+```lean
   toOfNat n
     | 0 => 0
     | 1 => 1
@@ -75,6 +75,8 @@ then we use something like
 The API changes above mean that we can no longer `extend` multiplicative and additive typeclasses in `Semiring` etc.
 We'll have to `extend AddMonoidWithOne R`, then add the relevant multiplicative fields (incl. `npow` stuff, if needed).
 This code duplication may be the main drawback of this approach.
+
+A possible way to avoid this is to have a structure (does it have to be a class?) that takes `[One _]`/`[Zero _]` as an argument and gives all the remaining fields of `Monoid _` / `Group _` (I guess, these are the two most common cases).
 
 ### Linter
 
