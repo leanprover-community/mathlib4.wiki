@@ -15,7 +15,7 @@ lake +leanprover-community/mathlib4:lean-toolchain new <your_project_name> math
 Note: this initializes a git repository in `your_project_name`.
 
 You now have a folder named `your_project_name` that contains a new Lake project.
-The `lakefile.lean` file is configured with the `mathlib4` dependency.
+The `lakefile.toml` file is configured with the `mathlib4` dependency.
 Continue with "Getting started" below.
 
 ### In an existing project
