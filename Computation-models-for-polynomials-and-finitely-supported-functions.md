@@ -52,3 +52,31 @@ TODO: describe `norm_num`-style computation.
 
 * [chore(data/mv_polynomial): use classical logic](https://github.com/leanprover-community/mathlib/pull/1391)
 * https://github.com/leanprover-community/mathlib/pull/1890
+
+## I want computable polynomials today!
+
+Wish granted:
+```lean
+import Mathlib
+
+open scoped DirectSum
+
+abbrev CPolynomial (R) [Semiring R] := ⨁ i : ℕ, R
+abbrev CPolynomial.X {R} [Semiring R] : CPolynomial R := .single 1 1
+
+unsafe instance {R} [Semiring R] [Repr R] : Repr (CPolynomial R) where
+  reprPrec x prec := 
+    let l := x.support'.unquot.1.sort (· ≤ ·)
+    Std.Format.joinSep (l.map fun
+      | 0 => repr (x 0)
+      | 1 => f!"{repr (x 1)}*X"
+      | i => f!"{repr (x i)}*X^{i}") f!" + "
+
+open CPolynomial
+
+#eval (3*X^2 + 1 : CPolynomial Int)
+
+example :
+    ∀ p ∈ ({3*X^2, 2*X^3, 3*X + 1} : Finset (CPolynomial Int)), p ≠ 0 := by
+  decide
+```
