@@ -80,3 +80,32 @@ example :
     ∀ p ∈ ({3*X^2, 2*X^3, 3*X + 1} : Finset (CPolynomial Int)), p ≠ 0 := by
   decide
 ```
+
+### No, I meant multivariate polynomials
+```lean
+import Mathlib
+
+open scoped DirectSum
+
+abbrev CMvPolynomial (σ R) [DecidableEq σ] [Semiring R] := ⨁ i : (Π₀ i : σ, ℕ), R
+abbrev CMvPolynomial.X {σ R} [DecidableEq σ] [Semiring R] (i : σ) : CMvPolynomial σ R := .single (.single i 1) 1
+
+unsafe instance {R} [Semiring R] [DecidableEq σ] [LinearOrder σ] [DecidableLT σ] [Repr σ] [Repr R] : Repr (CMvPolynomial σ R) where
+  reprPrec x prec := 
+    let l := x.support'.unquot.1.unquot.mergeSort (toLex · < toLex ·)
+    Std.Format.joinSep (l.dedup.map fun s =>
+        let mon := Std.Format.joinSep (s.support'.unquot.1.sort (· ≤ ·) |>.dedup.map fun i =>
+          match s i with
+          | 0 => f!""
+          | 1 => f!"*(X {repr i})"
+          | _ => f!"*(X {repr i})^{s i}") f!""
+        f!"{repr (x s)}{mon}") f!" + "
+
+open CMvPolynomial
+
+#eval (3*(X 0)^2 + 1*X 1 : CMvPolynomial (Fin 3) Int)
+
+example :
+    ∀ p ∈ ({3*X 0^2, 2*X 1^3, 3*X 2 + 1} : Finset (CMvPolynomial (Fin 3) Int)), p ≠ 0 := by
+  decide
+```
