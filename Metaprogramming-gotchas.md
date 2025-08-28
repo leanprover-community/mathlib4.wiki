@@ -60,3 +60,20 @@ The `Lean.MVarId.assignIfDefeq` function from std is a safer alternative to `Lea
 Tactics might use the high-level `evalTactic` interface to evaluate tactic scripts, rather than use the lower-level tactic interface. Often, these tactic scripts do not include any user input. They are written in a way where the tactic expects the script to succeed. Or, at least, if there are errors, the entire tactic should fail rather than leave things in some intermediate state.
 
 To this end, it's important to wrap these tactic scripts in `withoutRecover`. This disables error correction features that are useful to users who are writing tactic proofs (like for example inserting `sorry` when there is some elaboration error). Roughly speaking, it switches tactics from a mode where they log errors to a mode where they throw exceptions.
+
+
+# Forgetting to set a syntax ref
+
+Another piece of metaprogramming state is the "ref", some `Syntax` that is used for its source position information. Exceptions (with `throwError`), the message log (with `logInfo`, `logWarning`, and `logError`), and the trace log (with `trace[...]`) all use the ref to localize the messages in the editor. Setting the ref is done using `withRef`/`withRef?`. It is OK if the provided ref has no source position information; these will not clear the ref. So for example using `withRef generalStx <| withRef specificStx <| withRef? moreSpecificStx? <| ...` is a way to preferentially use one of the later refs, depending on what actually has source position information available.
+
+Usually the default ref is sensible — for elaborators, it is always set to the syntax being elaborated — but sometimes there are better refs to use. For example, the `#check` command uses the `#check` token itself as the ref for messages. In syntax quotations, the token can be extracted using `#check%$stx` syntax.
+
+It's possible to set the ref using an array of syntaxes as well. For example, we may have a command `foo` that wants to report messages up to its `=>` token. We can use the quotation `` `(foo%$fooTk $s1 =>%$arrow $s2)`` and then use `withRef (mkNullNode #[fooTk, s1, arrow])` to use the given range. The syntaxes provided to `mkNullNode` ought to be in source-code order. It is ok if any of these syntaxes do not have any source position information.
+
+Another main consumer of the syntax ref is syntax quotations, which use it to fill in the `SourceInfo` in the constructed syntaxes, via `SourceInfo.fromRef`. The resulting source position is "synthetic", which has some effect on how the LSP processes hover requests. When constructing some syntax in a macro, it can be very important to transfer source positions from the original syntax to the new syntax. Either this can be done with strategic `withRef`s, or for tokens using the same `#check%$stx` syntax. Identifiers need to be inserted with `mkIdentFrom`/`mkIdentFromRef` if they should have a specific ref.
+
+Furthermore, when creating synthetic syntax inside of a larger elaborator, pay extra special attention that the ref is sensible. You likely do not want elaboration errors for some bit of syntax to highlight an entire command.
+
+Lastly, `MonadRef.withRef` is the low-level function to unconditionally set the ref, for example `MonadRef.withRef .missing ...` effectively clears it. It shouldn't be used, except when implementing a `MonadRef` instance for a custom class, or if you are Sebastian Ullrich. I'm pointing it out just to point out that it is a different function from `withRef`.
+
+Similar considerations for refs also apply to the InfoTree system. Their relevance to this section is limited, but there are two connections: (1) InfoTrees get source ranges from syntax, and if that syntax came from quotations then it's ultimately from the syntax ref, and (2) functions such as `withTacticInfoContext`, which create InfoTrees, take a `Syntax` argument, and this argument is used for its source position information.
