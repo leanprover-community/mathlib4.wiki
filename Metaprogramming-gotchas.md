@@ -12,7 +12,7 @@ For tactics that want to instantiate all metavariables for a given goal, they ca
 
 # Forgetting to clean up metadata or annotations
 
-There's a class of errors where tactics fail to clean up certain kinds of information that it considers to be irrelevant in a `match`. Depending on exactly what is considered to be irrelevant, the subsections here are giving different strengths if solution to the problem.
+There's a class of errors where tactics fail to clean up certain kinds of information that it considers to be irrelevant in a `match`. Depending on exactly what is considered to be irrelevant, the subsections here are giving solutions to the problem of different strengths.
 
 ## Forgetting `Expr.consumeMData`
 
@@ -68,7 +68,7 @@ Another piece of metaprogramming state is the "ref", some `Syntax` that is used 
 
 Usually the default ref is sensible — for elaborators, it is always set to the syntax being elaborated — but sometimes there are better refs to use. For example, the `#check` command uses the `#check` token itself as the ref for messages. In syntax quotations, the token can be extracted using `#check%$stx` syntax.
 
-It's possible to set the ref using an array of syntaxes as well. For example, we may have a command `foo` that wants to report messages up to its `=>` token. We can use the quotation `` `(foo%$fooTk $s1 =>%$arrow $s2)`` and then use `withRef (mkNullNode #[fooTk, s1, arrow])` to use the given range. The syntaxes provided to `mkNullNode` ought to be in source-code order. It is ok if any of these syntaxes do not have any source position information.
+It's possible to set the ref using an array of syntaxes as well. For example, we may have a command `foo` that wants to report messages up to its `=>` token. We can use the quotation `` (foo%$fooTk $s1 =>%$arrow $s2)`` and then use `withRef (mkNullNode #[fooTk, s1, arrow])` to use the given range. The syntaxes provided to `mkNullNode` ought to be in source-code order. It is ok if any of these syntaxes do not have any source position information.
 
 Another main consumer of the syntax ref is syntax quotations, which use it to fill in the `SourceInfo` in the constructed syntaxes, via `SourceInfo.fromRef`. The resulting source position is "synthetic", which has some effect on how the LSP processes hover requests. When constructing some syntax in a macro, it can be very important to transfer source positions from the original syntax to the new syntax. Either this can be done with strategic `withRef`s, or for tokens using the same `#check%$stx` syntax. Identifiers need to be inserted with `mkIdentFrom`/`mkIdentFromRef` if they should have a specific ref.
 
