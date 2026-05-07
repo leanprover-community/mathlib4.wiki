@@ -66,11 +66,13 @@ Here is the current best practice to achieve this.
    the first point of the next step.
 5) In the project `MyProject` you need to modify the following things:
    * Make sure `lean-toolchain` contains the string `leanprover/lean4:v4.16.0` with the same version your shared mathlib is at.
-   * In `lakefile.lean`, replace the line `require "leanprover-community" / "mathlib"` with
+   * If using `lakefile.lean`, replace the line `require "leanprover-community" / "mathlib"` with
 
      ```lean4
-     require mathlib from ".." / "relative" / "path" / "to" / "mathlib4"
+     require "leanprover-community" / "mathlib"
+       from "../relative/path/to/mathlib4"
      ```
+   * If using `lakefile.toml`, add `path = "../relative/path/to/mathlib4"` to the mathlib entry
    * Now inside `MyProject` you need to clean up lake:
 
      ```bash
