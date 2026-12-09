@@ -38,7 +38,7 @@ Instead, we want to redefine convex functions as those $f : X \to Y$ whose epigr
 
 Concave functions are similarly defined using the hypograph. Strict convexity has no direct epigraph formulation, but can be defined by asking that every convex combination with positive weights of points of the epigraph whose projections to $X$ are not all equal lands in the strict epigraph $\{(x, y) \mid f(x) < y\}$.
 
-To prove anything non-trivial about convex functions, we need convex combinations in $Y$ to respect the order. This can be easily described in terms of the stochastic order on $R$-distributions on $Y$: we say $Y$ is an *ordered convex space* when its convex combination operation is monotone as a map from the space of $R$-distributions on $Y$ under the stochastic order to $Y$. The definition is in [#43211](https://github.com/leanprover-community/mathlib4/pull/43211).
+To prove anything non-trivial about convex functions, we need convex combinations in $Y$ to respect the order. This can be easily described in terms of the stochastic order on $R$-distributions on $Y$: we say $Y$ is an *ordered convex space* when its convex combination operation is monotone as a map from the space of $R$-distributions on $Y$ under the stochastic order to $Y$. In a vector space with an order, this is equivalent to the more down-to-earth condition that $ax + by \le ax' + by'$ if $x \le x'$, $y \le y'$ and $a, b \ge 0$, $a + b = 1$. The definition of an ordered convex space is in [#43211](https://github.com/leanprover-community/mathlib4/pull/43211).
 
 ## Cancellative convex spaces
 
