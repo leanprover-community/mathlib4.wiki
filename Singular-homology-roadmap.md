@@ -1,3 +1,8 @@
+Main contributor: Joël Riou
+
+Assigned reviewers: Patrick Massot
+***
+
 Singular homology and its properties (towards the Brouwer fixed point
 theorem) was first formalized in Lean 3 by Brendan Seamas Murphy in 2022
 https://leanprover.zulipchat.com/#narrow/channel/116395-maths/topic/Completed.20proof.20of.20the.20Brouwer.20Fixed.20Point.20Theorem/near/297494528
