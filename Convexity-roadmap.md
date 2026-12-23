@@ -1,7 +1,12 @@
 # Generalising convexity
 
+
 Main contributors: Yaël Dillies, Olivia Röhrig, Martin Winter
+
 Assigned reviewers: Yaël Dillies, Ari Iustus, Michael Rothgang, Justus Springer
+
+***
+
 
 There are two directions in which mathlib's convexity is currently being generalised. Together, we refer to them as "the convexity refactor".
 
