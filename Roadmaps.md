@@ -14,6 +14,8 @@ The following are all accepted roadmaps in mathlib:
 - [Generalising convexity](https://github.com/leanprover-community/mathlib4/wiki/Convexity-roadmap)
 - [Singular homology](https://github.com/leanprover-community/mathlib4/wiki/Singular-homology-roadmap)
 
+Note that a number of ongoing projects do not have roadmaps (yet), so this list is not representative of all ongoing work!
+
 ## How to contribute to a roadmap
 
 Each roadmap has a point of contact listed (which often is the main contributor). We recommend coordinating with them, to make sure there is no duplicate work.
