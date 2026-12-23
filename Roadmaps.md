@@ -28,4 +28,4 @@ Mathlib reviewers or maintainers may directly propose a roadmap to the wiki. To 
 
 If you are not an experienced mathlib contributor yet, we recommend contributing to an existing roadmap instead (see above), or collaborating with an experienced contributor on writing one.
 
-Everybody else should propose their roadmap by writing a [in the dedicated Zulip thread](TODO create!). It will be discussed there; once accepted, e.g. one of the reviewers will move it to the wiki.
+Everybody else should propose their roadmap by writing a [in the dedicated Zulip thread](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Proposed.20roadmaps). It will be discussed there; once accepted, e.g. one of the reviewers will move it to the wiki.
