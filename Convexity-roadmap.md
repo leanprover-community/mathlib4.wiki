@@ -1,5 +1,8 @@
 # Generalising convexity
 
+Main contributors: Yaël Dillies, Olivia Röhrig, Martin Winter
+Assigned reviewers: Yaël Dillies, Ari Iustus, Michael Rothgang, Justus Springer
+
 There are two directions in which mathlib's convexity is currently being generalised. Together, we refer to them as "the convexity refactor".
 
 The general shape of the refactor is to translate the old material in the `Analysis.Convex` folder to the new setting found in the `Geometry.Convex` folder. Material that genuinely needs a norm or an inner product (e.g. Krein–Milman, the separation theorems) stays in `Analysis.Convex`, but should eventually be stated in terms of the new notions.
